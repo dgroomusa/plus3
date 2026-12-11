@@ -195,7 +195,8 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .gallery figure { grid-column: 1 / 13; margin: 0; }
 .gallery figure.half { grid-column: span 6; }
 .gallery img { display: block; width: 100%; height: auto; background: #1a1a19; }
-.gallery figcaption { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+/* Captions: one rule everywhere. 16px under the image, no line; the image edge does that job. */
+.gallery figcaption { margin-top: 16px; padding: 0; border: 0; }
 
 /* Linked work tiles */
 .tile a { display: block; }
@@ -222,7 +223,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
    Add class "bleed" to a figure to break out to the screen edges when the pacing needs it. */
 html, body { overflow-x: clip; }
 .gallery figure.bleed { width: 100vw; margin-left: calc(50% - 50vw); }
-.gallery figure.bleed figcaption { padding: 0 var(--margin); }
+.gallery figure.bleed figcaption { padding: 0 var(--margin); } /* text lines up with the page margin */
 
 /* ---------- Home: dot field hero ---------- */
 .home .nav { position: absolute; top: 0; left: 0; right: 0; z-index: 3; }

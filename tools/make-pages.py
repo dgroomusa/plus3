@@ -11,7 +11,7 @@ Edit the list, run the script, done.
 import os, subprocess, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "11"  # bump when styles.css changes so browsers fetch the new copy
+V = "12"  # bump when styles.css changes so browsers fetch the new copy
 
 PROJECTS = [
   dict(slug="altra", num="007", title="Altra", client="Altra",
