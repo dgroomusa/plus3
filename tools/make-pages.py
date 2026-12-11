@@ -25,7 +25,7 @@ PROJECTS = [
        facts=[("Discipline", "Event brand"), ("Scope", "Art direction, branding, web design"), ("Touchpoints", "Web, mobile, signage, stage")],
        intro="Developed and applied visual and messaging elements to our flagship event. Micro Focus Universe is an annual technology conference that brings together industry experts and thought leaders to share insights on the latest trends and advancements in IT. Attendees gain valuable knowledge and networking opportunities.",
        desc="Micro Focus Universe 2021 event brand by +3: identity, pattern system, web, signage and stage.",
-       images=[("mf-universe/b04.jpg", "bleed", "Pattern system", "Geometric pattern of circles, quarter circles and squares in blue, white and grey"),
+       images=[("mf-universe/b04.jpg?v=2", "bleed", "Pattern system", "Geometric pattern of circles, quarter circles and squares in blue, white and grey"),
                ("mf-universe/b03.jpg", "", "Website", "Universe 2021 website on a laptop"),
                ("mf-universe/b05.jpg", "", "Mobile", "Universe 2021 event pages on two phones"),
                ("mf-universe/b06.jpg", "half", "Wayfinding", "Welcome to Universe 2021 sign beside a staircase"),
@@ -53,7 +53,7 @@ def size(path):
 def figure(i, img):
     file, layout, caption, alt = img[:4]
     pos = f' style="object-position: {img[4]}"' if len(img) > 4 else ""
-    w, h = size(os.path.join(ROOT, "images/work", file))
+    w, h = size(os.path.join(ROOT, "images/work", file.split("?")[0]))  # "?v=2" on a file name forces browsers to refetch a changed image
     cls = f' class="{layout}"' if layout else ""
     lazy = "" if i == 1 else ' loading="lazy"'
     cap = f"<b>{i:02d}</b> {html.escape(caption)}" if caption else f"<b>{i:02d}</b>"
