@@ -14,12 +14,11 @@
   const canvas = document.getElementById('dots');
   const ctx = canvas.getContext('2d');
   const field = canvas.parentElement;
-  // Two layers. The background grid is painted once on its own canvas and never touched again,
-  // so it cannot flicker. Only the +3 dots live on the animated canvas above it.
-  const bg = document.createElement('canvas');
-  bg.setAttribute('aria-hidden', 'true');
-  field.insertBefore(bg, canvas);
-  const bgx = bg.getContext('2d');
+  // Two layers. The background grid is rendered once into a picture and set as the hero's CSS
+  // background, so it is an ordinary image. The animated canvas covers only the +3 itself.
+  let bgUrl = null;
+  const MARGIN = 56;             // room around the +3 for nudges and ripples
+  const view = { x: 0, y: 0, w: 0, h: 0 }; // where the animated canvas sits inside the hero
   const css = getComputedStyle(document.documentElement);
   const INK = css.getPropertyValue('--ink').trim() || '#f2f2ef';
   const ACCENT = css.getPropertyValue('--accent').trim() || '#ffe500';
@@ -72,39 +71,61 @@
     const r = field.getBoundingClientRect();
     W = Math.round(r.width); H = Math.round(r.height);
     dpr = Math.min(devicePixelRatio || 1, 2);
-    for (const c of [canvas, bg]) { c.width = W * dpr; c.height = H * dpr; c.style.width = W + 'px'; c.style.height = H + 'px'; }
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    bgx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    bgx.fillStyle = FAINT; bgx.beginPath();
 
     const gap = W < 700 ? 13 : W < 1200 ? 16 : 18;
     const rowH = gap * Math.sqrt(3) / 2;
     const m = glyphMasks(W, H);
+
+    // background grid: drawn once on a throwaway canvas, then handed to CSS as an image
+    const off = document.createElement('canvas');
+    off.width = W * dpr; off.height = H * dpr;
+    const g = off.getContext('2d');
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.fillStyle = FAINT; g.beginPath();
+
     const old = dots; dots = [];
-    let row = 0;
+    let row = 0, x0 = Infinity, y0 = Infinity, x1 = 0, y1 = 0;
     for (let y = gap / 2; y < H; y += rowH, row++) {
       for (let x = (row % 2 ? gap / 2 : 0) + gap / 2; x < W; x += gap) {
         const i = ((y | 0) * W + (x | 0)) * 4 + 3;
         const plus = m.plus[i] > 128;
         let mask = 0; // bit k set = this dot is part of digit k
         if (!plus) m.digits.forEach((dm, k) => { if (dm[i] > 128) mask |= 1 << k; });
-        const lit = (mask >> count.digit) & 1;
-        if (!plus) { bgx.moveTo(x + 1.1, y); bgx.arc(x, y, 1.1, 0, Math.PI * 2); } // static grid dot
+        if (!plus) { g.moveTo(x + 1.1, y); g.arc(x, y, 1.1, 0, Math.PI * 2); } // static grid dot
         if (!plus && !mask) continue; // only +3 dots are animated
-        const s = reduce || old.length ? { x, y } : scatter();
+        const lit = (mask >> count.digit) & 1;
+        const s = reduce || old.length ? { x, y } : scatter(x, y);
         dots.push({ hx: x, hy: y, x: s.x, y: s.y, vx: 0, vy: 0, plus, mask, lit });
+        if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
       }
     }
-    bgx.fill();
+    g.fill();
+    off.toBlob(blob => {
+      if (!blob) return;
+      const url = URL.createObjectURL(blob);
+      field.style.backgroundImage = `url(${url})`;
+      field.style.backgroundSize = `${W}px ${H}px`;
+      field.style.backgroundRepeat = 'no-repeat';
+      if (bgUrl) URL.revokeObjectURL(bgUrl);
+      bgUrl = url;
+    });
+
+    // animated canvas: just the +3 and a margin, never the whole hero
+    view.x = Math.max(0, Math.floor(x0 - MARGIN)); view.y = Math.max(0, Math.floor(y0 - MARGIN));
+    view.w = Math.min(W, Math.ceil(x1 + MARGIN)) - view.x; view.h = Math.min(H, Math.ceil(y1 + MARGIN)) - view.y;
+    const scale = Math.min(dpr, Math.sqrt(4e6 / (view.w * view.h))); // keep it under ~4 megapixels
+    canvas.width = Math.round(view.w * scale); canvas.height = Math.round(view.h * scale);
+    Object.assign(canvas.style, { left: view.x + 'px', top: view.y + 'px', width: view.w + 'px', height: view.h + 'px', right: 'auto', bottom: 'auto' });
+    ctx.setTransform(scale, 0, 0, scale, -view.x * scale, -view.y * scale);
     wake();
   }
 
   const smooth = x => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
 
-  function scatter() {
-    // Intro: dots fly in from a loose cloud around the centre
-    const a = Math.random() * Math.PI * 2, d = Math.random() * Math.max(W, H) * 0.7;
-    return { x: W / 2 + Math.cos(a) * d, y: H / 2 + Math.sin(a) * d };
+  function scatter(x, y) {
+    // Intro: each dot starts a little off its place and settles in
+    const a = Math.random() * Math.PI * 2, d = Math.random() * (MARGIN - 8);
+    return { x: x + Math.cos(a) * d, y: y + Math.sin(a) * d };
   }
 
   function step(now) {
@@ -150,7 +171,7 @@
   }
 
   function draw() {
-    ctx.clearRect(0, 0, W, H);
+    ctx.clearRect(view.x, view.y, view.w, view.h);
     const R = W < 700 ? 90 : 150;
     const glyphR = W < 700 ? 2.1 : 2.6;
     // Batch dots by colour and brightness level so the canvas changes fill only a few times a frame.
@@ -186,7 +207,7 @@
   function stop() { running = false; }
   function wake() { if (reduce) draw(); else start(); }
 
-  const local = e => { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  const local = e => { const r = field.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
   field.addEventListener('pointermove', e => { const p = local(e); pointer.x = p.x; pointer.y = p.y; pointer.active = true; wake(); });
   field.addEventListener('pointerleave', () => { pointer.active = false; wake(); });
   field.addEventListener('pointerdown', e => {
