@@ -148,3 +148,44 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   html { scroll-behavior: auto; }
   .index a { transition: none; }
 }
+
+/* Work tiles: image grid on the full 12 columns, 3 across */
+.tiles {
+  grid-column: 1 / 13;
+  list-style: none; margin: 0; padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(40px, 4vw, 64px) var(--gutter);
+}
+.tile img {
+  display: block; width: 100%; height: auto;
+  aspect-ratio: 7 / 4; object-fit: cover;
+  background: #1a1a19;
+}
+.tile p {
+  display: grid; grid-template-columns: 3.5em 1fr auto; column-gap: 8px;
+  align-items: baseline;
+  margin: 0; padding-top: 12px; border-top: 1px solid var(--line); margin-top: 12px;
+}
+.tile .num { color: var(--accent); font-size: 12px; font-weight: 500; }
+.tile .title { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+.tile .what { color: var(--muted); font-size: 13px; text-align: right; }
+
+/* Services: three numbered columns */
+.services { list-style: none; padding: 0; margin: 48px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--gutter); }
+.services li { border-top: 1px solid var(--line); padding-top: 12px; }
+.services p { font-size: clamp(20px, 2vw, 28px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; margin: 8px 0 0; }
+
+/* Social links under the email */
+.social { list-style: none; padding: 0; margin: 40px 0 0; display: flex; gap: 32px; flex-wrap: wrap; }
+.social a { font-size: 16px; font-weight: 500; color: var(--muted); }
+.social a:hover { color: var(--accent); }
+.contact-link { overflow-wrap: anywhere; }
+
+@media (max-width: 1000px) {
+  .tiles { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .tiles { grid-template-columns: 1fr; }
+  .services { grid-template-columns: 1fr; row-gap: 20px; }
+}
