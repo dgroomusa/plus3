@@ -2,7 +2,8 @@
    1. Dot field: a hexagonal grid of dots across the hero. The dots inside "+3" are bright (the
       plus in yellow); the rest are faint. On load the number counts up 0 → 1 → 2 → 3 as the dots
       fly in; every click (away from links) counts it up again and sends a ripple. The pointer
-      pushes dots away and they spring home; the background dots never change colour or size.
+      pushes the +3 dots away and they spring home. The background grid is a fixed image, and
+      drawing stops completely whenever the +3 is at rest.
       With reduced motion the field shows a still +3.
    2. Featured carousel: three slides, auto-advance every 7 s, paused on hover/focus. */
 
@@ -13,6 +14,12 @@
   const canvas = document.getElementById('dots');
   const ctx = canvas.getContext('2d');
   const field = canvas.parentElement;
+  // Two layers. The background grid is painted once on its own canvas and never touched again,
+  // so it cannot flicker. Only the +3 dots live on the animated canvas above it.
+  const bg = document.createElement('canvas');
+  bg.setAttribute('aria-hidden', 'true');
+  field.insertBefore(bg, canvas);
+  const bgx = bg.getContext('2d');
   const css = getComputedStyle(document.documentElement);
   const INK = css.getPropertyValue('--ink').trim() || '#f2f2ef';
   const ACCENT = css.getPropertyValue('--accent').trim() || '#ffe500';
@@ -65,9 +72,10 @@
     const r = field.getBoundingClientRect();
     W = Math.round(r.width); H = Math.round(r.height);
     dpr = Math.min(devicePixelRatio || 1, 2);
-    canvas.width = W * dpr; canvas.height = H * dpr;
-    canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+    for (const c of [canvas, bg]) { c.width = W * dpr; c.height = H * dpr; c.style.width = W + 'px'; c.style.height = H + 'px'; }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    bgx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    bgx.fillStyle = FAINT; bgx.beginPath();
 
     const gap = W < 700 ? 13 : W < 1200 ? 16 : 18;
     const rowH = gap * Math.sqrt(3) / 2;
@@ -81,10 +89,14 @@
         let mask = 0; // bit k set = this dot is part of digit k
         if (!plus) m.digits.forEach((dm, k) => { if (dm[i] > 128) mask |= 1 << k; });
         const lit = (mask >> count.digit) & 1;
+        if (!plus) { bgx.moveTo(x + 1.1, y); bgx.arc(x, y, 1.1, 0, Math.PI * 2); } // static grid dot
+        if (!plus && !mask) continue; // only +3 dots are animated
         const s = reduce || old.length ? { x, y } : scatter();
         dots.push({ hx: x, hy: y, x: s.x, y: s.y, vx: 0, vy: 0, plus, mask, lit });
       }
     }
+    bgx.fill();
+    wake();
   }
 
   function scatter() {
@@ -100,8 +112,12 @@
     }
     const R = W < 700 ? 90 : 150;
     const R2 = R * R;
+    let busy = pointer.active || ripples.length > 0 || count.next > 0;
     for (const d of dots) {
-      if (d.mask) d.lit += ((((d.mask >> count.digit) & 1)) - d.lit) * 0.3;
+      if (d.mask) {
+        const target = (d.mask >> count.digit) & 1, diff = target - d.lit;
+        if (Math.abs(diff) < 0.004) d.lit = target; else { d.lit += diff * 0.3; busy = true; }
+      }
       let ax = (d.hx - d.x) * 0.06, ay = (d.hy - d.y) * 0.06; // spring towards home
       if (pointer.active) {
         const dx = d.x - pointer.x, dy = d.y - pointer.y, q = dx * dx + dy * dy;
@@ -118,11 +134,13 @@
       d.vx = (d.vx + ax) * 0.84; d.vy = (d.vy + ay) * 0.84;
       d.x += d.vx; d.y += d.vy;
       if (Math.abs(d.vx) < 0.01 && Math.abs(d.vy) < 0.01 && Math.abs(d.hx - d.x) < 0.05 && Math.abs(d.hy - d.y) < 0.05) { d.x = d.hx; d.y = d.hy; d.vx = d.vy = 0; }
+      else busy = true;
     }
     for (let i = ripples.length - 1; i >= 0; i--) {
       const rp = ripples[i]; rp.r += 14; rp.power *= 0.965;
       if (rp.power < 0.1) ripples.splice(i, 1);
     }
+    return busy;
   }
 
   const smooth = x => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
@@ -134,15 +152,13 @@
     // Batch dots by colour and brightness level so the canvas changes fill only a few times a frame.
     // Everything eases (distance from the pointer, digit fades), so nothing pops on or off.
     const LEVELS = 16;
-    const plus = [], field0 = [];
+    const plus = [];
     const lit = Array.from({ length: LEVELS + 1 }, () => []);    // digit dots fading in and out
     for (const d of dots) {
       const n = pointer.active ? smooth(1 - Math.hypot(d.x - pointer.x, d.y - pointer.y) / R) : 0;
       if (d.plus) { plus.push(d.x, d.y, glyphR + n * 1.4); continue; }
       const L = Math.round((d.lit || 0) * LEVELS);
       const rFaint = 1.1, rLit = glyphR + n * 1.4;
-      // background dots stay the same faint grey and size: they only move out of the way
-      if (L < LEVELS) field0.push(d.x, d.y, 1.1);
       if (L > 0) lit[L].push(d.x, d.y, rFaint + (rLit - rFaint) * (L / LEVELS));
     }
     const paint = (arr, style, alpha = 1) => {
@@ -151,7 +167,6 @@
       for (let i = 0; i < arr.length; i += 3) { ctx.moveTo(arr[i] + arr[i + 2], arr[i + 1]); ctx.arc(arr[i], arr[i + 1], arr[i + 2], 0, Math.PI * 2); }
       ctx.fill();
     };
-    paint(field0, FAINT);
     for (let L = 1; L <= LEVELS; L++) paint(lit[L], INK, L / LEVELS);
     paint(plus, ACCENT);
     ctx.globalAlpha = 1;
@@ -159,29 +174,32 @@
 
   function loop(now) {
     if (!running) return;
-    step(now); draw();
-    requestAnimationFrame(loop);
+    const busy = step(now); draw();
+    if (busy) requestAnimationFrame(loop);
+    else running = false; // everything is at rest: stop drawing until something happens
   }
   function start() { if (reduce || running || !visible || document.hidden) return; running = true; requestAnimationFrame(loop); }
   function stop() { running = false; }
+  function wake() { if (reduce) draw(); else start(); }
 
   const local = e => { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
-  field.addEventListener('pointermove', e => { const p = local(e); pointer.x = p.x; pointer.y = p.y; pointer.active = true; });
-  field.addEventListener('pointerleave', () => { pointer.active = false; });
+  field.addEventListener('pointermove', e => { const p = local(e); pointer.x = p.x; pointer.y = p.y; pointer.active = true; wake(); });
+  field.addEventListener('pointerleave', () => { pointer.active = false; wake(); });
   field.addEventListener('pointerdown', e => {
     if (reduce || e.target.closest('a, button')) return;
     const p = local(e); ripples.push({ x: p.x, y: p.y, r: 0, power: 7 });
     countUp(STEP_MS); // count 0 → 3 again
+    wake();
   });
 
   new IntersectionObserver(([en]) => { visible = en.isIntersecting; visible ? start() : stop(); }).observe(field);
   document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
   let resizeTimer;
-  addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { build(); if (reduce) draw(); }, 150); });
+  addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(build, 150); });
 
   // Wait for Geist so the glyph masks use the real letterforms
   (document.fonts ? document.fonts.load('600 200px Geist').catch(() => {}) : Promise.resolve())
-    .then(() => { build(); if (reduce) draw(); else { countUp(INTRO_DELAY); start(); } });
+    .then(() => { if (!reduce) countUp(INTRO_DELAY); build(); });
 
   /* ---------- 2. Featured carousel ---------- */
   const tabs = [...document.querySelectorAll('.feature-tabs [role=tab]')];
