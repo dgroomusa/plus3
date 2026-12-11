@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>David Groom · Design portfolio</title>
+  <meta name="description" content="Design portfolio of David Groom: product, brand and interaction design.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#work">Skip to work</a>
+
+  <nav class="nav">
+    <a class="logo" href="./">DG<span>creative</span></a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Product &amp; brand designer</p>
+      <h1>I design clear, human experiences for products people rely on.</h1>
+      <p class="lede">Placeholder intro. One or two sentences about what you do, who you do it for, and what makes your approach yours.</p>
+    </section>
+
+    <section id="work" class="work" aria-labelledby="work-title">
+      <h2 id="work-title">Selected work</h2>
+      <div class="grid">
+        <!-- Each project is one card. Copy a card to add a project. -->
+        <a class="card" href="work/project-one.html">
+          <div class="thumb" style="--tint:#e8e2d6"></div>
+          <h3>Project one</h3>
+          <p>Client or context · Year</p>
+        </a>
+        <a class="card" href="work/project-one.html">
+          <div class="thumb" style="--tint:#dfe6e1"></div>
+          <h3>Project two</h3>
+          <p>Client or context · Year</p>
+        </a>
+        <a class="card" href="work/project-one.html">
+          <div class="thumb" style="--tint:#e2e4ec"></div>
+          <h3>Project three</h3>
+          <p>Client or context · Year</p>
+        </a>
+        <a class="card" href="work/project-one.html">
+          <div class="thumb" style="--tint:#ece2e0"></div>
+          <h3>Project four</h3>
+          <p>Client or context · Year</p>
+        </a>
+      </div>
+    </section>
+
+    <section id="about" class="about" aria-labelledby="about-title">
+      <h2 id="about-title">About</h2>
+      <p>Placeholder bio. A short paragraph about your background, the teams you've worked with, and what you care about in your work.</p>
+    </section>
+
+    <section id="contact" class="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Let's talk</h2>
+      <p>Add your preferred contact links here (LinkedIn, email, etc.).</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year">2026</span> David Groom</p>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
