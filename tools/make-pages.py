@@ -17,14 +17,52 @@ THE LAYOUT RULES (applied by this script, so every project page is the same):
   5. Close     The last image runs edge to edge when it is a wide image.
   6. Captions  Every image gets a number; a short label is optional.
 
-Each image is (file, caption, alt) with an optional fourth item: "half".
+Each image is (file, caption, alt) with an optional fourth item: "half", "third" (three
+across, for lower-resolution boards that must stay small to stay sharp) or "bleed:50% 40%"
+(force edge to edge, cropped wide around that focus point).
+A project can also mix in live blocks built from real text instead of pictures of text:
+chapter(), note(), swatches(), feature(), stats(). They are defined below.
 A project can set lead_pos (e.g. "50% 68%") to crop its lead image to a wide frame around
-that focus point. The project number comes from its tile on work.html.
+that focus point, and accent (a colour) to tint the labels of its live blocks. The project number comes from its tile on work.html.
 """
 import os, re, subprocess, html, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "13"  # bump when styles.css changes so browsers fetch the new copy
+V = "14"  # bump when styles.css changes so browsers fetch the new copy
+
+E = html.escape
+def chapter(label):
+    """A small section marker inside a project page."""
+    return ("@html", f'      <p class="chapter label">{E(label)}</p>')
+def note(label, text, span="third"):
+    """A short piece of live text that sits in the grid beside images."""
+    return ("@html", f'      <div class="note {span}"><span class="label">{E(label)}</span><p>{E(text)}</p></div>')
+def swatches(lead, others):
+    """Colour palette as live circles. lead and others are (name, css colour)."""
+    dot = lambda n, c, cls="": f'<div class="swatch{cls}"><i style="background:{c}"></i><span class="label">{E(n)}</span></div>'
+    return ("@html", f'      <div class="swatches">\n        {dot(lead[0], lead[1], " lead")}\n        <div class="swatch-grid">' + "".join(dot(n, c) for n, c in others) + '</div>\n      </div>')
+def feature(img, alt, panel, big, name, text):
+    """A product feature: image on a colour panel, with a big figure, a name and live text."""
+    w, h = size(os.path.join(ROOT, "images/work", img))
+    return ("@html", f'''      <div class="feature">
+        <div class="feature-media" style="background:{panel}"><img src="../images/work/{img}" alt="{E(alt)}" width="{w}" height="{h}" loading="lazy"></div>
+        <div class="feature-text"><p class="feature-big">{E(big)}</p><h3>{E(name)}</h3><p>{E(text)}</p></div>
+      </div>''')
+def stats(img, alt, points, figures_):
+    """An image beside a list of live points, with a row of big live figures underneath."""
+    w, h = size(os.path.join(ROOT, "images/work", img))
+    pts = "".join(f'<div><span class="label">{E(k)}</span><p>{E(v)}</p></div>' for k, v in points)
+    figs = "".join(f'<div><span class="label">{E(k)}</span><p><b>{E(n)}</b> {E(u)}</p></div>' for k, n, u in figures_)
+    return ("@html", f'''      <div class="stats">
+        <div class="stats-media"><img src="../images/work/{img}" alt="{E(alt)}" width="{w}" height="{h}" loading="lazy"></div>
+        <div class="stats-points">{pts}</div>
+        <div class="stats-figures">{figs}</div>
+      </div>''')
+
+def size(path):
+    out = subprocess.run(["sips", "-g", "pixelWidth", "-g", "pixelHeight", path], capture_output=True, text=True).stdout
+    nums = [int(l.split(":")[1]) for l in out.splitlines() if "pixel" in l]
+    return nums[0], nums[1]
 
 PROJECTS = [
   dict(slug="micro-focus", title="Micro Focus Brand Identity", client="Micro Focus",
@@ -95,20 +133,55 @@ PROJECTS = [
                ("mf-website/b14.jpg", "Product page", "Product page on a desktop display"),
                ("mf-website/b15.jpg", "Product family pages", "Rows of product family page designs with colored headers"),
                ("mf-website/b16.jpg", "Product family", "Product family page on a desktop display with a second page beside it")]),
-  dict(slug="altra", title="Altra", client="Altra", lead_pos="50% 68%",
+  dict(slug="altra", title="Altra", client="Altra", lead_pos="50% 68%", accent="#b8d054",
        facts=[("Discipline", "Brand identity"), ("Scope", "Logo, footwear graphics"), ("Touchpoints", "Retail, outdoor, campaign")],
        intro="Altra is a Utah-based running company, and this work is a presentation of a new direction for the brand, with FPO images.",
-       desc="Altra brand identity by +3: logo, footwear graphics, retail environments and outdoor.",
-       images=[("altra/hero.jpg", "Trail running, high alpine", "Three trail runners on a ridge path below glaciated peaks"),
-               ("altra/b01.jpg", "Logo", "Altra brand presentation, slide 1: logo on an orange gradient")]
-         + [(f"altra/b{i:02d}.jpg", "", f"Altra brand presentation, slide {i}", "half") for i in range(2, 20)]
-         + [("altra/08.jpg", "Campaign", "Altra logo over a runner with a headlamp on a mountain trail at night")]),
-]
+       desc="Altra brand identity by +3: logo, color, footwear graphics, technology story, campaign and retail.",
+       images=[
+         ("altra/hero.jpg", "Trail running, high alpine", "Three trail runners on a ridge path below glaciated peaks"),
 
-def size(path):
-    out = subprocess.run(["sips", "-g", "pixelWidth", "-g", "pixelHeight", path], capture_output=True, text=True).stdout
-    nums = [int(l.split(":")[1]) for l in out.splitlines() if "pixel" in l]
-    return nums[0], nums[1]
+         chapter("Identity"),
+         ("altra/c01.jpg", "Logo", "White Altra logo on an orange gradient", "third"),
+         ("altra/c02.jpg", "Logo in the landscape", "White Altra logo over a snowy mountain range", "third"),
+         note("Why Altra?", "We weren’t started in some corporate office brainstorm session, but in the back room of a Wasatch Mountain running store. Our founders, elite athletes and running store managers, wanted a shoe that let you run the way you were born to. What began as experimental shoe alterations has transformed into the only shoe company to provide a cushioned Zero Drop™ platform and FootShape™ toe box."),
+
+         chapter("Color"),
+         swatches(("Pantone 382", "linear-gradient(90deg, #b8d054, #80c455)"),
+                  [("Pantone 400", "#80c455"), ("Pantone 278", "#ced758"), ("Pantone 1377", "#f25b62"),
+                   ("Pantone 432", "#31312f"), ("Pantone 429", "#9d9c9a"), ("Pantone 428", "#d0d4d5")]),
+
+         chapter("Sub-brands"),
+         ("altra/c03.jpg", "Fitness", "Fitness sub-brand mark in green beside a woman in a lime and white running top", "third"),
+         ("altra/c09.jpg", "Men’s", "Men’s sub-brand mark in orange over a runner at sunrise", "third"),
+         ("altra/c10.jpg", "Women’s", "Women’s sub-brand mark in red over a woman stretching in a city", "third"),
+
+         chapter("Footwear"),
+         feature("altra/shoe-superior.jpg", "Superior trail shoe in blue, lime and red", "#f1f1f3", "v3.0", "Superior",
+                 "Claw your way to the top with the all-new Superior. The Superior 2.0 updates our versatile, lightweight trail running shoe with more grip and less weight. The FootShape™ toe box lets your toes relax and spread out in uphill and downhill trail conditions while the fully cushioned Zero Drop™ platform helps you maintain proper form across long distances. TrailClaw™ outsole technology features canted lugs beneath your metatarsals for ultimate gripping in the gnarliest of terrain. A removable StoneGuard™ rock protection plate protects your feet from sharp rocks and can be removed when being used on less demanding terrain. InnerFlex™ midsole technology gives your foot that extra degree of responsiveness across unpredictable terrain. Improve your rocky relationship with the new Superior 2.0."),
+         feature("altra/shoe-lonepeak.jpg", "Lone Peak trail shoe in yellow, lime and black", "#f1f1f3", "v2.0", "Lone Peak",
+                 "The Lone Peak 2.0™ was inspired by one of the most rocky, rugged mountains in the Wasatch Range and was designed to tackle the gnarly terrain of the Wasatch 100. The FootShape™ toe box allows your toes to relax and spread out naturally for more comfort and stability in uphill and downhill trail conditions."),
+         ("altra/c11.jpg", "Colorways", "Four trail shoes in green, blue, lime and red colorways", "third"),
+         ("altra/c12.jpg", "Pattern series", "Four trail shoes with halftone, harlequin, hexagon and doodle patterns", "third"),
+         ("altra/c13.jpg", "Pattern series", "Four trail shoes with dot, circle and triangle patterns", "third"),
+
+         chapter("Technology"),
+         stats("altra/xray.jpg", "X-ray of a foot on a blue to green gradient with three callouts",
+               [("Flex_Free", "Simple motion free to flow as the Altra construction is set at the proper angle and weight distribution."),
+                ("Zero_Drop", "Encourages low-impact landing with a bent knee and a soft foot strike."),
+                ("Foot_Shape", "Lets toes relax and spread out naturally for more speed and stability.")],
+               [("Run stats", "344K", "/ 2015"), ("Run injuries", "65%", "uptake"), ("Run form", "15%", "increase")]),
+
+         chapter("Campaign"),
+         ("altra/c06.jpg", "Born to run", "Born to run headline over a green alpine valley", "third"),
+         ("altra/c15.jpg", "Run like a girl", "Run like a girl headline beside a woman in a black Altra top, with red diagonal shapes", "third"),
+         ("altra/c19.jpg", "Brand in the landscape", "Altra logo over two runners below misty rock towers", "third"),
+         ("altra/c16.jpg", "Billboard", "Born to run billboard with a runner at sunrise", "third"),
+         ("altra/c17.jpg", "Storefront", "Store window with a large photo of a runner on a pier", "third"),
+         ("altra/c18.jpg", "Retail", "Store interior with a curved Altra display wall and a shoe on a plinth", "third"),
+
+         ("altra/dusk.jpg", "Dusk", "Runner in a blue jacket moving fast across a dark hillside at dusk", "bleed:50% 45%"),
+       ]),
+]
 
 WORK = open(os.path.join(ROOT, "work.html")).read()
 def number(slug):
@@ -118,10 +191,15 @@ def number(slug):
     return m.group(1)
 
 def figures(p):
-    imgs, out, warn = p["images"], [], []
-    for i, img in enumerate(imgs, 1):
-        file, caption, alt = img[:3]
-        half = len(img) > 3 and img[3] == "half"
+    entries, out, warn = p["images"], [], []
+    imgs = [e for e in entries if e[0] != "@html"]
+    i = 0
+    for e in entries:
+        if e[0] == "@html":                          # a live block: goes in as it is
+            out.append(e[1]); continue
+        i += 1
+        file, caption, alt = e[:3]
+        flag = e[3] if len(e) > 3 else ""
         w, h = size(os.path.join(ROOT, "images/work", file.split("?")[0]))  # "?v=2" on a name forces a refetch
         tall = h > w * 0.85          # squarish or taller: narrowed
         wide = h <= w * 0.7          # wide enough to run edge to edge
@@ -130,7 +208,8 @@ def figures(p):
             cls = "bleed"
             if p.get("lead_pos"): cls, style = "bleed lead", f' style="object-position: {p["lead_pos"]}"'
             elif not wide: warn.append(f'{p["slug"]}: the lead image is not wide; choose a wider one or set lead_pos (rule 2)')
-        elif half: cls = "half"                      # rule 4
+        elif flag.startswith("bleed:"): cls, style = "bleed lead", f' style="object-position: {flag[6:]}"'
+        elif flag in ("half", "third"): cls = flag   # rule 4
         elif tall: cls = "tall"                      # rule 4
         elif i == len(imgs) and wide: cls = "bleed"  # rule 5: close
         else: cls = ""
@@ -141,8 +220,8 @@ def figures(p):
       </figure>''')
     # halves must come in pairs
     run = 0
-    for img in imgs + [("", "", "")]:
-        if len(img) > 3 and img[3] == "half": run += 1
+    for e in imgs + [("", "", "")]:
+        if len(e) > 3 and e[3] == "half": run += 1
         else:
             if run % 2: warn.append(f'{p["slug"]}: a run of {run} "half" images is odd; one will sit alone')
             run = 0
@@ -194,7 +273,7 @@ def page(p):
     </ul>
   </nav>
 
-  <main>
+  <main{f' style="--project: {p["accent"]}"' if p.get("accent") else ""}>
     <section class="project-head row">
       <a class="back label" href="../work.html">← All work</a>
       <h1>{t}</h1>
@@ -218,5 +297,5 @@ for p in PROJECTS:
     warn, out = page(p)
     with open(os.path.join(ROOT, "work", p["slug"] + ".html"), "w") as f:
         f.write(out)
-    print("built work/%s.html (%d images)" % (p["slug"], len(p["images"])))
+    print("built work/%s.html (%d images)" % (p["slug"], len([e for e in p["images"] if e[0] != "@html"])))
     for w in warn: print("  note:", w)
