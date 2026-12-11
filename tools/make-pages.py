@@ -4,21 +4,21 @@
 Run from anywhere:  python3 tools/make-pages.py
 Each image entry is (file, layout, caption, alt) with an optional fifth item, the focus point
 for a cropped image (CSS object-position, e.g. "50% 68%"). layout is "" (in the page margins),
-"half" (two side by side), "bleed" (edge to edge) or "bleed hero" (edge to edge, cropped to a
+"half" (two side by side), "bleed" (edge to edge) or "bleed lead" (edge to edge, cropped to a
 wide frame). "intro" is live text shown after the first image, set on the page grid.
 Edit the list, run the script, done.
 """
 import os, subprocess, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "10"  # bump when styles.css changes so browsers fetch the new copy
+V = "11"  # bump when styles.css changes so browsers fetch the new copy
 
 PROJECTS = [
   dict(slug="altra", num="007", title="Altra", client="Altra",
        facts=[("Discipline", "Brand identity"), ("Scope", "Logo, footwear graphics"), ("Touchpoints", "Retail, outdoor, campaign")],
        intro="Altra is a Utah-based running company, and this work is a presentation of a new direction for the brand, with FPO images.",
        desc="Altra brand identity by +3: logo, footwear graphics, retail environments and outdoor.",
-       images=[("altra/hero.jpg", "bleed hero", "Trail running, high alpine", "Three trail runners on a ridge path below glaciated peaks", "50% 68%")]
+       images=[("altra/hero.jpg", "bleed lead", "Trail running, high alpine", "Three trail runners on a ridge path below glaciated peaks", "50% 68%")]
          + [(f"altra/b{i:02d}.jpg", "half", "", f"Altra brand presentation, slide {i}") for i in range(1, 20)]
          + [("altra/08.jpg", "bleed", "Campaign", "Altra logo over a runner with a headlamp on a mountain trail at night")]),
   dict(slug="mf-universe", num="002", title="Micro Focus Universe 2021", client="Micro Focus",

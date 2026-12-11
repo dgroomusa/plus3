@@ -312,9 +312,9 @@ html, body { overflow-x: clip; }
 .gallery:has(+ .project-intro) { padding-bottom: 0; }
 
 /* Hero image: edge to edge and cropped to a wide frame; the focus point is set per image */
-.gallery figure.hero img { aspect-ratio: 16 / 9; object-fit: cover; max-height: 92vh; }
+.gallery figure.lead img { aspect-ratio: 16 / 9; object-fit: cover; max-height: 92vh; }
 @media (max-width: 800px) {
   .project-intro .pi-project, .project-intro .pi-desc { grid-column: 1 / 13; }
   .project-intro .pi-desc { margin-top: 32px; }
-  .gallery figure.hero img { aspect-ratio: 4 / 5; }
+  .gallery figure.lead img { aspect-ratio: 4 / 5; }
 }
