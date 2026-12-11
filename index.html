@@ -11,141 +11,71 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <a class="skip" href="#work">Skip to work</a>
+<body class="home">
+  <a class="skip" href="#featured">Skip to featured work</a>
 
   <nav class="nav row">
     <a class="logo" href="./"><span>+</span>3</a>
     <ul>
-      <li><a href="#work">Work</a></li>
+      <li><a href="work.html">Work</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
 
   <main>
-    <section class="hero row">
-      <h1>Brand is the sum of every experience<em>.</em></h1>
-      <p class="lede-label label"><b>●</b> Brand experience</p>
-      <p class="lede">Perception of a brand is the result of experience. +3 works on all three parts of it: the strategy, the identity and the touchpoints where people meet it.</p>
+    <!-- Hero: a field of dots that forms +3. Move the mouse to push the dots; click to send a ripple. -->
+    <section class="field" aria-label="+3 Design studio">
+      <canvas id="dots" aria-hidden="true"></canvas>
+      <div class="field-text row">
+        <h1>Brand is the sum of every experience<em>.</em></h1>
+        <ul class="field-services label">
+          <li><b>01/</b> Brand strategy</li>
+          <li><b>02/</b> Creative identities</li>
+          <li><b>03/</b> Appropriate touchpoints</li>
+        </ul>
+        <p class="field-hint label" aria-hidden="true">Move to disturb · Click to ripple</p>
+      </div>
     </section>
 
-    <section id="work" class="section row" aria-labelledby="work-title">
-      <p class="label"><b>01</b> Work</p>
-      <div class="content">
-        <h2 id="work-title">Selected work</h2>
+    <!-- Featured: three projects rotate every 7 seconds. Hover or focus pauses; the numbers switch slides. -->
+    <section id="featured" class="featured" aria-roledescription="carousel" aria-label="Featured work">
+      <div class="feature-bar row">
+        <p class="label"><b>01</b> Featured</p>
+        <div class="feature-tabs" role="tablist" aria-label="Featured projects">
+          <button role="tab" aria-selected="true" aria-controls="f1" id="t1"><span class="label">01</span><i></i></button>
+          <button role="tab" aria-selected="false" aria-controls="f2" id="t2" tabindex="-1"><span class="label">02</span><i></i></button>
+          <button role="tab" aria-selected="false" aria-controls="f3" id="t3" tabindex="-1"><span class="label">03</span><i></i></button>
+        </div>
+        <a class="label all-link" href="work.html">All work →</a>
       </div>
-      <!-- Each project is one <li>. Copy a tile to add a project; images live in images/work/. -->
-      <ol class="tiles">
-          <li class="tile">
-            <img src="images/work/micro-focus.jpg" alt="Micro Focus: brand identity" loading="lazy" width="1400" height="800">
-            <p><span class="num">001</span><span class="title">Micro Focus</span><span class="what">Brand identity</span></p>
-          </li>
-          <li class="tile">
-            <img src="images/work/mf-universe.jpg" alt="Micro Focus Universe: event brand" loading="lazy" width="1400" height="800">
-            <p><span class="num">002</span><span class="title">Micro Focus Universe</span><span class="what">Event brand</span></p>
-          </li>
-          <li class="tile">
-            <img src="images/work/jaguar-racing.jpg" alt="Jaguar Racing × Micro Focus: sponsorship" loading="lazy" width="1400" height="800">
-            <p><span class="num">003</span><span class="title">Jaguar Racing × Micro Focus</span><span class="what">Sponsorship</span></p>
-          </li>
-          <li class="tile">
-            <img src="images/work/susecon.jpg" alt="SUSECON: event identity" loading="lazy" width="1400" height="800">
-            <p><span class="num">004</span><span class="title">SUSECON</span><span class="what">Event identity</span></p>
-          </li>
-          <li class="tile">
-            <img src="images/work/novell.jpg" alt="Novell: mobile app" loading="lazy" width="1400" height="800">
-            <p><span class="num">005</span><span class="title">Novell</span><span class="what">Mobile app</span></p>
-          </li>
-          <li class="tile">
-            <img src="images/work/novell-2.jpg" alt="Novell: campaign" loading="lazy" width="1400" height="800">
-            <p><span class="num">006</span><span class="title">Novell</span><span class="what">Campaign</span></p>
-          </li>
-          <li class="tile"><a href="work/altra.html">
-            <img src="images/work/altra.jpg" alt="" loading="lazy" width="1400" height="800">
-            <p><span class="num">007</span><span class="title">Altra <span class="go" aria-hidden="true">→</span></span><span class="what">Brand identity</span></p>
-          </a></li>
-          <li class="tile">
-            <img src="images/work/kuali.jpg" alt="Kuali: brand identity" loading="lazy" width="1400" height="800">
-            <p><span class="num">008</span><span class="title">Kuali</span><span class="what">Brand identity</span></p>
-          </li>
-          <li class="tile">
-            <img src="images/work/simplifile.jpg" alt="Simplifile: brand identity" loading="lazy" width="1400" height="800">
-            <p><span class="num">009</span><span class="title">Simplifile</span><span class="what">Brand identity</span></p>
-          </li>
-          <li class="tile">
-            <img src="images/work/xing.jpg" alt="Xing: brand identity" loading="lazy" width="1400" height="800">
-            <p><span class="num">010</span><span class="title">Xing</span><span class="what">Brand identity</span></p>
-          </li>
-          <li class="tile">
-            <img src="images/work/marimekko.jpg" alt="Marimekko: packaging" loading="lazy" width="1400" height="800">
-            <p><span class="num">011</span><span class="title">Marimekko</span><span class="what">Packaging</span></p>
-          </li>
-          <li class="tile">
-            <img src="images/work/led-zeppelin.jpg" alt="Led Zeppelin: book design" loading="lazy" width="1400" height="800">
-            <p><span class="num">012</span><span class="title">Led Zeppelin</span><span class="what">Book design</span></p>
-          </li>
-          <li class="tile">
-            <img src="images/work/wonderland.jpg" alt="Wonderland: editorial" loading="lazy" width="1400" height="800">
-            <p><span class="num">013</span><span class="title">Wonderland</span><span class="what">Editorial</span></p>
-          </li>
-          <li class="tile">
-            <img src="images/work/8kinds.jpg" alt="8 Kinds of Wonderful: editorial" loading="lazy" width="1400" height="800">
-            <p><span class="num">014</span><span class="title">8 Kinds of Wonderful</span><span class="what">Editorial</span></p>
-          </li>
-          <li class="tile">
-            <img src="images/work/mini.jpg" alt="Mini: editorial" loading="lazy" width="1400" height="800">
-            <p><span class="num">015</span><span class="title">Mini</span><span class="what">Editorial</span></p>
-          </li>
-          <li class="tile">
-            <img src="images/work/chester-zoo.jpg" alt="Chester Zoo: brand identity" loading="lazy" width="1400" height="800">
-            <p><span class="num">016</span><span class="title">Chester Zoo</span><span class="what">Brand identity</span></p>
-          </li>
-          <li class="tile">
-            <img src="images/work/3181.jpg" alt="31/81: brand identity" loading="lazy" width="1400" height="800">
-            <p><span class="num">017</span><span class="title">31/81</span><span class="what">Brand identity</span></p>
-          </li>
-          <li class="tile">
-            <img src="images/work/goyo.jpg" alt="Goyo: brand identity" loading="lazy" width="1400" height="800">
-            <p><span class="num">018</span><span class="title">Goyo</span><span class="what">Brand identity</span></p>
-          </li>
-          <li class="tile">
-            <img src="images/work/marks.jpg" alt="PlayBox: logo design" loading="lazy" width="1400" height="800">
-            <p><span class="num">019</span><span class="title">PlayBox</span><span class="what">Logo design</span></p>
-          </li>
-          <li class="tile">
-            <img src="images/work/cycle-marks.jpg" alt="Cycle marks: logo design" loading="lazy" width="1400" height="800">
-            <p><span class="num">020</span><span class="title">Cycle marks</span><span class="what">Logo design</span></p>
-          </li>
-          <li class="tile">
-            <img src="images/work/nixie.jpg" alt="Nixie: brand identity" loading="lazy" width="1400" height="800">
-            <p><span class="num">021</span><span class="title">Nixie</span><span class="what">Brand identity</span></p>
-          </li>
-          <li class="tile">
-            <img src="images/work/pero.jpg" alt="Pero: brand identity" loading="lazy" width="1400" height="800">
-            <p><span class="num">022</span><span class="title">Pero</span><span class="what">Brand identity</span></p>
-          </li>
-          <li class="tile">
-            <img src="images/work/slab.jpg" alt="Slab: brand identity" loading="lazy" width="1400" height="800">
-            <p><span class="num">023</span><span class="title">Slab</span><span class="what">Brand identity</span></p>
-          </li>
-          <li class="tile">
-            <img src="images/work/sprouts.jpg" alt="Sprouts: brand identity" loading="lazy" width="1400" height="800">
-            <p><span class="num">024</span><span class="title">Sprouts</span><span class="what">Brand identity</span></p>
-          </li>
-          <li class="tile">
-            <img src="images/work/basic.jpg" alt="Basic: packaging" loading="lazy" width="1400" height="800">
-            <p><span class="num">025</span><span class="title">Basic</span><span class="what">Packaging</span></p>
-          </li>
-          <li class="tile">
-            <img src="images/work/az.jpg" alt="AZ: web design" loading="lazy" width="1400" height="800">
-            <p><span class="num">026</span><span class="title">AZ</span><span class="what">Web design</span></p>
-          </li>
-          <li class="tile">
-            <img src="images/work/lw.jpg" alt="LW: brand identity" loading="lazy" width="1400" height="800">
-            <p><span class="num">027</span><span class="title">LW</span><span class="what">Brand identity</span></p>
-          </li>
-      </ol>
+
+      <div class="slides">
+        <article class="slide is-active" id="f1" role="tabpanel" aria-labelledby="t1">
+          <a href="work/altra.html" class="slide-media" tabindex="-1" aria-hidden="true"><img src="images/work/altra/01.jpg" alt="" width="2000" height="706"></a>
+          <div class="slide-text row">
+            <h2><a href="work/altra.html">Altra</a></h2>
+            <p class="label">Brand identity · Retail · Outdoor</p>
+            <a class="slide-link" href="work/altra.html">View project →</a>
+          </div>
+        </article>
+        <article class="slide" id="f2" role="tabpanel" aria-labelledby="t2" hidden>
+          <a href="work.html" class="slide-media" tabindex="-1" aria-hidden="true"><img src="images/work/mf-universe.jpg" alt="" width="1400" height="800" loading="lazy"></a>
+          <div class="slide-text row">
+            <h2><a href="work.html">Micro Focus Universe</a></h2>
+            <p class="label">Event brand</p>
+            <a class="slide-link" href="work.html">See all work →</a>
+          </div>
+        </article>
+        <article class="slide" id="f3" role="tabpanel" aria-labelledby="t3" hidden>
+          <a href="work.html" class="slide-media" tabindex="-1" aria-hidden="true"><img src="images/work/jaguar-racing.jpg" alt="" width="1400" height="800" loading="lazy"></a>
+          <div class="slide-text row">
+            <h2><a href="work.html">Jaguar Racing × Micro Focus</a></h2>
+            <p class="label">Sponsorship</p>
+            <a class="slide-link" href="work.html">See all work →</a>
+          </div>
+        </article>
+      </div>
     </section>
 
     <section id="about" class="section row" aria-labelledby="about-title">
@@ -181,5 +111,6 @@
     <p class="label"><a href="#top" onclick="window.scrollTo(0,0);return false;">Back to top ↑</a></p>
   </footer>
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script src="home.js"></script>
 </body>
 </html>
