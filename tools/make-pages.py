@@ -10,6 +10,7 @@ THE LAYOUT RULES (applied by this script, so every project page is the same):
                (or set lead_pos to crop a taller one to a wide frame).
   3. Intro     Live text right after the lead image: Project on the left, Description on
                the right. Never a picture of text. A blank line in the text starts a new paragraph.
+               The description shows five lines at most; longer text gets a "More +" control.
   4. Body      Every other image sits inside the page margins at full width.
                "half" puts two images side by side; use it in pairs.
                Squarish and tall images (page-length screenshots) are narrowed automatically
@@ -28,7 +29,7 @@ that focus point, and accent (a colour) to tint the labels of its live blocks. T
 import os, re, subprocess, html, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "16"  # bump when styles.css changes so browsers fetch the new copy
+V = "17"  # bump when styles.css changes so browsers fetch the new copy
 
 E = html.escape
 def chapter(label):
@@ -287,7 +288,10 @@ def page(p):
 
     <section class="project-intro row" aria-label="About this project">
       <div class="pi-project"><span class="label">Project</span><p>{t}</p></div>
-      <div class="pi-desc"><span class="label">Description</span>{"".join("<p>" + html.escape(x.strip()) + "</p>" for x in p["intro"].split(chr(10) * 2))}</div>
+      <div class="pi-desc"><span class="label">Description</span>
+        <div class="pi-text" id="description">{"".join("<p>" + html.escape(x.strip()) + "</p>" for x in p["intro"].split(chr(10) * 2))}</div>
+        <button class="more label" type="button" aria-expanded="false" aria-controls="description" hidden>More +</button>
+      </div>
     </section>
 
     <section class="gallery row" aria-label="{t} project images, continued">'''
@@ -335,6 +339,7 @@ def page(p):
     <p class="label">© 2026 +3 Design studio</p>
     <p class="label"><a href="../work.html">All work →</a></p>
   </footer>
+  <script src="../project.js?v={V}"></script>
 </body>
 </html>
 '''
