@@ -1,4 +1,4 @@
-/* DG-creative: Swiss / International Typographic Style, dark.
+/* +3: Swiss / International Typographic Style, dark.
    One 12-column grid, one grotesk family, flush-left ragged-right, hairline rules, one red.
    Change the tokens to restyle everything. */
 :root {
@@ -52,8 +52,8 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .label b { color: var(--accent); font-weight: 500; }
 
 /* Nav */
-.nav { padding-top: 20px; padding-bottom: 20px; align-items: baseline; }
-.logo { grid-column: 1 / 4; font-weight: 700; font-size: 15px; letter-spacing: -0.01em; }
+.nav { padding-top: 20px; padding-bottom: 20px; align-items: center; }
+.logo { grid-column: 1 / 4; font-weight: 700; font-size: 26px; line-height: 1; letter-spacing: -0.04em; }
 .logo span { color: var(--accent); }
 .nav .role { grid-column: 4 / 7; }
 .nav ul { grid-column: 7 / 13; display: flex; gap: var(--gutter); list-style: none; margin: 0; padding: 0; justify-content: flex-end; }

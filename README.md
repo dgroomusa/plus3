@@ -1,6 +1,6 @@
-# DG-creative
+# +3
 
-David Groom's design portfolio. Plain HTML and CSS, no build step, hosted on GitHub Pages.
++3, David Groom's design studio site. Plain HTML and CSS, no build step, hosted on GitHub Pages.
 
 ## Preview locally
 
