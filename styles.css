@@ -1,4 +1,4 @@
-/* +3: Swiss / International Typographic Style, dark.
+/* +3: Swiss / International Typographic Style, dark. Geist + Geist Mono (free stand-ins for TWK Everett).
    One 12-column grid, one grotesk family, flush-left ragged-right, hairline rules, one red.
    Change the tokens to restyle everything. */
 :root {
@@ -7,10 +7,11 @@
   --muted: #9a9a95;      /* 7.1:1 on --bg */
   --line: #2a2a28;
   --accent: #ffe500;     /* bright yellow, 15:1 on --bg */
-  --sans: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --max: 1440px;
-  --gutter: clamp(16px, 2.5vw, 32px);
-  --margin: clamp(20px, 4vw, 56px);
+  --sans: "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: "Geist Mono", ui-monospace, Menlo, monospace;
+  --max: 2200px;
+  --gutter: clamp(16px, 2vw, 40px);
+  --margin: clamp(20px, 2.5vw, 48px);
   color-scheme: dark;
 }
 
@@ -21,7 +22,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   font: 400 16px/1.5 var(--sans);
-  font-feature-settings: "ss01", "cv11", "tnum";
+  font-feature-settings: "tnum";
   -webkit-font-smoothing: antialiased;
 }
 a { color: inherit; text-decoration: none; }
@@ -43,9 +44,10 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 /* Small caps labels: the system's only "decoration" */
 .label {
+  font-family: var(--mono);
   font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
+  font-weight: 400;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -53,7 +55,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 /* Nav */
 .nav { padding-top: 20px; padding-bottom: 20px; align-items: center; }
-.logo { grid-column: 1 / 7; font-weight: 700; font-size: 26px; line-height: 1; letter-spacing: -0.04em; }
+.logo { grid-column: 1 / 7; font-weight: 600; font-size: 26px; line-height: 1; letter-spacing: -0.03em; }
 .logo span { color: var(--accent); }
 .nav ul { grid-column: 7 / 13; display: flex; gap: var(--gutter); list-style: none; margin: 0; padding: 0; justify-content: flex-end; }
 .nav ul a { font-size: 15px; font-weight: 500; }
@@ -65,9 +67,9 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   grid-column: 1 / 12;
   margin: 0;
   font-size: clamp(44px, 8.4vw, 132px);
-  font-weight: 700;
+  font-weight: 500;
   line-height: 0.95;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.035em;
 }
 .hero h1 em { font-style: normal; color: var(--accent); }
 .hero .lede { grid-column: 7 / 12; margin: clamp(32px, 5vw, 64px) 0 0; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.45; color: var(--muted); }
@@ -80,9 +82,9 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .section h2 {
   margin: 0 0 clamp(32px, 4vw, 56px);
   font-size: clamp(32px, 4.2vw, 64px);
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.03em;
 }
 
 /* Work index: numbered rows, the Swiss list */
@@ -108,7 +110,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .facts div { border-top: 1px solid var(--line); padding-top: 12px; }
 .facts p { font-size: 15px; color: var(--muted); margin: 8px 0 0; }
 
-.contact-link { font-size: clamp(32px, 5vw, 72px); font-weight: 700; letter-spacing: -0.04em; line-height: 1; border-bottom: 2px solid var(--accent); }
+.contact-link { font-size: clamp(32px, 5vw, 72px); font-weight: 500; letter-spacing: -0.03em; line-height: 1; border-bottom: 2px solid var(--accent); }
 .contact-link:hover { color: var(--accent); }
 
 /* Footer */
@@ -120,7 +122,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .project-head { padding-top: clamp(48px, 8vw, 120px); padding-bottom: 40px; }
 .project-head .back { grid-column: 1 / 13; margin-bottom: clamp(40px, 6vw, 80px); }
 .project-head .back:hover { color: var(--accent); }
-.project-head h1 { grid-column: 1 / 11; margin: 0 0 clamp(40px, 6vw, 80px); font-size: clamp(44px, 7.5vw, 120px); font-weight: 700; line-height: 0.95; letter-spacing: -0.045em; }
+.project-head h1 { grid-column: 1 / 11; margin: 0 0 clamp(40px, 6vw, 80px); font-size: clamp(44px, 7.5vw, 120px); font-weight: 500; line-height: 0.95; letter-spacing: -0.035em; }
 .project-head .meta { grid-column: span 3; border-top: 1px solid var(--line); padding-top: 12px; }
 .project-head .meta p { margin: 6px 0 0; font-size: 15px; }
 .cover { grid-column: 1 / 13; aspect-ratio: 16 / 9; background: #1a1a19; margin-bottom: clamp(64px, 9vw, 128px); }
@@ -205,3 +207,13 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (max-width: 800px) {
   .gallery figure.half { grid-column: 1 / 13; }
 }
+
+/* Opened-up grid: more air between and around everything */
+.section { padding-top: 24px; padding-bottom: clamp(96px, 12vw, 200px); }
+.hero { padding-top: clamp(120px, 20vw, 320px); padding-bottom: clamp(96px, 12vw, 200px); }
+.tiles { gap: clamp(56px, 6vw, 112px) var(--gutter); margin-top: clamp(16px, 2vw, 32px); }
+.tile .num, .tile .what { font-family: var(--mono); font-size: 12px; }
+.tile .title { font-size: 17px; font-weight: 500; }
+.index .num, .index .what, .index .year { font-family: var(--mono); }
+.gallery { row-gap: clamp(48px, 6vw, 112px); }
+.services p, .index .title { font-weight: 500; }
