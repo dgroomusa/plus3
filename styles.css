@@ -6,7 +6,7 @@
   --ink: #f2f2ef;
   --muted: #9a9a95;      /* 7.1:1 on --bg */
   --line: #2a2a28;
-  --accent: #ff3b1f;     /* Swiss red, 5.6:1 on --bg */
+  --accent: #ffe500;     /* bright yellow, 15:1 on --bg */
   --sans: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --max: 1440px;
   --gutter: clamp(16px, 2.5vw, 32px);
@@ -53,9 +53,8 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 /* Nav */
 .nav { padding-top: 20px; padding-bottom: 20px; align-items: center; }
-.logo { grid-column: 1 / 4; font-weight: 700; font-size: 26px; line-height: 1; letter-spacing: -0.04em; }
+.logo { grid-column: 1 / 7; font-weight: 700; font-size: 26px; line-height: 1; letter-spacing: -0.04em; }
 .logo span { color: var(--accent); }
-.nav .role { grid-column: 4 / 7; }
 .nav ul { grid-column: 7 / 13; display: flex; gap: var(--gutter); list-style: none; margin: 0; padding: 0; justify-content: flex-end; }
 .nav ul a { font-size: 15px; font-weight: 500; }
 .nav ul a:hover { color: var(--accent); }
@@ -128,9 +127,8 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .project-body h2 { font-size: clamp(24px, 2.4vw, 32px); margin-bottom: 20px; }
 
 @media (max-width: 800px) {
-  .nav .role { display: none; }
-  .logo { grid-column: 1 / 5; }
-  .nav ul { grid-column: 5 / 13; }
+  .logo { grid-column: 1 / 7; }
+  .nav ul { grid-column: 7 / 13; }
   .hero h1, .hero .lede, .hero .lede-label { grid-column: 1 / 13; }
   .hero .lede-label { margin-top: 40px; }
   .hero .lede { margin-top: 12px; }
@@ -188,4 +186,22 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (max-width: 600px) {
   .tiles { grid-template-columns: 1fr; }
   .services { grid-template-columns: 1fr; row-gap: 20px; }
+}
+
+/* Project gallery: images on the full 12 columns; .half takes 6 */
+.gallery { row-gap: clamp(32px, 4vw, 56px); padding-bottom: clamp(64px, 9vw, 128px); }
+.gallery figure { grid-column: 1 / 13; margin: 0; }
+.gallery figure.half { grid-column: span 6; }
+.gallery img { display: block; width: 100%; height: auto; background: #1a1a19; }
+.gallery figcaption { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+
+/* Linked work tiles */
+.tile a { display: block; }
+.tile a img { transition: opacity .2s; }
+.tile a:hover img { opacity: .85; }
+.tile a:hover .title { color: var(--accent); }
+.tile .go { color: var(--accent); }
+
+@media (max-width: 800px) {
+  .gallery figure.half { grid-column: 1 / 13; }
 }
