@@ -2,7 +2,7 @@
    1. Dot field: a hexagonal grid of dots across the hero. The dots inside "+3" are bright (the
       plus in yellow); the rest are faint. On load the number counts up 0 → 1 → 2 → 3 as the dots
       fly in; every click (away from links) counts it up again and sends a ripple. The pointer
-      pushes dots away and they spring home. Size and colour ease, so nothing flickers.
+      pushes dots away and they spring home; the background dots never change colour or size.
       With reduced motion the field shows a still +3.
    2. Featured carousel: three slides, auto-advance every 7 s, paused on hover/focus. */
 
@@ -133,19 +133,16 @@
     const glyphR = W < 700 ? 2.1 : 2.6;
     // Batch dots by colour and brightness level so the canvas changes fill only a few times a frame.
     // Everything eases (distance from the pointer, digit fades), so nothing pops on or off.
-    const LEVELS = 8;
+    const LEVELS = 16;
     const plus = [], field0 = [];
-    const near = Array.from({ length: LEVELS + 1 }, () => []);   // faint dots warming to yellow
     const lit = Array.from({ length: LEVELS + 1 }, () => []);    // digit dots fading in and out
     for (const d of dots) {
       const n = pointer.active ? smooth(1 - Math.hypot(d.x - pointer.x, d.y - pointer.y) / R) : 0;
       if (d.plus) { plus.push(d.x, d.y, glyphR + n * 1.4); continue; }
       const L = Math.round((d.lit || 0) * LEVELS);
-      const rFaint = 1.1 + n * 1.3, rLit = glyphR + n * 1.4;
-      if (L < LEVELS) {
-        const lv = Math.round(n * LEVELS);
-        (lv ? near[lv] : field0).push(d.x, d.y, rFaint);
-      }
+      const rFaint = 1.1, rLit = glyphR + n * 1.4;
+      // background dots stay the same faint grey and size: they only move out of the way
+      if (L < LEVELS) field0.push(d.x, d.y, 1.1);
       if (L > 0) lit[L].push(d.x, d.y, rFaint + (rLit - rFaint) * (L / LEVELS));
     }
     const paint = (arr, style, alpha = 1) => {
@@ -155,7 +152,6 @@
       ctx.fill();
     };
     paint(field0, FAINT);
-    for (let lv = 1; lv <= LEVELS; lv++) { paint(near[lv], FAINT); paint(near[lv], ACCENT, (lv / LEVELS) * 0.75); }
     for (let L = 1; L <= LEVELS; L++) paint(lit[L], INK, L / LEVELS);
     paint(plus, ACCENT);
     ctx.globalAlpha = 1;
