@@ -1,7 +1,9 @@
 /* +3 home page
-   1. Dot field: a hexagonal grid of dots across the hero. Dots inside the "+3" glyph are
-      bright (the plus in yellow); the rest are faint. The pointer pushes dots away and they
-      spring home; a click sends a ripple. Size and colour ease with distance, so nothing flickers. With reduced motion the field is drawn once, still.
+   1. Dot field: a hexagonal grid of dots across the hero. The dots inside "+3" are bright (the
+      plus in yellow); the rest are faint. On load the number counts up 0 → 1 → 2 → 3 as the dots
+      fly in; every click (away from links) counts it up again and sends a ripple. The pointer
+      pushes dots away and they spring home. Size and colour ease, so nothing flickers.
+      With reduced motion the field shows a still +3.
    2. Featured carousel: three slides, auto-advance every 7 s, paused on hover/focus. */
 
 (() => {
@@ -15,28 +17,48 @@
   const INK = css.getPropertyValue('--ink').trim() || '#f2f2ef';
   const ACCENT = css.getPropertyValue('--accent').trim() || '#ffe500';
   const FAINT = '#34342f';
+  const DIGITS = ['0', '1', '2', '3'];
+  const STEP_MS = 260;          // time between numbers when counting
+  const INTRO_DELAY = 700;      // let the dots arrive before the count starts
 
   let W = 0, H = 0, dpr = 1, dots = [], running = false, visible = true;
   const pointer = { x: -9999, y: -9999, active: false };
   const ripples = [];
-  let t0 = performance.now();
+  const count = { digit: reduce ? 3 : 0, next: 0 }; // next: time of the next step, 0 = idle
+
+  function countUp(delay) {
+    if (reduce) return;
+    setDigit(0);
+    count.next = performance.now() + delay;
+  }
+  function setDigit(n) {
+    const prev = count.digit; count.digit = n;
+    if (prev === n) return;
+    // dots that switch on or off get a small kick, so each number lands with a little burst
+    for (const d of dots) {
+      if (!d.mask) continue;
+      const was = (d.mask >> prev) & 1, now = (d.mask >> n) & 1;
+      if (was !== now) { const a = Math.random() * 6.283; d.vx += Math.cos(a) * 2.2; d.vy += Math.sin(a) * 2.2; }
+    }
+  }
 
   function glyphMasks(w, h) {
-    // Draw "+" and "3" on offscreen canvases so each dot can ask "am I inside a glyph?"
+    // Draw "+" and each digit on offscreen canvases so each dot can ask "am I inside it?"
     const size = Math.min(w * (w < 700 ? 0.78 : 0.56), h * 0.82);
     const make = () => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c.getContext('2d'); };
-    const plus = make(), three = make();
     const font = `600 ${size}px Geist, "Helvetica Neue", Arial, sans-serif`;
-    plus.font = three.font = font;
-    plus.textBaseline = three.textBaseline = 'middle';
-    const wPlus = plus.measureText('+').width, wThree = plus.measureText('3').width;
+    const probe = make(); probe.font = font;
+    const wPlus = probe.measureText('+').width, wThree = probe.measureText('3').width;
     const total = wPlus + wThree * 0.98;
     // Swiss: hang the glyph off the right of the grid on wide screens, centre it on phones
     const x0 = w < 700 ? (w - total) / 2 : w - total - w * 0.04;
     const y = h * (w < 700 ? 0.40 : 0.47);
-    plus.fillText('+', x0, y);
-    three.fillText('3', x0 + wPlus * 0.98, y);
-    return [plus.getImageData(0, 0, w, h).data, three.getImageData(0, 0, w, h).data];
+    const xd = x0 + wPlus * 0.98;
+    const draw = (ch, x) => { const g = make(); g.font = font; g.textBaseline = 'middle'; g.fillText(ch, x, y); return g.getImageData(0, 0, w, h).data; };
+    const plus = draw('+', x0);
+    // every digit is centred in the space the 3 takes, so the count stays in one place
+    const digits = DIGITS.map(ch => draw(ch, xd + (wThree - probe.measureText(ch).width) / 2));
+    return { plus, digits };
   }
 
   function build() {
@@ -49,33 +71,38 @@
 
     const gap = W < 700 ? 13 : W < 1200 ? 16 : 18;
     const rowH = gap * Math.sqrt(3) / 2;
-    const [mPlus, mThree] = glyphMasks(W, H);
+    const m = glyphMasks(W, H);
     const old = dots; dots = [];
     let row = 0;
     for (let y = gap / 2; y < H; y += rowH, row++) {
       for (let x = (row % 2 ? gap / 2 : 0) + gap / 2; x < W; x += gap) {
         const i = ((y | 0) * W + (x | 0)) * 4 + 3;
-        const kind = mPlus[i] > 128 ? 2 : mThree[i] > 128 ? 1 : 0; // 2 plus, 1 three, 0 field
-        const start = reduce || old.length ? { x, y } : scatter(x, y);
-        dots.push({ hx: x, hy: y, x: start.x, y: start.y, vx: 0, vy: 0, kind, seed: Math.random() * 6.28 });
+        const plus = m.plus[i] > 128;
+        let mask = 0; // bit k set = this dot is part of digit k
+        if (!plus) m.digits.forEach((dm, k) => { if (dm[i] > 128) mask |= 1 << k; });
+        const lit = (mask >> count.digit) & 1;
+        const s = reduce || old.length ? { x, y } : scatter();
+        dots.push({ hx: x, hy: y, x: s.x, y: s.y, vx: 0, vy: 0, plus, mask, lit });
       }
     }
-    if (reduce) draw(performance.now());
   }
 
-  function scatter(x, y) {
+  function scatter() {
     // Intro: dots fly in from a loose cloud around the centre
     const a = Math.random() * Math.PI * 2, d = Math.random() * Math.max(W, H) * 0.7;
     return { x: W / 2 + Math.cos(a) * d, y: H / 2 + Math.sin(a) * d };
   }
 
   function step(now) {
-    const t = (now - t0) / 1000;
+    if (count.next && now >= count.next) {
+      setDigit(count.digit + 1);
+      count.next = count.digit < 3 ? now + STEP_MS : 0;
+    }
     const R = W < 700 ? 90 : 150;
     const R2 = R * R;
     for (const d of dots) {
-      // spring towards home
-      let ax = (d.hx - d.x) * 0.06, ay = (d.hy - d.y) * 0.06;
+      if (d.mask) d.lit += ((((d.mask >> count.digit) & 1)) - d.lit) * 0.3;
+      let ax = (d.hx - d.x) * 0.06, ay = (d.hy - d.y) * 0.06; // spring towards home
       if (pointer.active) {
         const dx = d.x - pointer.x, dy = d.y - pointer.y, q = dx * dx + dy * dy;
         if (q < R2 && q > 0.01) {
@@ -105,14 +132,21 @@
     const R = W < 700 ? 90 : 150;
     const glyphR = W < 700 ? 2.1 : 2.6;
     // Batch dots by colour and brightness level so the canvas changes fill only a few times a frame.
-    // Everything eases with distance from the pointer (no hard edges), so nothing pops on or off.
+    // Everything eases (distance from the pointer, digit fades), so nothing pops on or off.
     const LEVELS = 8;
-    const buckets = { plus: [], three: [], field: Array.from({ length: LEVELS + 1 }, () => []) };
+    const plus = [], field0 = [];
+    const near = Array.from({ length: LEVELS + 1 }, () => []);   // faint dots warming to yellow
+    const lit = Array.from({ length: LEVELS + 1 }, () => []);    // digit dots fading in and out
     for (const d of dots) {
-      const near = pointer.active ? smooth(1 - Math.hypot(d.x - pointer.x, d.y - pointer.y) / R) : 0;
-      if (d.kind === 2) buckets.plus.push(d.x, d.y, glyphR + near * 1.4);
-      else if (d.kind === 1) buckets.three.push(d.x, d.y, glyphR + near * 1.4);
-      else { const lv = Math.round(near * LEVELS); buckets.field[lv].push(d.x, d.y, 1.1 + near * 1.3); }
+      const n = pointer.active ? smooth(1 - Math.hypot(d.x - pointer.x, d.y - pointer.y) / R) : 0;
+      if (d.plus) { plus.push(d.x, d.y, glyphR + n * 1.4); continue; }
+      const L = Math.round((d.lit || 0) * LEVELS);
+      const rFaint = 1.1 + n * 1.3, rLit = glyphR + n * 1.4;
+      if (L < LEVELS) {
+        const lv = Math.round(n * LEVELS);
+        (lv ? near[lv] : field0).push(d.x, d.y, rFaint);
+      }
+      if (L > 0) lit[L].push(d.x, d.y, rFaint + (rLit - rFaint) * (L / LEVELS));
     }
     const paint = (arr, style, alpha = 1) => {
       if (!arr.length) return;
@@ -120,14 +154,10 @@
       for (let i = 0; i < arr.length; i += 3) { ctx.moveTo(arr[i] + arr[i + 2], arr[i + 1]); ctx.arc(arr[i], arr[i + 1], arr[i + 2], 0, Math.PI * 2); }
       ctx.fill();
     };
-    paint(buckets.field[0], FAINT);
-    for (let lv = 1; lv <= LEVELS; lv++) {
-      // faint dots warm towards yellow as the pointer gets close
-      paint(buckets.field[lv], FAINT);
-      paint(buckets.field[lv], ACCENT, (lv / LEVELS) * 0.75);
-    }
-    paint(buckets.three, INK);
-    paint(buckets.plus, ACCENT);
+    paint(field0, FAINT);
+    for (let lv = 1; lv <= LEVELS; lv++) { paint(near[lv], FAINT); paint(near[lv], ACCENT, (lv / LEVELS) * 0.75); }
+    for (let L = 1; L <= LEVELS; L++) paint(lit[L], INK, L / LEVELS);
+    paint(plus, ACCENT);
     ctx.globalAlpha = 1;
   }
 
@@ -143,8 +173,9 @@
   field.addEventListener('pointermove', e => { const p = local(e); pointer.x = p.x; pointer.y = p.y; pointer.active = true; });
   field.addEventListener('pointerleave', () => { pointer.active = false; });
   field.addEventListener('pointerdown', e => {
-    if (e.target.closest('a, button')) return;
+    if (reduce || e.target.closest('a, button')) return;
     const p = local(e); ripples.push({ x: p.x, y: p.y, r: 0, power: 7 });
+    countUp(STEP_MS); // count 0 → 3 again
   });
 
   new IntersectionObserver(([en]) => { visible = en.isIntersecting; visible ? start() : stop(); }).observe(field);
@@ -152,9 +183,9 @@
   let resizeTimer;
   addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { build(); if (reduce) draw(); }, 150); });
 
-  // Wait for Geist so the glyph mask uses the real letterforms
+  // Wait for Geist so the glyph masks use the real letterforms
   (document.fonts ? document.fonts.load('600 200px Geist').catch(() => {}) : Promise.resolve())
-    .then(() => { build(); reduce ? draw() : start(); });
+    .then(() => { build(); if (reduce) draw(); else { countUp(INTRO_DELAY); start(); } });
 
   /* ---------- 2. Featured carousel ---------- */
   const tabs = [...document.querySelectorAll('.feature-tabs [role=tab]')];
