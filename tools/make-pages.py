@@ -9,7 +9,7 @@ THE LAYOUT RULES (applied by this script, so every project page is the same):
   2. Lead      The first image always runs edge to edge. No title screens. Pick a wide image
                (or set lead_pos to crop a taller one to a wide frame).
   3. Intro     Live text right after the lead image: Project on the left, Description on
-               the right. Never a picture of text.
+               the right. Never a picture of text. A blank line in the text starts a new paragraph.
   4. Body      Every other image sits inside the page margins at full width.
                "half" puts two images side by side; use it in pairs.
                Squarish and tall images (page-length screenshots) are narrowed automatically
@@ -28,7 +28,7 @@ that focus point, and accent (a colour) to tint the labels of its live blocks. T
 import os, re, subprocess, html, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "15"  # bump when styles.css changes so browsers fetch the new copy
+V = "16"  # bump when styles.css changes so browsers fetch the new copy
 
 E = html.escape
 def chapter(label):
@@ -181,7 +181,7 @@ PROJECTS = [
                ("xing/b19.jpg", "", "Empty road curving over open moorland")]),
   dict(slug="altra", title="Altra", client="Altra", lead_pos="50% 68%", accent="#b8d054",
        facts=[("Discipline", "Brand identity"), ("Scope", "Logo, footwear graphics"), ("Touchpoints", "Retail, outdoor, campaign")],
-       intro="Altra is a Utah-based running company, and this work is a presentation of a new direction for the brand, with FPO images.",
+       intro="Altra is a Utah-based running company, and this work is a presentation of a new direction for the brand. Altra wasn’t started in a corporate office brainstorm session, but in the back room of a Wasatch Mountain running store. Its founders, elite athletes and running store managers, wanted a shoe that let you run the way you were born to. What began as experimental shoe alterations has transformed into the only shoe company to provide a cushioned Zero Drop™ platform and FootShape™ toe box.\n\nThe new direction carries that story through the whole brand: a refreshed logo and color palette, sub-brand marks for fitness, men’s and women’s, footwear graphics and pattern series, a technology story, and a Born to Run campaign across retail and outdoor.",
        desc="Altra brand identity by +3: logo, color, footwear graphics, technology story, campaign and retail.",
        images=[
          ("altra/hero.jpg", "Trail running, high alpine", "Three trail runners on a ridge path below glaciated peaks"),
@@ -189,7 +189,7 @@ PROJECTS = [
          chapter("Identity"),
          ("altra/c01.jpg", "Logo", "White Altra logo on an orange gradient", "third"),
          ("altra/c02.jpg", "Logo in the landscape", "White Altra logo over a snowy mountain range", "third"),
-         note("Why Altra?", "We weren’t started in some corporate office brainstorm session, but in the back room of a Wasatch Mountain running store. Our founders, elite athletes and running store managers, wanted a shoe that let you run the way you were born to. What began as experimental shoe alterations has transformed into the only shoe company to provide a cushioned Zero Drop™ platform and FootShape™ toe box."),
+         ("altra/c04.jpg", "Brand story", "Why Altra? brand story set in white on a green gradient with the Altra logo", "third"),
 
          chapter("Color"),
          swatches(("Pantone 382", "linear-gradient(90deg, #b8d054, #80c455)"),
@@ -287,7 +287,7 @@ def page(p):
 
     <section class="project-intro row" aria-label="About this project">
       <div class="pi-project"><span class="label">Project</span><p>{t}</p></div>
-      <div class="pi-desc"><span class="label">Description</span><p>{html.escape(p["intro"])}</p></div>
+      <div class="pi-desc"><span class="label">Description</span>{"".join("<p>" + html.escape(x.strip()) + "</p>" for x in p["intro"].split(chr(10) * 2))}</div>
     </section>
 
     <section class="gallery row" aria-label="{t} project images, continued">'''

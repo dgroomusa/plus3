@@ -380,3 +380,4 @@ html, body { overflow-x: clip; }
 @media (max-width: 640px) {
   .gallery figure.third, .note.third { grid-column: 1 / 13; }
 }
+.project-intro .pi-desc p + p { margin-top: 0.9em; }
