@@ -297,3 +297,9 @@ html, body { overflow-x: clip; }
   .slide.is-active .slide-media img { animation: none; }
   .slide-media img { transition: none; }
 }
+
+/* Project intro paragraph (when a project has one) */
+.project-intro { padding-bottom: clamp(40px, 6vw, 80px); }
+.project-intro p { grid-column: 4 / 11; margin: 0; font-size: clamp(20px, 2vw, 28px); line-height: 1.35; letter-spacing: -0.01em; }
+.project-head { padding-bottom: clamp(40px, 6vw, 80px); }
+@media (max-width: 800px) { .project-intro p { grid-column: 1 / 13; } }
