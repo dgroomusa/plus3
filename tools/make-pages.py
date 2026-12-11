@@ -22,14 +22,14 @@ Each image is (file, caption, alt) with an optional fourth item: "half", "third"
 across, for lower-resolution boards that must stay small to stay sharp) or "bleed:50% 40%"
 (force edge to edge, cropped wide around that focus point).
 A project can also mix in live blocks built from real text instead of pictures of text:
-chapter(), statement(), note(), swatches(), feature(), stats(). They are defined below.
+chapter(), statement(), panel(), note(), swatches(), feature(), stats(). They are defined below.
 A project can set lead_pos (e.g. "50% 68%") to crop its lead image to a wide frame around
 that focus point, and accent (a colour) to tint the labels of its live blocks. The project number comes from its tile on work.html.
 """
 import os, re, subprocess, html, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "18"  # bump when styles.css changes so browsers fetch the new copy
+V = "19"  # bump when styles.css changes so browsers fetch the new copy
 
 E = html.escape
 def chapter(label):
@@ -38,6 +38,9 @@ def chapter(label):
 def statement(label, text):
     """A large piece of live text across the page: a manifesto, a tagline, a brand line."""
     return ("@html", f'      <div class="statement"><span class="label">{E(label)}</span><p>{E(text)}</p></div>')
+def panel(label, text, background, caption, ink="#fff", span="third"):
+    """A board rebuilt as live text on its own colour. It takes a number and a caption like an image."""
+    return ("@panel", label, text, background, caption, ink, span)
 def note(label, text, span="third"):
     """A short piece of live text that sits in the grid beside images."""
     return ("@html", f'      <div class="note {span}"><span class="label">{E(label)}</span><p>{E(text)}</p></div>')
@@ -354,6 +357,63 @@ PROJECTS = [
        images=[("absolut/c01.jpg?v=2", "Absolut Tube.", "The line Absolut Tube. London Underground in white on grey"),
                ("absolut/c02.jpg", "Bottle", "Absolut Vodka bottle on a light background", "half"),
                ("absolut/c03.jpg", "Poster", "Poster with the London Underground lines forming a bottle shape above the line Absolut Tube.", "half")]),
+  dict(slug="led-zeppelin", title="Led Zeppelin Book", client="Concept",
+       facts=[("Discipline", "Book design"), ("Scope", "Cover, layout, typography"), ("Touchpoints", "Print")],
+       intro="A book design project: “Good Times Bad Times” is a visually captivating biography of Led Zeppelin, featuring a trove of rare photos, artwork, and memorabilia. With commentary from band members and insiders, the book chronicles the band’s rise to fame and explores the highs and lows of their career, offering a fascinating glimpse into their world. Designed with David Meredith.",
+       desc="Good Times Bad Times, a Led Zeppelin book design by +3 with David Meredith: cover, end sheets and spreads.",
+       images=[("led-zeppelin/b05.jpg", "End sheet", "Wall of vintage concert ticket stubs on red"),
+               ("led-zeppelin/b03.jpg", "Cover", "Black book cover reading Good Times Bad Times, with Bad in red"),
+               ("led-zeppelin/b04.jpg", "Preface", "Spread with the band’s logotype on black opposite a page of text", "half"),
+               ("led-zeppelin/b06.jpg", "Text and image", "Spread with a block of bold text opposite a colour concert photo", "half"),
+               ("led-zeppelin/b07.jpg", "Image spread", "Full-spread black and white photo of a figure sitting in long grass"),
+               ("led-zeppelin/b08.jpg", "Group portrait", "Spread with a black and white group portrait of four men", "half"),
+               ("led-zeppelin/b09.jpg", "Photo pages", "Spread with two colour photos above captions", "half"),
+               ("led-zeppelin/b10.jpg", "Image spread", "Dark full-spread portrait with a face half hidden by curly hair"),
+               ("led-zeppelin/b11.jpg", "Text on black", "Spread with white text on black opposite a guitarist", "half"),
+               ("led-zeppelin/b14.jpg", "Text on black", "Spread with a guitarist on stage opposite white text on black", "half"),
+               ("led-zeppelin/b12.jpg", "Image spread", "Full-spread colour photo of a painted truck outside a large house"),
+               ("led-zeppelin/b13.jpg", "Spreads", "Two open books showing live concert photographs"),
+               ("led-zeppelin/b15.jpg", "Image spread", "Full-spread view from behind a drum kit over a huge stadium crowd"),
+               ("led-zeppelin/b16.jpg", "Portraits", "Spread with three warm-toned portraits above columns of text", "half"),
+               ("led-zeppelin/b18.jpg", "Pull quote", "Spread with a large bold quotation opposite a guitarist in a spotlight", "half"),
+               ("led-zeppelin/b17.jpg", "Image spread", "Full-spread black and white photo of people dancing on a garden path"),
+               ("led-zeppelin/b19.jpg", "Image spread", "Full-spread black and white photo of a singer on stage at a microphone")]),
+  dict(slug="identities-1", title="Identities 1", client="Various",
+       facts=[("Discipline", "Logo design"), ("Scope", "Logos and marks"), ("Touchpoints", "Identity")],
+       intro="Misc logos.",
+       desc="Identities 1 by +3: a collection of logos and marks for clients including PlayBox, Chris King, Goyo and Four Winds Interactive.",
+       images=[("identities-1/b10.jpg", "Comedy Bailout", "Round Route 66 badge with a caravan, white on black"),
+               ("identities-1/b01.jpg", "Cat Poncho Clothing", "Cat Poncho wordmark in a black circle", "third"),
+               ("identities-1/b02.jpg", "Lacrosse West", "White head silhouette with an orange L/W dot", "third"),
+               ("identities-1/b03.jpg", "ABO Plasma", "Three red circles", "third"),
+               ("identities-1/b04.jpg", "Chris King Components", "Chris King in white on a black square", "third"),
+               ("identities-1/b05.jpg", "B&B Attorneys at Law", "Buhman & Buhman set small in a thin rectangle", "third"),
+               ("identities-1/b06.jpg", "Expressware Inc.", "Mark of three horizontal and three vertical bars", "third"),
+               ("identities-1/b07.jpg", "Lego PlayBox", "Play Box in red inside a red outlined square", "third"),
+               ("identities-1/b08.jpg", "Bee Happy Pediatrics", "Round Bee Happy Pediatrics badge with a bee, on black", "third"),
+               ("identities-1/b09.jpg", "Comedy Bailout", "Comedy Bailout Tour lettering inside a black caravan shape", "third"),
+               ("identities-1/b11.jpg", "Comedy Bailout", "The caravan badge in five colors", "third"),
+               ("identities-1/b12.jpg", "Four Winds Interactive", "FWI in heavy grey letters", "third"),
+               ("identities-1/b13.jpg", "Four Winds Interactive", "FWI in three versions: green gradient, black circle and outline", "third"),
+               ("identities-1/b14.jpg", "Goyo Yogurt", "Red goyo wordmark in a pale circle", "third"),
+               ("identities-1/b15.jpg", "Goyo Yogurt", "White ring mark with a small mint dot", "third"),
+               ("identities-1/b16.jpg", "Xing Cycling", "White X in a black rounded diamond", "third"),
+               ("identities-1/b17.jpg", "Umobile Technologies", "umo wordmark in white with an orange dot, on grey", "half"),
+               ("identities-1/b18.jpg", "Umobile Technologies", "umo in an orange circle and in a dark circle", "half")]),
+  dict(slug="identities-2", title="Identities 2", client="Various",
+       facts=[("Discipline", "Logo design"), ("Scope", "Identity badges"), ("Touchpoints", "Identity")],
+       intro="A variety of identity badges or logos.",
+       desc="Identities 2 by +3: a collection of identity badges, most of them for cycling brands.",
+       images=[("identities-2/c10.jpg", "Mad Dog Cycles", "Orange Mad Dog Cycles badge with a dog’s head"),
+               ("identities-2/c01.jpg", "Canyon Cycles", "Round grey Canyon Cycles badge", "third"),
+               ("identities-2/c02.jpg", "Timpanogos Cyclery", "Dark hexagon Timp Cyclery badge", "third"),
+               ("identities-2/c03.jpg", "Rocky Mountain Search", "Red dog with a white cross above the letters RMS", "third"),
+               ("identities-2/c04.jpg", "SBR Cycles", "Green SBR Cycles shield", "third"),
+               ("identities-2/c05.jpg", "Racer Cycle", "Mint cog-shaped Racer Cycle badge", "third"),
+               ("identities-2/c06.jpg", "Rays Cycles", "Orange and black round badge with a letter R", "third"),
+               ("identities-2/c07.jpg", "Noble Sports", "Red Noble Sports pennant badge", "third"),
+               ("identities-2/c08.jpg", "Chickshop Bikes", "Round pink and grey mark of two birds", "third"),
+               ("identities-2/c09.jpg", "ACMB Cycles", "Blue and magenta ACMB Cycles badge", "third")]),
   dict(slug="altra", title="Altra", client="Altra", lead_pos="50% 68%", accent="#b8d054",
        facts=[("Discipline", "Brand identity"), ("Scope", "Logo, footwear graphics"), ("Touchpoints", "Retail, outdoor, campaign")],
        intro="Altra is a Utah-based running company, and this work is a presentation of a new direction for the brand. Altra wasn’t started in a corporate office brainstorm session, but in the back room of a Wasatch Mountain running store. Its founders, elite athletes and running store managers, wanted a shoe that let you run the way you were born to. What began as experimental shoe alterations has transformed into the only shoe company to provide a cushioned Zero Drop™ platform and FootShape™ toe box.\n\nThe new direction carries that story through the whole brand: a refreshed logo and color palette, sub-brand marks for fitness, men’s and women’s, footwear graphics and pattern series, a technology story, and a Born to Run campaign across retail and outdoor.",
@@ -364,7 +424,8 @@ PROJECTS = [
          chapter("Identity"),
          ("altra/c01.jpg", "Logo", "White Altra logo on an orange gradient", "third"),
          ("altra/c02.jpg", "Logo in the landscape", "White Altra logo over a snowy mountain range", "third"),
-         ("altra/c04.jpg", "Brand story", "Why Altra? brand story set in white on a green gradient with the Altra logo", "third"),
+         panel("Why Altra?", "We weren’t started in some corporate office brainstorm session, but in the back room of a Wasatch Mountain running store. Our founders, elite athletes and running store managers, wanted a shoe that let you run the way you were born to. What began as experimental shoe alterations has transformed into the only shoe company to provide a cushioned Zero Drop™ platform and FootShape™ toe box.",
+               "linear-gradient(90deg, #bcd253, #80c455)", "Brand story", ink="#14210f"),
 
          chapter("Color"),
          swatches(("Pantone 382", "linear-gradient(90deg, #b8d054, #80c455)"),
@@ -419,6 +480,13 @@ def figures(p):
         if e[0] == "@html":                          # a live block: goes in as it is
             out.append(e[1]); continue
         i += 1
+        if e[0] == "@panel":                         # a board rebuilt as live text; numbered like an image
+            _, label, text, background, caption, ink, span = e
+            out.append(f'''      <figure class="{span}">
+        <div class="panel" style="background: {background}; color: {ink}"><span class="panel-label">{E(label)}</span><p>{E(text)}</p></div>
+        <figcaption class="label"><b>{i:02d}</b> {E(caption)}</figcaption>
+      </figure>''')
+            continue
         file, caption, alt = e[:3]
         flag = e[3] if len(e) > 3 else ""
         w, h = size(os.path.join(ROOT, "images/work", file.split("?")[0]))  # "?v=2" on a name forces a refetch
