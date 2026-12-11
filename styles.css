@@ -298,8 +298,23 @@ html, body { overflow-x: clip; }
   .slide-media img { transition: none; }
 }
 
-/* Project intro paragraph (when a project has one) */
-.project-intro { padding-bottom: clamp(40px, 6vw, 80px); }
-.project-intro p { grid-column: 4 / 11; margin: 0; font-size: clamp(20px, 2vw, 28px); line-height: 1.35; letter-spacing: -0.01em; }
+/* Project intro: live text after the opening image. Project name on the left, description on
+   the right, each under a hairline with a mono label, like the facts row above. */
 .project-head { padding-bottom: clamp(40px, 6vw, 80px); }
-@media (max-width: 800px) { .project-intro p { grid-column: 1 / 13; } }
+.project-intro { padding-top: clamp(40px, 6vw, 96px); padding-bottom: clamp(64px, 9vw, 144px); }
+.project-intro > div { border-top: 1px solid var(--line); padding-top: 12px; }
+.project-intro .pi-project { grid-column: 1 / 4; }
+.project-intro .pi-desc { grid-column: 4 / 11; }
+.project-intro p { margin: 20px 0 0; }
+.project-intro .pi-project p { font-size: 17px; font-weight: 500; line-height: 1.3; max-width: 12em; }
+.project-intro .pi-desc p { font-size: clamp(20px, 2vw, 30px); line-height: 1.32; letter-spacing: -0.015em; max-width: 34em; }
+/* the gallery before the intro has only the opening image: no extra gap under it */
+.gallery:has(+ .project-intro) { padding-bottom: 0; }
+
+/* Hero image: edge to edge and cropped to a wide frame; the focus point is set per image */
+.gallery figure.hero img { aspect-ratio: 16 / 9; object-fit: cover; max-height: 92vh; }
+@media (max-width: 800px) {
+  .project-intro .pi-project, .project-intro .pi-desc { grid-column: 1 / 13; }
+  .project-intro .pi-desc { margin-top: 32px; }
+  .gallery figure.hero img { aspect-ratio: 4 / 5; }
+}

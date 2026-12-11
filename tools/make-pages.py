@@ -2,28 +2,30 @@
 """Build project pages in work/ from the PROJECTS list below.
 
 Run from anywhere:  python3 tools/make-pages.py
-Each image entry is (file, layout, caption, alt). layout is "" (in the page margins),
-"half" (two side by side) or "bleed" (edge to edge). Edit the list, run the script, done.
+Each image entry is (file, layout, caption, alt) with an optional fifth item, the focus point
+for a cropped image (CSS object-position, e.g. "50% 68%"). layout is "" (in the page margins),
+"half" (two side by side), "bleed" (edge to edge) or "bleed hero" (edge to edge, cropped to a
+wide frame). "intro" is live text shown after the first image, set on the page grid.
+Edit the list, run the script, done.
 """
 import os, subprocess, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "9"  # bump when styles.css changes so browsers fetch the new copy
+V = "10"  # bump when styles.css changes so browsers fetch the new copy
 
 PROJECTS = [
   dict(slug="altra", num="007", title="Altra", client="Altra",
        facts=[("Discipline", "Brand identity"), ("Scope", "Logo, footwear graphics"), ("Touchpoints", "Retail, outdoor, campaign")],
        intro="Altra is a Utah-based running company, and this work is a presentation of a new direction for the brand, with FPO images.",
        desc="Altra brand identity by +3: logo, footwear graphics, retail environments and outdoor.",
-       images=[("altra/01.jpg", "bleed", "Identity in the landscape", "Altra logo over a trail runner on a mountain ridge")]
+       images=[("altra/hero.jpg", "bleed hero", "Trail running, high alpine", "Three trail runners on a ridge path below glaciated peaks", "50% 68%")]
          + [(f"altra/b{i:02d}.jpg", "half", "", f"Altra brand presentation, slide {i}") for i in range(1, 20)]
          + [("altra/08.jpg", "bleed", "Campaign", "Altra logo over a runner with a headlamp on a mountain trail at night")]),
   dict(slug="mf-universe", num="002", title="Micro Focus Universe 2021", client="Micro Focus",
        facts=[("Discipline", "Event brand"), ("Scope", "Art direction, branding, web design"), ("Touchpoints", "Web, mobile, signage, stage")],
-       intro="",
+       intro="Developed and applied visual and messaging elements to our flagship event. Micro Focus Universe is an annual technology conference that brings together industry experts and thought leaders to share insights on the latest trends and advancements in IT. Attendees gain valuable knowledge and networking opportunities.",
        desc="Micro Focus Universe 2021 event brand by +3: identity, pattern system, web, signage and stage.",
        images=[("mf-universe/b01.jpg", "bleed", "Event identity", "Universe 2021 wordmark on black"),
-               ("mf-universe/b02.jpg", "", "", "Universe 2021 project overview text"),
                ("mf-universe/b04.jpg", "bleed", "Pattern system", "Geometric pattern of circles, quarter circles and squares in blue, white and grey"),
                ("mf-universe/b03.jpg", "", "Website", "Universe 2021 website on a laptop"),
                ("mf-universe/b05.jpg", "", "Mobile", "Universe 2021 event pages on two phones"),
@@ -50,13 +52,14 @@ def size(path):
     return nums[0], nums[1]
 
 def figure(i, img):
-    file, layout, caption, alt = img
+    file, layout, caption, alt = img[:4]
+    pos = f' style="object-position: {img[4]}"' if len(img) > 4 else ""
     w, h = size(os.path.join(ROOT, "images/work", file))
     cls = f' class="{layout}"' if layout else ""
     lazy = "" if i == 1 else ' loading="lazy"'
     cap = f"<b>{i:02d}</b> {html.escape(caption)}" if caption else f"<b>{i:02d}</b>"
     return f'''      <figure{cls}>
-        <img src="../images/work/{file}" alt="{html.escape(alt)}" width="{w}" height="{h}"{lazy}>
+        <img src="../images/work/{file}" alt="{html.escape(alt)}" width="{w}" height="{h}"{lazy}{pos}>
         <figcaption class="label">{cap}</figcaption>
       </figure>'''
 
@@ -65,9 +68,20 @@ def page(p):
     meta = "\n".join(
         f'      <div class="meta"><span class="label">{"<b>" + p["num"] + "</b> " if k == "Client" else ""}{k}</span><p>{html.escape(v)}</p></div>'
         for k, v in facts)
-    intro = f'\n    <section class="project-intro row"><p>{html.escape(p["intro"])}</p></section>\n' if p["intro"] else ""
-    figs = "\n".join(figure(i, img) for i, img in enumerate(p["images"], 1))
+    figs = [figure(i, img) for i, img in enumerate(p["images"], 1)]
     t = html.escape(p["title"])
+    if p["intro"]:
+        # live text block: sits after the opening image, on the same 12 columns as everything else
+        intro = f'''    </section>
+
+    <section class="project-intro row" aria-label="About this project">
+      <div class="pi-project"><span class="label">Project</span><p>{t}</p></div>
+      <div class="pi-desc"><span class="label">Description</span><p>{html.escape(p["intro"])}</p></div>
+    </section>
+
+    <section class="gallery row" aria-label="{t} project images, continued">'''
+        figs = figs[:1] + [intro] + figs[1:]
+    figs = "\n".join(figs)
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -98,7 +112,7 @@ def page(p):
       <h1>{t}</h1>
 {meta}
     </section>
-{intro}
+
     <section class="gallery row" aria-label="{t} project images">
 {figs}
     </section>
