@@ -217,3 +217,33 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .index .num, .index .what, .index .year { font-family: var(--mono); }
 .gallery { row-gap: clamp(48px, 6vw, 112px); }
 .services p, .index .title { font-weight: 500; }
+
+/* Edge to edge: images break out of the page margins to the screen edges.
+   A 4px seam separates neighbouring images; captions keep the page margin. */
+html, body { overflow-x: clip; }
+:root { --seam: 4px; }
+
+.tiles {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  column-gap: var(--seam);
+  row-gap: clamp(40px, 4vw, 72px);
+}
+.tile p { margin: 0; border-top: 0; padding: 14px 16px 0; }
+.tiles .tile:nth-child(3n+1) p { padding-left: var(--margin); }
+.tiles .tile:nth-child(3n) p { padding-right: var(--margin); }
+
+.gallery { max-width: none; padding: 0 0 clamp(64px, 9vw, 128px); column-gap: var(--seam); row-gap: var(--seam); }
+.gallery figcaption { border-top: 0; margin: 0; padding: 14px var(--margin) 40px; }
+.gallery figure.half + figure.half figcaption { padding-left: 16px; }
+
+@media (max-width: 1000px) {
+  .tiles .tile:nth-child(odd) p { padding: 14px 16px 0 var(--margin); }
+  .tiles .tile:nth-child(even) p { padding: 14px var(--margin) 0 16px; }
+}
+@media (max-width: 600px) {
+  .tiles .tile:nth-child(n) p { padding: 14px var(--margin) 0; }
+}
+@media (max-width: 800px) {
+  .gallery figure.half + figure.half figcaption { padding-left: var(--margin); }
+}
