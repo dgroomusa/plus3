@@ -3,18 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0d0d">
   <title>David Groom · Design portfolio</title>
   <meta name="description" content="Design portfolio of David Groom: product, brand and interaction design.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip" href="#work">Skip to work</a>
 
-  <nav class="nav">
-    <a class="logo" href="./">DG<span>creative</span></a>
+  <nav class="nav row">
+    <a class="logo" href="./">DG<span>/</span>creative</a>
+    <span class="role label">Product &amp; brand design</span>
     <ul>
       <li><a href="#work">Work</a></li>
       <li><a href="#about">About</a></li>
@@ -23,52 +25,71 @@
   </nav>
 
   <main>
-    <section class="hero">
-      <p class="eyebrow">Product &amp; brand designer</p>
-      <h1>I design clear, human experiences for products people rely on.</h1>
-      <p class="lede">Placeholder intro. One or two sentences about what you do, who you do it for, and what makes your approach yours.</p>
+    <section class="hero row">
+      <h1>Clear, human design for products people rely&nbsp;on<em>.</em></h1>
+      <p class="lede-label label"><b>●</b> Placeholder intro</p>
+      <p class="lede">One or two sentences about what you do, who you do it for, and what makes your approach yours.</p>
     </section>
 
-    <section id="work" class="work" aria-labelledby="work-title">
-      <h2 id="work-title">Selected work</h2>
-      <div class="grid">
-        <!-- Each project is one card. Copy a card to add a project. -->
-        <a class="card" href="work/project-one.html">
-          <div class="thumb" style="--tint:#e8e2d6"></div>
-          <h3>Project one</h3>
-          <p>Client or context · Year</p>
-        </a>
-        <a class="card" href="work/project-one.html">
-          <div class="thumb" style="--tint:#dfe6e1"></div>
-          <h3>Project two</h3>
-          <p>Client or context · Year</p>
-        </a>
-        <a class="card" href="work/project-one.html">
-          <div class="thumb" style="--tint:#e2e4ec"></div>
-          <h3>Project three</h3>
-          <p>Client or context · Year</p>
-        </a>
-        <a class="card" href="work/project-one.html">
-          <div class="thumb" style="--tint:#ece2e0"></div>
-          <h3>Project four</h3>
-          <p>Client or context · Year</p>
-        </a>
+    <section id="work" class="section row" aria-labelledby="work-title">
+      <p class="label"><b>01</b> Work</p>
+      <div class="content">
+        <h2 id="work-title">Selected work</h2>
+        <!-- Each project is one <li>. Copy a row to add a project. -->
+        <ol class="index">
+          <li><a href="work/project-one.html">
+            <span class="num">001</span>
+            <span class="title">Project one</span>
+            <span class="what">Client or context</span>
+            <span class="year">2026</span>
+          </a></li>
+          <li><a href="work/project-one.html">
+            <span class="num">002</span>
+            <span class="title">Project two</span>
+            <span class="what">Client or context</span>
+            <span class="year">2025</span>
+          </a></li>
+          <li><a href="work/project-one.html">
+            <span class="num">003</span>
+            <span class="title">Project three</span>
+            <span class="what">Client or context</span>
+            <span class="year">2025</span>
+          </a></li>
+          <li><a href="work/project-one.html">
+            <span class="num">004</span>
+            <span class="title">Project four</span>
+            <span class="what">Client or context</span>
+            <span class="year">2024</span>
+          </a></li>
+        </ol>
       </div>
     </section>
 
-    <section id="about" class="about" aria-labelledby="about-title">
-      <h2 id="about-title">About</h2>
-      <p>Placeholder bio. A short paragraph about your background, the teams you've worked with, and what you care about in your work.</p>
+    <section id="about" class="section row" aria-labelledby="about-title">
+      <p class="label"><b>02</b> About</p>
+      <div class="content">
+        <h2 id="about-title">About</h2>
+        <p>Placeholder bio. A short paragraph about your background, the teams you've worked with, and what you care about in your work.</p>
+        <div class="facts">
+          <div><span class="label">Practice</span><p>Product design, brand, interaction</p></div>
+          <div><span class="label">Based in</span><p>Placeholder city</p></div>
+          <div><span class="label">Currently</span><p>Placeholder role</p></div>
+        </div>
+      </div>
     </section>
 
-    <section id="contact" class="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">Let's talk</h2>
-      <p>Add your preferred contact links here (LinkedIn, email, etc.).</p>
+    <section id="contact" class="section row" aria-labelledby="contact-title">
+      <p class="label"><b>03</b> Contact</p>
+      <div class="content">
+        <h2 id="contact-title">Let's talk</h2>
+        <a class="contact-link" href="#contact">Add a contact link</a>
+      </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <p>© <span id="year">2026</span> David Groom</p>
+  <footer class="footer row">
+    <p class="label">© <span id="year">2026</span> David Groom</p>
+    <p class="label"><a href="#top" onclick="window.scrollTo(0,0);return false;">Back to top ↑</a></p>
   </footer>
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
