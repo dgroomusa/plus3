@@ -351,7 +351,7 @@ PROJECTS = [
        facts=[("Discipline", "Advertising"), ("Scope", "Ad concept"), ("Touchpoints", "Poster")],
        intro="Absolut Tube, an ad concept with the London Underground subway map.",
        desc="Absolut Tube by +3: an ad concept built on the London Underground map.",
-       images=[("absolut/c01.jpg", "Absolut Tube.", "The line Absolut Tube. London Underground in white on grey"),
+       images=[("absolut/c01.jpg?v=2", "Absolut Tube.", "The line Absolut Tube. London Underground in white on grey"),
                ("absolut/c02.jpg", "Bottle", "Absolut Vodka bottle on a light background", "half"),
                ("absolut/c03.jpg", "Poster", "Poster with the London Underground lines forming a bottle shape above the line Absolut Tube.", "half")]),
   dict(slug="altra", title="Altra", client="Altra", lead_pos="50% 68%", accent="#b8d054",
