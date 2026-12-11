@@ -1,7 +1,7 @@
 /* +3 home page
    1. Dot field: a hexagonal grid of dots across the hero. Dots inside the "+3" glyph are
       bright (the plus in yellow); the rest are faint. The pointer pushes dots away and they
-      spring home; a click sends a ripple. With reduced motion the field is drawn once, still.
+      spring home; a click sends a ripple. Size and colour ease with distance, so nothing flickers. With reduced motion the field is drawn once, still.
    2. Featured carousel: three slides, auto-advance every 7 s, paused on hover/focus. */
 
 (() => {
@@ -74,9 +74,8 @@
     const R = W < 700 ? 90 : 150;
     const R2 = R * R;
     for (const d of dots) {
-      // spring towards home, plus a slow breathing drift on the glyph
-      const breathe = d.kind ? Math.sin(t * 1.2 + d.hx * 0.012 + d.seed * 0.2) * 0.8 : 0;
-      let ax = (d.hx - d.x) * 0.06, ay = (d.hy + breathe - d.y) * 0.06;
+      // spring towards home
+      let ax = (d.hx - d.x) * 0.06, ay = (d.hy - d.y) * 0.06;
       if (pointer.active) {
         const dx = d.x - pointer.x, dy = d.y - pointer.y, q = dx * dx + dy * dy;
         if (q < R2 && q > 0.01) {
@@ -91,6 +90,7 @@
       }
       d.vx = (d.vx + ax) * 0.84; d.vy = (d.vy + ay) * 0.84;
       d.x += d.vx; d.y += d.vy;
+      if (Math.abs(d.vx) < 0.01 && Math.abs(d.vy) < 0.01 && Math.abs(d.hx - d.x) < 0.05 && Math.abs(d.hy - d.y) < 0.05) { d.x = d.hx; d.y = d.hy; d.vx = d.vy = 0; }
     }
     for (let i = ripples.length - 1; i >= 0; i--) {
       const rp = ripples[i]; rp.r += 14; rp.power *= 0.965;
@@ -98,37 +98,37 @@
     }
   }
 
+  const smooth = x => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
+
   function draw() {
     ctx.clearRect(0, 0, W, H);
     const R = W < 700 ? 90 : 150;
-    // three passes, one per colour, so the canvas changes fill only three times a frame
-    for (const kind of [0, 1, 2]) {
-      ctx.fillStyle = kind === 2 ? ACCENT : kind === 1 ? INK : FAINT;
-      ctx.beginPath();
-      for (const d of dots) {
-        if (d.kind !== kind) continue;
-        let r = kind ? (W < 700 ? 2.1 : 2.6) : 1.1;
-        if (pointer.active) {
-          const near = 1 - Math.hypot(d.x - pointer.x, d.y - pointer.y) / R;
-          if (near > 0) r += near * (kind ? 1.6 : 1.4);
-        }
-        const moved = Math.min(Math.hypot(d.vx, d.vy) / 6, 1); // fast dots stretch a little brighter
-        r += moved * 0.8;
-        ctx.moveTo(d.x + r, d.y);
-        ctx.arc(d.x, d.y, r, 0, Math.PI * 2);
-      }
+    const glyphR = W < 700 ? 2.1 : 2.6;
+    // Batch dots by colour and brightness level so the canvas changes fill only a few times a frame.
+    // Everything eases with distance from the pointer (no hard edges), so nothing pops on or off.
+    const LEVELS = 8;
+    const buckets = { plus: [], three: [], field: Array.from({ length: LEVELS + 1 }, () => []) };
+    for (const d of dots) {
+      const near = pointer.active ? smooth(1 - Math.hypot(d.x - pointer.x, d.y - pointer.y) / R) : 0;
+      if (d.kind === 2) buckets.plus.push(d.x, d.y, glyphR + near * 1.4);
+      else if (d.kind === 1) buckets.three.push(d.x, d.y, glyphR + near * 1.4);
+      else { const lv = Math.round(near * LEVELS); buckets.field[lv].push(d.x, d.y, 1.1 + near * 1.3); }
+    }
+    const paint = (arr, style, alpha = 1) => {
+      if (!arr.length) return;
+      ctx.fillStyle = style; ctx.globalAlpha = alpha; ctx.beginPath();
+      for (let i = 0; i < arr.length; i += 3) { ctx.moveTo(arr[i] + arr[i + 2], arr[i + 1]); ctx.arc(arr[i], arr[i + 1], arr[i + 2], 0, Math.PI * 2); }
       ctx.fill();
+    };
+    paint(buckets.field[0], FAINT);
+    for (let lv = 1; lv <= LEVELS; lv++) {
+      // faint dots warm towards yellow as the pointer gets close
+      paint(buckets.field[lv], FAINT);
+      paint(buckets.field[lv], ACCENT, (lv / LEVELS) * 0.75);
     }
-    // field dots near the pointer light up yellow
-    if (pointer.active) {
-      ctx.fillStyle = ACCENT; ctx.beginPath();
-      for (const d of dots) {
-        if (d.kind) continue;
-        const dist = Math.hypot(d.x - pointer.x, d.y - pointer.y);
-        if (dist < R * 0.55) { const r = 1.1 + (1 - dist / R) * 1.4; ctx.moveTo(d.x + r, d.y); ctx.arc(d.x, d.y, r, 0, Math.PI * 2); }
-      }
-      ctx.globalAlpha = 0.55; ctx.fill(); ctx.globalAlpha = 1;
-    }
+    paint(buckets.three, INK);
+    paint(buckets.plus, ACCENT);
+    ctx.globalAlpha = 1;
   }
 
   function loop(now) {
