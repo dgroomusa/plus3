@@ -22,19 +22,22 @@ Each image is (file, caption, alt) with an optional fourth item: "half", "third"
 across, for lower-resolution boards that must stay small to stay sharp) or "bleed:50% 40%"
 (force edge to edge, cropped wide around that focus point).
 A project can also mix in live blocks built from real text instead of pictures of text:
-chapter(), note(), swatches(), feature(), stats(). They are defined below.
+chapter(), statement(), note(), swatches(), feature(), stats(). They are defined below.
 A project can set lead_pos (e.g. "50% 68%") to crop its lead image to a wide frame around
 that focus point, and accent (a colour) to tint the labels of its live blocks. The project number comes from its tile on work.html.
 """
 import os, re, subprocess, html, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "17"  # bump when styles.css changes so browsers fetch the new copy
+V = "18"  # bump when styles.css changes so browsers fetch the new copy
 
 E = html.escape
 def chapter(label):
     """A small section marker inside a project page."""
     return ("@html", f'      <p class="chapter label">{E(label)}</p>')
+def statement(label, text):
+    """A large piece of live text across the page: a manifesto, a tagline, a brand line."""
+    return ("@html", f'      <div class="statement"><span class="label">{E(label)}</span><p>{E(text)}</p></div>')
 def note(label, text, span="third"):
     """A short piece of live text that sits in the grid beside images."""
     return ("@html", f'      <div class="note {span}"><span class="label">{E(label)}</span><p>{E(text)}</p></div>')
@@ -173,8 +176,9 @@ PROJECTS = [
        facts=[("Discipline", "Brand identity"), ("Scope", "Identity, apparel graphics"), ("Touchpoints", "Kit, caps, tees, campaign")],
        intro="Developed a simple and powerful cycling brand identity to embody the love of a sport that is for the masses. Cycling provides low-impact cardiovascular exercise, muscle strengthening, and stress reduction. It promotes sustainability, offers a sense of freedom and adventure, and can be a social activity. These benefits enhance physical, mental, and social well-being, making cycling a sport suitable for all.",
        desc="Xing cycling brand identity by +3: mark, kit, caps, tees and campaign.",
-       images=[("xing/b03.jpg", "Manifesto", "Misty forested mountains with the Xing manifesto: what gets you outta that bed? What pushes you to climb that last hill?"),
+       images=[("xing/lead.jpg", "Mark", "Mint Xing mark over misty forested mountains"),
                ("xing/w01.jpg", "Mark and wordmark", "Xing diamond mark in mint on dark green beside the Xing wordmark on white"),
+               statement("Manifesto", "What gets you outta that bed? What pushes you to climb that last hill? Why do you challenge yourself? The love of cycling—it’s hard yet rewarding. The sport for the many. So pedal & roll those two wheels & achieve great things."),
                ("xing/b04.jpg", "Riders", "Collage of road cyclists in a town and a mountain biker on a trail"),
                ("xing/b05.jpg", "Cap, confetti", "Cycling cap with a multicolor speckle pattern on a mannequin head", "half"),
                ("xing/b06.jpg", "Cap, mint", "Mint cycling cap with the Xing mark on a mannequin head", "half"),
@@ -186,10 +190,10 @@ PROJECTS = [
                ("xing/w06.jpg", "Mark in the landscape", "Mint Xing mark over a black and white canyon"),
                ("xing/b12.jpg", "", "Man in sunglasses and a dark Xing jacket at night", "half"),
                ("xing/b18.jpg", "", "Smiling rider in a cap and gloves shading his eyes", "half"),
+               ("xing/b19.jpg", "", "Empty road curving over open moorland"),
                ("xing/b13.jpg", "Tees, UK and Australia", "Two black tees with mint maps of the United Kingdom and Australia", "half"),
                ("xing/b14.jpg", "Tees, slogans", "Black Life Behind Bars tee and white Ride tee", "half"),
                ("xing/b15.jpg", "Tees, New York and USA", "White tee with a map of New York and black tee with a map of the United States"),
-               ("xing/b19.jpg", "", "Empty road curving over open moorland"),
                ("xing/b16.jpg", "", "Snow-covered pine trees beside a snowy road")]),
   dict(slug="wordwear", title="Wordwear", client="Wordwear", lead_pos="50% 50%",
        facts=[("Discipline", "Brand identity"), ("Scope", "Brand, apparel graphics, app"), ("Touchpoints", "Tees, socks, mobile app")],

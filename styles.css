@@ -392,3 +392,12 @@ html, body { overflow-x: clip; }
 .more[hidden] { display: none; }
 .more:hover { color: var(--accent); }
 .more:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+/* a large line of live text across the page (manifesto, tagline) */
+.statement { grid-column: 1 / 13; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); border-top: 1px solid var(--line); padding-top: 12px; }
+.statement .label { grid-column: 1 / 4; color: var(--project, var(--accent)); }
+.statement p { grid-column: 4 / 13; margin: 0; font-size: clamp(26px, 3.5vw, 64px); font-weight: 500; line-height: 1.08; letter-spacing: -0.03em; max-width: 22em; }
+@media (max-width: 800px) {
+  .statement .label, .statement p { grid-column: 1 / 13; }
+  .statement p { margin-top: 20px; }
+}
