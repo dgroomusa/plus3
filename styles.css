@@ -319,3 +319,7 @@ html, body { overflow-x: clip; }
   .project-intro .pi-desc { margin-top: 32px; }
   .gallery figure.lead img { aspect-ratio: 4 / 5; }
 }
+
+/* Squarish and tall project images: narrowed to the description column (rule 4) */
+.gallery figure.tall { grid-column: 4 / 13; }
+@media (max-width: 800px) { .gallery figure.tall { grid-column: 1 / 13; } }
