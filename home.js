@@ -2,7 +2,7 @@
    1. Dot field: a hexagonal grid of dots across the hero. The dots inside "+3" are bright (the
       plus in yellow); the rest are faint. On load the number counts up 0 → 1 → 2 → 3 as the dots
       fly in; every click (away from links) counts it up again and sends a ripple. The pointer
-      pushes the +3 dots away and they spring home. The background grid is a fixed image, and
+      nudges the +3 dots a few pixels aside (never far enough to open a gap). The background grid is a fixed image, and
       drawing stops completely whenever the +3 is at rest.
       With reduced motion the field shows a still +3.
    2. Featured carousel: three slides, auto-advance every 7 s, paused on hover/focus. */
@@ -45,7 +45,7 @@
     for (const d of dots) {
       if (!d.mask) continue;
       const was = (d.mask >> prev) & 1, now = (d.mask >> n) & 1;
-      if (was !== now) { const a = Math.random() * 6.283; d.vx += Math.cos(a) * 2.2; d.vy += Math.sin(a) * 2.2; }
+      if (was !== now) { const a = Math.random() * 6.283; d.vx += Math.cos(a) * 1.2; d.vy += Math.sin(a) * 1.2; }
     }
   }
 
@@ -99,6 +99,8 @@
     wake();
   }
 
+  const smooth = x => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
+
   function scatter() {
     // Intro: dots fly in from a loose cloud around the centre
     const a = Math.random() * Math.PI * 2, d = Math.random() * Math.max(W, H) * 0.7;
@@ -112,20 +114,24 @@
     }
     const R = W < 700 ? 90 : 150;
     const R2 = R * R;
-    let busy = pointer.active || ripples.length > 0 || count.next > 0;
+    const PUSH = W < 700 ? 8 : 12; // the furthest a dot ever moves from its place, in px
+    let busy = ripples.length > 0 || count.next > 0;
     for (const d of dots) {
       if (d.mask) {
         const target = (d.mask >> count.digit) & 1, diff = target - d.lit;
         if (Math.abs(diff) < 0.004) d.lit = target; else { d.lit += diff * 0.3; busy = true; }
       }
-      let ax = (d.hx - d.x) * 0.06, ay = (d.hy - d.y) * 0.06; // spring towards home
+      // Where this dot wants to be: its place on the grid, nudged a little away from the pointer.
+      // The nudge is capped at PUSH, so the cursor bends the +3 like a lens and never opens a hole.
+      let tx = d.hx, ty = d.hy;
       if (pointer.active) {
-        const dx = d.x - pointer.x, dy = d.y - pointer.y, q = dx * dx + dy * dy;
+        const dx = d.hx - pointer.x, dy = d.hy - pointer.y, q = dx * dx + dy * dy;
         if (q < R2 && q > 0.01) {
-          const dist = Math.sqrt(q), f = (1 - dist / R) ** 2 * 9;
-          ax += (dx / dist) * f; ay += (dy / dist) * f;
+          const dist = Math.sqrt(q), k = smooth(1 - dist / R) * PUSH;
+          tx += (dx / dist) * k; ty += (dy / dist) * k;
         }
       }
+      let ax = (tx - d.x) * 0.06, ay = (ty - d.y) * 0.06; // spring towards that spot
       for (const rp of ripples) {
         const dx = d.hx - rp.x, dy = d.hy - rp.y, dist = Math.hypot(dx, dy) || 1;
         const band = Math.abs(dist - rp.r);
@@ -133,7 +139,7 @@
       }
       d.vx = (d.vx + ax) * 0.84; d.vy = (d.vy + ay) * 0.84;
       d.x += d.vx; d.y += d.vy;
-      if (Math.abs(d.vx) < 0.01 && Math.abs(d.vy) < 0.01 && Math.abs(d.hx - d.x) < 0.05 && Math.abs(d.hy - d.y) < 0.05) { d.x = d.hx; d.y = d.hy; d.vx = d.vy = 0; }
+      if (Math.abs(d.vx) < 0.01 && Math.abs(d.vy) < 0.01 && Math.abs(tx - d.x) < 0.05 && Math.abs(ty - d.y) < 0.05) { d.x = tx; d.y = ty; d.vx = d.vy = 0; }
       else busy = true;
     }
     for (let i = ripples.length - 1; i >= 0; i--) {
@@ -142,8 +148,6 @@
     }
     return busy;
   }
-
-  const smooth = x => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
 
   function draw() {
     ctx.clearRect(0, 0, W, H);
@@ -187,7 +191,7 @@
   field.addEventListener('pointerleave', () => { pointer.active = false; wake(); });
   field.addEventListener('pointerdown', e => {
     if (reduce || e.target.closest('a, button')) return;
-    const p = local(e); ripples.push({ x: p.x, y: p.y, r: 0, power: 7 });
+    const p = local(e); ripples.push({ x: p.x, y: p.y, r: 0, power: 2.2 });
     countUp(STEP_MS); // count 0 → 3 again
     wake();
   });
