@@ -565,7 +565,7 @@ PROJECTS = [
        facts=[("Discipline", "Brand identity"), ("Scope", "Identity system"), ("Touchpoints", "Stationery, events, print")],
        intro="",  # no description yet: add one and the Project / Description block appears
        desc="Kuali brand identity by +3: mark, stationery, flags, event stand, badges and print.",
-       images=[("kuali/lead.jpg", "Mark", "Kuali wordmark in white on green with a faint pattern of K shapes"),
+       images=[("kuali/lead.jpg?v=2", "Mark", "Kuali wordmark in white on green with a faint pattern of K shapes"),
                ("kuali/w05.jpg?v=2", "Event stand", "Exhibition stand with a pull-up banner, a counter and a wall showing a dog and the line Educations Best Friend", "half"),
                ("kuali/w03.jpg", "Business cards", "Two business cards, one green and one white with a green K", "half"),
                ("kuali/w04.jpg", "Flags", "Three hanging flags with geometric K shapes and short headlines", "half"),
