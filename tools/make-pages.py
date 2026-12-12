@@ -792,8 +792,9 @@ PROJECTS = [
          ("ngentix/icons1.jpg", "Color icons", "Two rows of five line icons with green and pale green accents", "half"),
          ("ngentix/icons2.jpg", "Stroke and fill", "A set of interface icons shown in stroke and in fill", "half"),
 
-         chapter("Brand board"),
-         ("ngentix/board.jpg?v=2", "Brand board", "Grid of nine brand tiles: photos, the tagline on green, the logo, an arrow, a green room, a dot pattern and a robot"),
+         chapter("Brand in use"),
+         ("ngentix/board.jpg?v=2", "Brand board", "Grid of nine brand tiles: photos, the tagline on green, the logo, an arrow, a green room, a dot pattern and a robot", "half"),
+         ("ngentix/web-scroll.jpg", "The brand on the web", "Two dark home page panels, No IT? No Problem. and When your business changes, so should your workflows, with green icons", "half"),
 
          chapter("Website"),
          ("ngentix/web-home.jpg", "Home", "Dark home page with the headline No Code. No IT. Just Prompt. beside a laptop", "half"),
