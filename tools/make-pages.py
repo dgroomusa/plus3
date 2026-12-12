@@ -710,7 +710,7 @@ PROJECTS = [
          ("movo/instagram.jpg", "Social", "Three social posts with travelers above green, yellow and orange bands", "half"),
 
          chapter("App"),
-         ("movo/phone-hand.jpg", "The app", "Hand holding a phone showing bands of orange, pink and yellow with the Movo logo"),
+         ("movo/phone-hand.jpg?v=2", "The app", "Hand holding a phone showing bands of orange, pink and yellow with the Movo logo"),
          ("movo/flow.png?v=2", "App flow", "Flow diagram of the app from welcome through taste check to trips and the day plan", "wide"),
          ("@html", '''      <div class="note third"><span class="label">See it live</span><p><a href="https://dgroomusa.github.io/movo/">The app prototype →</a></p></div>'''),
          ("movo/screens-dark.png", "Onboarding, dark", "Eight onboarding screens in dark mode", "inset"),
