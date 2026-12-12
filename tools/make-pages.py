@@ -36,7 +36,7 @@ that focus point, and accent (a colour) to tint the labels of its live blocks. T
 import os, re, subprocess, html, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "32"  # bump when styles.css changes so browsers fetch the new copy
+V = "33"  # bump when styles.css changes so browsers fetch the new copy
 
 E = html.escape
 def chapter(label):
@@ -707,12 +707,12 @@ PROJECTS = [
          ("movo/instagram.jpg", "Social", "Three social posts with travelers above green, yellow and orange bands", "half"),
 
          chapter("App"),
-         ("movo/flow.jpg", "App flow", "Flow diagram of the app from welcome through taste check to trips and the day plan", "wide"),
+         ("movo/phone-hand.jpg", "The app", "Hand holding a phone showing bands of orange, pink and yellow with the Movo logo"),
+         ("movo/flow.png", "App flow", "Flow diagram of the app from welcome through taste check to trips and the day plan", "wide"),
          ("@html", '''      <div class="note third"><span class="label">See it live</span><p><a href="https://dgroomusa.github.io/movo/movo_page">The full brand page →</a><br><a href="https://dgroomusa.github.io/movo/">The app prototype →</a></p></div>'''),
-         ("movo/screens-dark.jpg", "Onboarding, dark", "Eight onboarding screens in dark mode"),
-         ("movo/screens-light-1.jpg", "Planning, light", "Six planning screens in light mode"),
-         ("movo/screens-light-2.jpg", "The trip, light", "Five trip screens in light mode"),
-         ("movo/phone-hand.jpg", "", "Hand holding a phone showing bands of orange, pink and yellow with the Movo logo"),
+         ("movo/screens-dark.png", "Onboarding, dark", "Eight onboarding screens in dark mode", "inset"),
+         ("movo/screens-light-1.png", "Planning, light", "Six planning screens in light mode", "inset"),
+         ("movo/screens-light-2.png", "The trip, light", "Five trip screens in light mode", "inset"),
        ]),
   dict(slug="altra", title="Altra", client="Altra", lead_pos="50% 68%", accent="#b8d054",
        facts=[("Discipline", "Brand identity"), ("Scope", "Logo, footwear graphics"), ("Touchpoints", "Retail, outdoor, campaign")],
@@ -799,6 +799,7 @@ def figures(p):
             elif not wide: warn.append(f'{p["slug"]}: the lead image is not wide; choose a wider one or set lead_pos (rule 2)')
         elif flag.startswith("bleed:"): cls, style = "bleed lead", f' style="object-position: {flag[6:]}"'
         elif flag in ("half", "third", "wide", "quarter"): cls = flag   # rule 4
+        elif flag == "inset": cls = ""              # stays inside the margins even when it closes the page
         elif tall: cls = "tall"                      # rule 4
         elif i == len(imgs) and wide: cls = "bleed"  # rule 5: close
         else: cls = ""
