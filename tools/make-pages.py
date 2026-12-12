@@ -686,9 +686,12 @@ PROJECTS = [
          ("movo/hero.jpg?v=2", "Brand imagery", "Two cyclists in orange riding past a red wall"),
 
          chapter("Foundation"),
-         statement("Why movo exists", "To remove the stress of travel planning and help people experience the world in ways that feel uniquely theirs."),
-         ("movo/logo.jpg", "Logo", "Movo logo in white on orange", "half"),
-         ("movo/archetype.png", "Archetype: the Explorer, then the Sage", "Wheel of twelve brand archetypes with the Explorer segment marked in orange", "half"),
+         note("Why movo exists", "To remove the stress of travel planning and help people experience the world in ways that feel uniquely theirs."),
+         note("Mission", "Use AI to transform travel planning from a tedious task into an inspiring experience."),
+         note("Vision", "A future where every journey feels personally designed."),
+         ("movo/logo.jpg", "Logo", "Movo logo in white on orange", "third"),
+         ("movo/archetype.png", "Archetype wheel", "Wheel of twelve brand archetypes with the Explorer segment marked in orange", "third"),
+         note("Archetype", "Primary, the Explorer: freedom, discovery, adventure. The goal is to help people experience more of the world. Secondary, the Sage: knowledge, guidance, insight. The goal is to provide trustworthy recommendations."),
 
          chapter("Imagery"),
          ("movo/photo-01.jpg", "Centered, symmetrical, saturated", "Two travelers with orange cases against a teal wall with two red fish", "third"),
