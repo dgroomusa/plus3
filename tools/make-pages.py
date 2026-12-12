@@ -510,7 +510,7 @@ PROJECTS = [
                ("simplifile/b06.jpg", "Outdoor", "Three bus-shelter posters with tinted portraits", "half"),
                ("simplifile/b07.jpg", "Brochure", "Green and white brochure spreads with a portrait of an older man", "half"),
                ("simplifile/b08.jpg", "Merchandise", "A name badge and two green T-shirts with the mark and an Idaho shape", "half"),
-               ("simplifile/b09.jpg", "Website", "Home page on a tablet beside two mugs")]),
+               ("simplifile/b09.jpg", "Website", "Home page on a tablet beside two mugs", "small")]),
   dict(slug="susecon", title="SUSECON", client="SUSE",
        facts=[("Discipline", "Event identity"), ("Scope", "Brand development, website"), ("Touchpoints", "Web, signage, outdoor, apparel")],
        intro="Brand development for SUSE Linux event, and website.",
