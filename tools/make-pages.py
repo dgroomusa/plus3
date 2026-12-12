@@ -736,13 +736,10 @@ PROJECTS = [
          note("Vision", "A future where every real estate closing is effortless, transparent, and trusted."),
          note("Mission", "Build software that helps title professionals close faster, serve better, and grow confidently."),
 
-         chapter("Logo and color"),
-         ("oktiv/logo1.jpg", "Logo", "Oktiv logo in blue on white and in white on black", "half"),
-         ("oktiv/colors.jpg", "Palette", "Blue, pale blue and grey-blue blocks above secondary oranges, blues, olives and a row of neutrals", "half"),
-
-         chapter("Typography"),
-         ("oktiv/type1.jpg", "Archivo", "Alphabet and numerals set in Archivo, in regular, medium and semi bold", "half"),
-         ("oktiv/type2.jpg", "Space Grotesk and Mono", "Alphabet and numerals set in Space Grotesk", "half"),
+         chapter("Identity"),
+         ("oktiv/logo1.jpg", "Logo", "Oktiv logo in blue on white and in white on black", "third"),
+         ("oktiv/colors.jpg", "Palette", "Blue, pale blue and grey-blue blocks above secondary oranges, blues, olives and a row of neutrals", "third"),
+         ("oktiv/type1.jpg", "Archivo", "Alphabet and numerals set in Archivo, in regular, medium and semi bold", "third"),
 
          chapter("Elements"),
          ("oktiv/elements.jpg", "Shapes", "Rows of round and pill shapes: rings, discs and clusters of dots", "half"),
