@@ -157,7 +157,7 @@ PROJECTS = [
        intro="We developed the brand identity for Micro Focus. This project features our key branding touchpoint—microfocus.com, in action. This project included information and site architecture, UI/UX guidelines, unique page template creation, underlying grid and pattern library, global site navigation and the application of our brand identity. See how it comes to life in the digital world.",
        desc="microfocus.com by +3: site architecture, UI/UX guidelines, page templates, grid and pattern library.",
        images=[("mf-website/hero.jpg", "Home page", "microfocus.com home page on a desktop display with a phone beside it"),
-               ("mf-website/b04.jpg", "Home page, full length", "Full-length view of the microfocus.com home page"),
+               ("mf-website/b04.jpg", "Home page, full length", "Full-length view of the microfocus.com home page", "inset"),
                ("mf-website/b05.jpg", "Company pages", "Section title Company Pages beside a portrait of a woman holding a tablet", "bleed"),
                ("mf-website/b06.jpg", "Company", "Company page on a desktop display with a second page beside it", "half"),
                ("mf-website/b07.jpg", "Company", "Company page on a desktop display with a second page beside it", "half"),
