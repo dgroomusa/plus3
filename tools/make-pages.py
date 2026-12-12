@@ -36,7 +36,7 @@ that focus point, and accent (a colour) to tint the labels of its live blocks. T
 import os, re, subprocess, html, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "37"  # bump when styles.css changes so browsers fetch the new copy
+V = "38"  # bump when styles.css changes so browsers fetch the new copy
 
 E = html.escape
 def chapter(label):
@@ -917,6 +917,21 @@ def number(slug):
     if not m: sys.exit(f"work.html has no linked tile for {slug}")
     return m.group(1)
 
+# every linked tile on the Work page, in order: the "next project" block at the foot of each page follows it
+TILES = [dict(slug=m.group(1), art=m.group(2).strip().replace('src="images/', 'src="../images/'), num=m.group(3), title=m.group(4), what=m.group(5))
+         for m in re.finditer(r'<li class="tile"><a href="work/([^"]+)\.html">(.*?)<p><span class="num">(\d+)</span><span class="title">(.*?) <span class="go".*?<span class="what">(.*?)</span>', WORK, re.S)]
+def onward(slug):
+    i = [t["slug"] for t in TILES].index(slug)
+    nxt, prev = TILES[(i + 1) % len(TILES)], TILES[i - 1]
+    return f'''
+    <nav class="onward row" aria-label="More projects">
+      <a class="onward-next" href="{nxt["slug"]}.html">
+        <span class="onward-text"><span class="label"><b>{nxt["num"]}</b> Next project</span><span class="onward-title">{nxt["title"]} <span class="go" aria-hidden="true">→</span></span><span class="label onward-what">{nxt["what"]}</span></span>
+        <span class="onward-art">{nxt["art"]}</span>
+      </a>
+      <a class="onward-prev label" href="{prev["slug"]}.html">← Previous: {prev["title"]}</a>
+    </nav>'''
+
 def figures(p):
     entries, out, warn = p["images"], [], []
     imgs = [e for e in entries if e[0] != "@html"]
@@ -1038,6 +1053,7 @@ def page(p):
     <section class="gallery row" aria-label="{t} project images">
 {body}
     </section>
+{onward(p["slug"])}
   </main>
 
   <footer class="footer row">

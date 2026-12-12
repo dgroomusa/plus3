@@ -497,3 +497,24 @@ html, body { overflow-x: clip; }
 /* a single image held to two thirds of the width, on the right like the tall ones */
 .gallery figure.small { grid-column: 5 / 13; }
 @media (max-width: 800px) { .gallery figure.small { grid-column: 1 / 13; } }
+
+/* Foot of a project page: the next project (in Work page order), with a small way back to the previous one */
+.onward { border-top: 1px solid var(--line); padding-top: 20px; padding-bottom: clamp(56px, 7vw, 104px); row-gap: 28px; }
+.onward-next { grid-column: 1 / 13; display: grid; grid-template-columns: subgrid; align-items: end; }
+.onward-text { grid-column: 1 / 8; display: flex; flex-direction: column; align-self: stretch; }
+.onward-text .label b { color: var(--accent); font-weight: 500; margin-right: 8px; }
+.onward-title { margin-top: auto; padding-top: 32px; font-size: clamp(36px, 5.6vw, 96px); font-weight: 500; line-height: 0.98; letter-spacing: -0.035em; text-wrap: balance; }
+.onward-title .go { color: var(--accent); display: inline-block; transition: transform .25s; }
+.onward-what { margin-top: 14px; color: var(--muted); }
+.onward-art { grid-column: 9 / 13; display: block; }
+.onward-art img { display: block; width: 100%; height: auto; transition: opacity .2s; }
+.onward-next:hover .onward-title { color: var(--accent); }
+.onward-next:hover .go { transform: translateX(10px); }
+.onward-next:hover .onward-art img, .onward-next:hover .tile-art { opacity: .85; }
+.onward-prev { grid-column: 1 / 13; justify-self: start; color: var(--muted); }
+.onward-prev:hover { color: var(--accent); }
+@media (max-width: 800px) {
+  .onward-text { grid-column: 1 / 13; }
+  .onward-art { grid-column: 1 / 13; margin-top: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .onward-title .go { transition: none; } }
