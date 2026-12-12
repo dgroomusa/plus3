@@ -598,7 +598,7 @@ PROJECTS = [
        facts=[("Discipline", "Editorial"), ("Scope", "Brochure"), ("Touchpoints", "Print")],
        intro="",  # no description yet: add one and the Project / Description block appears
        desc="8 Kinds of Wonderful, a Novell brochure by +3: cover, eight numbered offers and back cover.",
-       images=[("8kinds/b01.jpg", "Eight is great", "Spread with eight numbered circles in different colors"),
+       images=[("8kinds/b01.jpg?v=2", "Eight is great", "Spread with eight numbered circles in different colors"),
                ("8kinds/b02.jpg", "Cover", "Brochure cover titled 8 Kinds of Wonderful with a woman wearing a red nose", "half"),
                ("8kinds/b03.jpg", "Back cover", "Spread with a red page of white text opposite a mint page", "half"),
                ("8kinds/b04.jpg", "Offers", "Two spreads, each with a black page opposite a numbered offer", "half"),
