@@ -789,11 +789,11 @@ PROJECTS = [
 
          chapter("Brand in use"),
          ("ngentix/board.jpg?v=2", "Brand board", "Grid of nine brand tiles: photos, the tagline on green, the logo, an arrow, a green room, a dot pattern and a robot", "half"),
-         ("ngentix/web-scroll.jpg", "The brand on the web", "Two dark home page panels, No IT? No Problem. and When your business changes, so should your workflows, with green icons", "half"),
+         ("ngentix/web-home-tall.jpg", "Home", "Dark home page with the headline No Code. No IT. Just Prompt. beside a laptop, above a panel reading Empowering the world's best operators", "half"),
 
          chapter("Website"),
-         ("ngentix/web-home.jpg", "Home", "Dark home page with the headline No Code. No IT. Just Prompt. beside a laptop", "half"),
          ("ngentix/web-features.jpg", "Home, features", "Home page panels reading Empowering the world's best operators and Software that works for you", "half"),
+         ("ngentix/web-noit.jpg", "Home, no IT", "Home page panel reading No IT? No Problem. with a gear marked IT and a green head marked AI", "half"),
          ("ngentix/web-agents.jpg", "Home, agents", "Six cards under the heading Common Agents and Use Cases", "half"),
          ("ngentix/web-hub.jpg", "Agent Hub", "Agent Hub page with a search field and three agent cards", "half"),
          ("ngentix/web-about.jpg", "About", "About Ngentix page with three white robot shapes", "half"),
