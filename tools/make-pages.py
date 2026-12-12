@@ -767,7 +767,7 @@ PROJECTS = [
 
          chapter("Logo"),
          ("ngentix/logo.jpg", "Wordmark", "Ngentix wordmark in near-black on white, with a small stepped square ahead of the n", "half"),
-         ("ngentix/logo-pair.jpg", "Logo", "Green Ngentix wordmark on near-black and on white", "half"),
+         ("ngentix/logo-pair.jpg?v=2", "Logo and mark", "Green Ngentix wordmark on near-black beside the green n mark on white", "half"),
 
          chapter("Color"),
          ("ngentix/wheel.jpg", "Color study", "Color wheel with five marked points: two warm, and three in the green range with the main green largest", "half"),
