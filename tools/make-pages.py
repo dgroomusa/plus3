@@ -744,10 +744,9 @@ PROJECTS = [
          chapter("Elements"),
          ("oktiv/elements.jpg", "Shapes", "Rows of round and pill shapes: rings, discs and clusters of dots", "half"),
          ("oktiv/maskot.jpg", "Mascot", "Three small octopus marks in grey, the last in outline", "half"),
-         ("oktiv/pattern1.jpg", "Pattern", "Dark pattern of stacked horizontal bars", "half"),
-         ("oktiv/pattern3.jpg", "Pattern", "Halftone dot waves in white and in dark grey", "half"),
-         ("oktiv/pattern2.jpg", "Form", "Curved grey architectural form of stacked layers", "half"),
-         ("oktiv/pattern4.jpg", "Form", "Looping ribbon sculpture in red, orange and pale green", "half"),
+         ("oktiv/pattern1.jpg", "Pattern", "Dark pattern of stacked horizontal bars", "third"),
+         ("oktiv/pattern3.jpg", "Pattern", "Halftone dot waves in white and in dark grey", "third"),
+         ("oktiv/pattern2.jpg", "Form", "Curved grey architectural form of stacked layers", "third"),
 
          chapter("Photography"),
          ("oktiv/images1.jpg", "People", "Five photos of people smiling at work", "half"),
