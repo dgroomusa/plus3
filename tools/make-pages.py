@@ -570,7 +570,7 @@ PROJECTS = [
                ("kuali/w03.jpg", "Business cards", "Two business cards, one green and one white with a green K", "half"),
                ("kuali/w04.jpg", "Flags", "Three hanging flags with geometric K shapes and short headlines", "half"),
                ("kuali/w06.jpg", "Badges", "Two name badges on lanyards, one white and one grey", "half"),
-               ("kuali/w07.jpg", "Print", "Three book covers with geometric K shapes in green and blue")]),
+               ("kuali/w07.jpg?v=2", "Print", "Three book covers with geometric K shapes in green and blue")]),
   dict(slug="marimekko", title="Marimekko", client="Marimekko",
        facts=[("Discipline", "Packaging"), ("Scope", "Packaging"), ("Touchpoints", "Boxes, tags, bags")],
        intro="",  # no description yet: add one and the Project / Description block appears
