@@ -655,7 +655,7 @@ PROJECTS = [
                ("slab/w03.jpg", "Space", "Timber-roofed room with people at tables and a round black Slab mark over it", "half"),
                ("slab/w04.jpg", "Cups", "Two white cups with straws, one with a black Slab mark and one with the orange mark", "half"),
                ("slab/w06.jpg", "Icons", "Three round white icons on grey", "half"),
-               ("slab/w05.jpg", "Icons and T-shirt", "Rows of round icons beside a man in a black printed T-shirt", "half"),
+               ("slab/w05.jpg?v=2", "Icons and T-shirt", "Rows of round icons beside a man in a black printed T-shirt", "half"),
                ("slab/w07.jpg", "Beanie and signage", "Grey beanie beside two photos of Slab signs", "half"),
                ("slab/w09.jpg", "App and bags", "Phone with an orange app screen beside two paper bags", "half"),
                ("slab/w08.jpg", "Interior", "Stone wall with Slab cards beside a dining room with tables and chairs")]),
