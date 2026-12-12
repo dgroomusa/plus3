@@ -36,7 +36,7 @@ that focus point, and accent (a colour) to tint the labels of its live blocks. T
 import os, re, subprocess, html, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "42"  # bump when styles.css changes so browsers fetch the new copy
+V = "43"  # bump when styles.css changes so browsers fetch the new copy
 
 E = html.escape
 def chapter(label):
@@ -808,7 +808,7 @@ PROJECTS = [
 
          chapter("Logo"),
          ("stitcherai/logo-light.jpg", "Logo, light", "StitcherAI logo in near-black on white, with a teal four-point star", "half"),
-         ("stitcherai/logo-dark.jpg?v=2", "Logo on dark, and mark", "Small StitcherAI logo in white on near-black beside the four-point star mark alone on white", "half"),
+         ("stitcherai/logo-dark.jpg?v=3", "Logo, dark", "StitcherAI logo in white on near-black, with a teal four-point star", "half"),
 
          chapter("Color"),
          palette(("Primary", [("#2a9faa", 5), ("#6be0d6", 3), ("#000000", 1), ("#ffffff", 1)]),
@@ -833,7 +833,8 @@ PROJECTS = [
          ("stitcherai/app-light.jpg", "Dashboard, light", "Pipeline Runs dashboard in light mode: two teal figure cards, a ring chart and a table of recent runs", "half"),
          ("stitcherai/app-dark.jpg", "Dashboard, dark", "The same Pipeline Runs dashboard in dark mode with the side menu collapsed", "half"),
 
-         chapter("Booth"),
+         chapter("Mark and booth"),
+         ("stitcherai/mark.jpg", "Mark", "The four-point star mark alone on white, in teal, pale teal and near-black", "beside"),
          ("stitcherai/booth.jpg", "Booth", "Trade show stand with a StitcherAI panel, a monitor and a white counter, with a visitor taking a photo", "small"),
        ]),
   dict(slug="rocky-mountain-waterfowl", title="Rocky Mountain Waterfowl", client="Rocky Mountain Waterfowl", accent="#c4ac44",
@@ -953,6 +954,7 @@ def figures(p):
         elif flag.startswith("bleed:"): cls, style = "bleed lead", f' style="object-position: {flag[6:]}"'
         elif flag in ("half", "third", "wide", "quarter"): cls = flag   # rule 4
         elif flag == "small": cls = "small"         # a single image held to two thirds of the width
+        elif flag == "beside": cls = "beside"       # a narrow companion in the left third, as tall as the "small" image that follows it
         elif flag == "inset": cls = ""              # stays inside the margins even when it closes the page
         elif tall: cls = "tall"                      # rule 4
         elif i == len(imgs) and wide: cls = "bleed"  # rule 5: close
