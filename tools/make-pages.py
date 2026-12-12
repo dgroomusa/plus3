@@ -10,7 +10,7 @@ THE LAYOUT RULES (applied by this script, so every project page is the same):
                (or set lead_pos to crop a taller one to a wide frame). A collection page can
                use a hero instead. With hero=dict(image=..., label=..., pos=...) it is one
                artwork cropped wide with a small label on it; add color=... to print the artwork
-               in black on that colour. If that image file is missing it
+               in black on that colour, and zoom=... with origin=... to move in on one detail. If that image file is missing it
                falls back to the band hero (word, tiles, cols): a field of the page's images
                in black and white crossed by a colour band carrying one word.
   3. Intro     Live text right after the lead image: Project on the left, Description on
@@ -34,7 +34,7 @@ that focus point, and accent (a colour) to tint the labels of its live blocks. T
 import os, re, subprocess, html, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "24"  # bump when styles.css changes so browsers fetch the new copy
+V = "25"  # bump when styles.css changes so browsers fetch the new copy
 
 E = html.escape
 def chapter(label):
@@ -411,7 +411,7 @@ PROJECTS = [
        facts=[("Discipline", "Logo design"), ("Scope", "Identity badges"), ("Touchpoints", "Identity")],
        intro="A variety of identity badges or logos.",
        desc="Identities 2 by +3: a collection of identity badges, most of them for cycling brands.",
-       hero=dict(image="identities/faces.jpg", label="Identities 2", pos="50% 72%", color="#ff4f9a", alt="Black line drawing of overlapping faces on cream paper",
+       hero=dict(image="identities/faces.jpg", label="Identities 2", pos="50% 34%", zoom=1.55, origin="30% 52%", color="#ff4f9a", alt="Black line drawing of overlapping faces on cream paper",
                  word="identities/2", cols=5, tiles=[f"identities-2/c{n:02d}.jpg" for n in (1, 9, 3, 6, 5, 2, 10, 7, 4, 8)]),
        images=[("identities-2/c10.jpg", "Mad Dog Cycles", "Orange Mad Dog Cycles badge with a dog’s head", "half"),
                ("identities-2/c01.jpg", "Canyon Cycles", "Round grey Canyon Cycles badge", "half"),
@@ -551,7 +551,7 @@ def page(p):
         w, h = size(os.path.join(ROOT, "images/work", hero["image"]))
         tint = f' tint" style="--hero: {hero["color"]}' if hero.get("color") else ""
         figs = [f'''      <div class="art-hero{tint}">
-        <img src="../images/work/{hero["image"]}" alt="{html.escape(hero.get("alt", ""))}" width="{w}" height="{h}" style="object-position: {hero.get("pos", "50% 50%")}">
+        <img src="../images/work/{hero["image"]}" alt="{html.escape(hero.get("alt", ""))}" width="{w}" height="{h}" style="object-position: {hero.get("pos", "50% 50%")}{("; transform: scale(" + str(hero["zoom"]) + "); transform-origin: " + hero.get("origin", "50% 50%")) if hero.get("zoom") else ""}">
         <span class="art-tag">{html.escape(hero["label"])}</span>
       </div>'''] + figs
     elif p.get("hero"):
