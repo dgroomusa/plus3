@@ -804,7 +804,7 @@ PROJECTS = [
          ("ngentix/web-waitlist.jpg", "Waitlist", "Join our Waitlist page with a short form", "half"),
        ]),
   dict(slug="stitcherai", title="StitcherAI", client="StitcherAI", accent="#2b9faa",
-       facts=[("Discipline", "Brand identity"), ("Scope", "Visual identity, booth"), ("Touchpoints", "Logo, color, type, icons, event")],
+       facts=[("Discipline", "Brand identity"), ("Scope", "Visual identity, booth"), ("Touchpoints", "Logo, color, type, icons, app, event")],
        intro="FinOps Redefined for Cloud+. By streamlining cloud spending, FinOps empowers teams to uncover hidden savings, enhance performance, and drive smarter decisions, ultimately significantly boosting agility and financial control.\n\nAchieve these benefits by integrating robust analytics, automating cost monitoring, fostering cross-team collaboration, and adopting agile cloud management practices. Regular evaluation and adjustments ensure optimized resource allocation and financial planning.",
        desc="StitcherAI brand identity by +3: logo, color, typography, iconography and a trade show booth for FinOps software.",
        images=[
@@ -832,6 +832,10 @@ PROJECTS = [
          chapter("Iconography"),
          ("stitcherai/icons1.jpg", "Color icons", "A round teal mark beside fifteen small color icons", "half"),
          ("stitcherai/icons2.jpg", "Stroke and fill", "A set of interface icons shown in stroke and in fill", "half"),
+
+         chapter("App"),
+         ("stitcherai/app-light.jpg", "Dashboard, light", "Pipeline Runs dashboard in light mode: two teal figure cards, a ring chart and a table of recent runs", "half"),
+         ("stitcherai/app-dark.jpg", "Dashboard, dark", "The same Pipeline Runs dashboard in dark mode with the side menu collapsed", "half"),
 
          chapter("Booth"),
          ("stitcherai/booth.jpg", "Booth", "Trade show stand with a StitcherAI panel, a monitor and a white counter, with a visitor taking a photo"),
