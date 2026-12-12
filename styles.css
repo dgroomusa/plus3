@@ -254,7 +254,7 @@ html, body { overflow-x: clip; }
 .feature-tabs [aria-selected="true"] .label { color: var(--accent); }
 .feature-tabs [aria-selected="true"] i::after { transform: scaleX(1); }
 .feature-tabs .is-running i::after { animation: fill 7s linear forwards; }
-.feature-tabs .is-paused i::after { transform: scaleX(1); opacity: .5; }
+.feature-tabs .is-paused i::after { animation-play-state: paused; }
 @keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .all-link { grid-column: 10 / 13; justify-self: end; }
 .all-link:hover { color: var(--accent); }
@@ -263,7 +263,7 @@ html, body { overflow-x: clip; }
 .slide-media { display: block; overflow: hidden; background: #1a1a19; }
 .slide-media img { display: block; width: 100%; height: auto; aspect-ratio: 21 / 9; object-fit: cover; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
 .slide.is-active .slide-media img { animation: settle 1.4s cubic-bezier(.2,.7,.2,1); }
-.slide-media:hover img { transform: scale(1.02); }
+
 @keyframes settle { from { transform: scale(1.06); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 .slide-text { padding-top: 20px; align-items: baseline; }
 .slide-text h2 { grid-column: 1 / 8; margin: 0; font-size: clamp(32px, 4.2vw, 64px); font-weight: 500; letter-spacing: -0.03em; line-height: 1; }

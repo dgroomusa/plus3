@@ -241,26 +241,35 @@
   const DURATION = 7000;
   let current = 0, timer = null, inView = false;
 
+  let remaining = DURATION, startedAt = 0;
+  const held = () => featured.matches(':hover, :focus-within');
+
   function show(i, focus) {
     current = (i + slides.length) % slides.length;
     tabs.forEach((t, k) => {
       const on = k === current;
       t.setAttribute('aria-selected', on);
       t.tabIndex = on ? 0 : -1;
-      t.classList.remove('is-running');
-      if (on) { void t.offsetWidth; if (!reduce && inView && !featured.matches(':hover, :focus-within')) t.classList.add('is-running'); }
+      t.classList.remove('is-running', 'is-paused');
+      if (on && !reduce && inView) { void t.offsetWidth; t.classList.add('is-running'); if (held()) t.classList.add('is-paused'); }
     });
     slides.forEach((s, k) => { const on = k === current; s.hidden = !on; s.classList.toggle('is-active', on); });
     if (focus) tabs[current].focus();
+    remaining = DURATION;
     schedule();
   }
   function schedule() {
-    clearTimeout(timer);
-    if (reduce || !inView || featured.matches(':hover, :focus-within')) return;
-    timer = setTimeout(() => show(current + 1), DURATION);
+    clearTimeout(timer); timer = null;
+    if (reduce || !inView || held()) return;
+    startedAt = performance.now();
+    timer = setTimeout(() => show(current + 1), remaining);
   }
-  function pause() { clearTimeout(timer); tabs[current].classList.remove('is-running'); tabs[current].classList.add('is-paused'); }
-  function resume() { tabs[current].classList.remove('is-paused'); show(current); }
+  // Hover or focus holds the slide where it is: the progress line stops in place and carries on from there afterwards.
+  function pause() {
+    if (timer !== null) { remaining = Math.max(0, remaining - (performance.now() - startedAt)); clearTimeout(timer); timer = null; }
+    tabs[current].classList.add('is-paused');
+  }
+  function resume() { tabs[current].classList.remove('is-paused'); schedule(); }
 
   tabs.forEach((t, k) => {
     t.addEventListener('click', () => show(k));
@@ -277,7 +286,7 @@
   // Only rotate while the carousel is on screen, so nobody misses the first slide
   new IntersectionObserver(([en]) => {
     const was = inView; inView = en.isIntersecting;
-    if (inView && !was) show(current); else if (!inView) { clearTimeout(timer); tabs[current].classList.remove('is-running'); }
+    if (inView && !was) show(current); else if (!inView) { clearTimeout(timer); timer = null; tabs[current].classList.remove('is-running', 'is-paused'); }
   }, { threshold: 0.35 }).observe(featured);
 
   show(0);
