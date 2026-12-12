@@ -511,7 +511,7 @@ html, body { overflow-x: clip; }
 .onward-next:hover .onward-title { color: var(--accent); }
 .onward-next:hover .go { transform: translateX(10px); }
 .onward-next:hover .onward-art img, .onward-next:hover .tile-art { opacity: .85; }
-.onward-prev { grid-column: 1 / 13; justify-self: start; color: var(--muted); }
+.onward-prev { grid-column: 1 / 13; justify-self: start; color: var(--muted); padding: 14px 16px 14px 0; margin: -14px 0; }  /* 46px tall for a thumb, without moving it */
 .onward-prev:hover { color: var(--accent); }
 @media (max-width: 800px) {
   .onward-text { grid-column: 1 / 13; }
