@@ -518,3 +518,16 @@ html, body { overflow-x: clip; }
   .onward-art { grid-column: 1 / 13; margin-top: 24px; }
 }
 @media (prefers-reduced-motion: reduce) { .onward-title .go { transition: none; } }
+
+/* Back to top: bottom-right, with a ring that fills as the page is read */
+.totop { position: fixed; right: 20px; bottom: 20px; z-index: 9; width: 52px; height: 52px; border-radius: 50%; border: 0; padding: 0; background: rgba(13, 13, 13, .72); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); cursor: pointer; display: grid; place-items: center; opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .2s, transform .2s, visibility .2s; }
+.totop.show { opacity: 1; visibility: visible; transform: none; }
+.totop > svg:first-child { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.totop circle { fill: none; stroke-width: 2; }
+.totop .track { stroke: rgba(242, 242, 239, .16); }
+.totop .bar { stroke: var(--ink); stroke-linecap: round; stroke-dasharray: 148; stroke-dashoffset: 148; transition: stroke-dashoffset .12s linear; }
+.totop .arrow { position: relative; width: 18px; height: 18px; color: var(--accent); }
+.totop:hover { background: rgba(13, 13, 13, .92); }
+.totop:hover .bar { stroke: var(--accent); }
+.totop:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .totop, .totop .bar { transition: none; } }

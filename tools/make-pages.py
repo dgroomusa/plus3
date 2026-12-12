@@ -36,7 +36,7 @@ that focus point, and accent (a colour) to tint the labels of its live blocks. T
 import os, re, subprocess, html, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "39"  # bump when styles.css changes so browsers fetch the new copy
+V = "40"  # bump when styles.css changes so browsers fetch the new copy
 
 E = html.escape
 def chapter(label):
@@ -1061,6 +1061,7 @@ def page(p):
     <p class="label"><a href="../work.html">All work →</a></p>
   </footer>
   <script src="../project.js?v={V}"></script>
+  <script src="../totop.js?v={V}"></script>
 </body>
 </html>
 '''
