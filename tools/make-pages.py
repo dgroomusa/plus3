@@ -759,7 +759,7 @@ PROJECTS = [
          ("oktiv/app5.jpg", "Keynote", "Conference stage with a large screen showing the Oktiv logo beside abstract blue shapes"),
        ]),
   dict(slug="ngentix", title="Ngentix", client="Ngentix", accent="#00b26e",
-       facts=[("Discipline", "Brand identity"), ("Scope", "Visual identity"), ("Touchpoints", "Logo, color, type, icons")],
+       facts=[("Discipline", "Brand identity"), ("Scope", "Visual identity"), ("Touchpoints", "Logo, color, type, icons, website")],
        intro="The OS for Next-Gen Enterprises. Building the Agentic Enterprise: the unified platform for autonomous business execution. Ngentix is a comprehensive platform for building, deploying, and managing multi-agent systems.\n\nFeaturing a modular, scalable architecture for autonomous agents that can communicate, learn, collaborate, and accomplish complex tasks. Designed for flexibility, security, and extensibility, Ngentix supports diverse domains, including task automation, distributed problem-solving, and autonomous operations.",
        desc="Ngentix brand identity by +3: logo, color, typography and iconography for a multi-agent software platform.",
        images=[
@@ -781,7 +781,16 @@ PROJECTS = [
          ("ngentix/icons1.jpg", "Color icons", "Two rows of five line icons with green and pale green accents", "half"),
          ("ngentix/icons2.jpg", "Stroke and fill", "A set of interface icons shown in stroke and in fill", "half"),
 
-         ("ngentix/board.jpg", "Brand board", "Green circle labelled N_Green beside a grid of brand tiles: photos, the tagline, the logo, an arrow and a pattern"),
+         chapter("Brand board"),
+         ("ngentix/board.jpg?v=2", "Brand board", "Grid of nine brand tiles: photos, the tagline on green, the logo, an arrow, a green room, a dot pattern and a robot"),
+
+         chapter("Website"),
+         ("ngentix/web-home.jpg", "Home", "Dark home page with the headline No Code. No IT. Just Prompt. beside a laptop", "half"),
+         ("ngentix/web-features.jpg", "Home, features", "Home page panels reading Empowering the world's best operators and Software that works for you", "half"),
+         ("ngentix/web-agents.jpg", "Home, agents", "Six cards under the heading Common Agents and Use Cases", "half"),
+         ("ngentix/web-hub.jpg", "Agent Hub", "Agent Hub page with a search field and three agent cards", "half"),
+         ("ngentix/web-about.jpg", "About", "About Ngentix page with three white robot shapes", "half"),
+         ("ngentix/web-waitlist.jpg", "Waitlist", "Join our Waitlist page with a short form", "half"),
        ]),
   dict(slug="stitcherai", title="StitcherAI", client="StitcherAI", accent="#2b9faa",
        facts=[("Discipline", "Brand identity"), ("Scope", "Visual identity, booth"), ("Touchpoints", "Logo, color, type, icons, event")],
