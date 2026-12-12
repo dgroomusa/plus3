@@ -157,19 +157,19 @@ PROJECTS = [
        intro="We developed the brand identity for Micro Focus. This project features our key branding touchpoint—microfocus.com, in action. This project included information and site architecture, UI/UX guidelines, unique page template creation, underlying grid and pattern library, global site navigation and the application of our brand identity. See how it comes to life in the digital world.",
        desc="microfocus.com by +3: site architecture, UI/UX guidelines, page templates, grid and pattern library.",
        images=[("mf-website/hero.jpg", "Home page", "microfocus.com home page on a desktop display with a phone beside it"),
-               ("mf-website/b12.jpg", "Page set", "Group of microfocus.com page designs overlapping"),
                ("mf-website/b04.jpg", "Home page, full length", "Full-length view of the microfocus.com home page"),
-               ("mf-website/b05.jpg", "Company pages", "Section title Company Pages beside a portrait of a woman holding a tablet"),
+               ("mf-website/b05.jpg", "Company pages", "Section title Company Pages beside a portrait of a woman holding a tablet", "bleed"),
                ("mf-website/b06.jpg", "Company", "Company page on a desktop display with a second page beside it", "half"),
                ("mf-website/b07.jpg", "Company", "Company page on a desktop display with a second page beside it", "half"),
-               ("mf-website/b08.jpg", "Page templates", "Six company page templates laid out side by side"),
+               ("mf-website/b08.jpg", "Page templates", "Six company page templates laid out side by side", "inset"),
                ("mf-website/b09.jpg", "Template", "Page template on a desktop display", "half"),
                ("mf-website/b10.jpg", "Template", "Page template on a desktop display", "half"),
-               ("mf-website/b11.jpg", "Template", "Page template on a desktop display with a second page beside it"),
-               ("mf-website/b13.jpg", "Products", "Section title Products beside a portrait of a woman presenting to colleagues"),
+               ("mf-website/b11.jpg", "Template", "Page template on a desktop display with a second page beside it", "inset"),
+               ("mf-website/b12.jpg", "Page set", "Group of microfocus.com page designs overlapping"),
+               ("mf-website/b13.jpg", "Products", "Section title Products beside a portrait of a woman presenting to colleagues", "bleed"),
                ("mf-website/b14.jpg", "Product page", "Product page on a desktop display"),
-               ("mf-website/b15.jpg", "Product family pages", "Rows of product family page designs with colored headers"),
-               ("mf-website/b16.jpg", "Product family", "Product family page on a desktop display with a second page beside it")]),
+               ("mf-website/b15.jpg", "Product family pages", "Rows of product family page designs with colored headers", "inset"),
+               ("mf-website/b16.jpg", "Product family", "Product family page on a desktop display with a second page beside it", "inset")]),
   dict(slug="cyberres-privacy", title="CyberRes Privacy Campaign", client="CyberRes, Micro Focus",
        facts=[("Discipline", "Campaign"), ("Scope", "Art direction, campaign identity"), ("Touchpoints", "Print, web, social, display")],
        intro="Developed a campaign for CyberRes, the cybersecurity business of Micro Focus, now part of OpenText. Privacy and security are serious subjects, so the campaign found a fun way to highlight them. Googly eyes peer out from everyday scenes under the line “Privacy Is Not Funny Business,” a playful reminder that someone may be watching your data. It ran across print, web, social and display.",
@@ -952,6 +952,7 @@ def figures(p):
             if p.get("lead_pos"): cls, style = "bleed lead", f' style="object-position: {p["lead_pos"]}"'
             elif not wide: warn.append(f'{p["slug"]}: the lead image is not wide; choose a wider one or set lead_pos (rule 2)')
         elif flag.startswith("bleed:"): cls, style = "bleed lead", f' style="object-position: {flag[6:]}"'
+        elif flag == "bleed": cls = "bleed"         # runs to the screen edges, uncropped
         elif flag in ("half", "third", "wide", "quarter"): cls = flag   # rule 4
         elif flag == "small": cls = "small"         # a single image held to two thirds of the width
         elif flag == "beside": cls = "beside"       # a narrow companion in the left third, as tall as the "small" image that follows it
