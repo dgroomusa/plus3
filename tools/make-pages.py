@@ -729,22 +729,16 @@ PROJECTS = [
        intro="Oktiv is the modern operating platform for title and escrow professionals, bringing clarity, automation, and confidence to every real estate closing.\n\nThe brand exists to empower the people behind every closing with software that removes complexity, builds confidence, and helps every transaction move forward with certainty.",
        desc="Oktiv brand identity by +3: strategy, logo, color, typography, graphic elements and applications for title and escrow software.",
        images=[
-         ("oktiv/app4.jpg", "Keynote", "Conference stage with a large screen showing the Oktiv logo beside a smiling woman at a desk"),
+         ("oktiv/app2.jpg", "App", "Hand holding a phone with a blue Oktiv screen"),
 
          chapter("Foundation"),
          note("Purpose", "To modernize title and escrow operations so professionals can focus on people instead of paperwork."),
          note("Vision", "A future where every real estate closing is effortless, transparent, and trusted."),
          note("Mission", "Build software that helps title professionals close faster, serve better, and grow confidently."),
 
-         chapter("Logo"),
+         chapter("Logo and color"),
          ("oktiv/logo1.jpg", "Logo", "Oktiv logo in blue on white and in white on black", "half"),
-         ("oktiv/logo4.jpg", "Wordmark studies", "Twenty-five Oktiv wordmarks in different typefaces, white on black", "half"),
-         ("oktiv/logo5.jpg", "Variations, dark", "Six blue Oktiv wordmark variations on black", "half"),
-         ("oktiv/logo6.jpg", "Variations, light", "Six blue Oktiv wordmark variations on white", "half"),
-
-         chapter("Color"),
          ("oktiv/colors.jpg", "Palette", "Blue, pale blue and grey-blue blocks above secondary oranges, blues, olives and a row of neutrals", "half"),
-         ("oktiv/colorblu.jpg", "Blue studies", "Thirteen blue swatch chips", "half"),
 
          chapter("Typography"),
          ("oktiv/type1.jpg", "Archivo", "Alphabet and numerals set in Archivo, in regular, medium and semi bold", "half"),
@@ -764,7 +758,7 @@ PROJECTS = [
 
          chapter("Applications"),
          ("oktiv/app1.jpg", "Cap", "Person in a black cap with a blue ring mark", "half"),
-         ("oktiv/app2.jpg", "App", "Hand holding a phone with a blue Oktiv screen", "half"),
+         ("oktiv/app4.jpg", "Keynote", "Conference stage with a large screen showing the Oktiv logo beside a smiling woman at a desk", "half"),
          ("oktiv/app3.jpg", "Print", "Hand holding a blue Oktiv folder with pale concentric arcs", "inset"),
          ("oktiv/app5.jpg", "Keynote", "Conference stage with a large screen showing the Oktiv logo beside abstract blue shapes"),
        ]),
