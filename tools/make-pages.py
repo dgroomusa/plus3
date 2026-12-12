@@ -36,7 +36,7 @@ that focus point, and accent (a colour) to tint the labels of its live blocks. T
 import os, re, subprocess, html, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "33"  # bump when styles.css changes so browsers fetch the new copy
+V = "34"  # bump when styles.css changes so browsers fetch the new copy
 
 E = html.escape
 def chapter(label):
@@ -701,6 +701,11 @@ PROJECTS = [
          ("movo/photo-11.jpg", "", "Three travelers in coats with cases and a cat before a blue door", "third"),
          ("movo/photo-15.jpg", "", "Two travelers with orange backpacks facing orange and blue doors", "third"),
 
+         chapter("Supergraphics"),
+         ("@html", '''      <figure class="half"><canvas class="movo-sg" data-kind="dots" role="img" aria-label="Animated field of dots in the brand colors that swell near the pointer"></canvas><figcaption class="label">Dots · move over it, click for a bloom</figcaption></figure>
+      <figure class="half"><canvas class="movo-sg" data-kind="bands" role="img" aria-label="Animated vertical bands in the brand colors that reach toward the pointer"></canvas><figcaption class="label">Bands · move over it, click for a ripple</figcaption></figure>
+      <script src="../movo-supergraphics.js" defer></script>'''),
+
          chapter("Examples"),
          ("movo/billboard.jpg", "Out-of-home", "Wide station billboard in pink reading Your Smart Travel Companion", "half"),
          ("movo/airport.jpg", "Airport display", "Tall airport screen with a woman in yellow in a hedge garden", "half"),
@@ -716,6 +721,8 @@ PROJECTS = [
          ("movo/screens-dark.png", "Onboarding, dark", "Eight onboarding screens in dark mode", "inset"),
          ("movo/screens-light-1.png", "Planning, light", "Six planning screens in light mode", "inset"),
          ("movo/screens-light-2.png", "The trip, light", "Five trip screens in light mode", "inset"),
+         chapter("Brand flip"),
+         ("@html", '''      <figure><video class="movo-video" src="../images/work/movo/brand-flip.mp4" poster="../images/work/movo/brand-flip-poster.jpg" controls muted loop playsinline preload="none"></video><figcaption class="label">The whole brand, one slide a second</figcaption></figure>'''),
        ]),
   dict(slug="altra", title="Altra", client="Altra", lead_pos="50% 68%", accent="#b8d054",
        facts=[("Discipline", "Brand identity"), ("Scope", "Logo, footwear graphics"), ("Touchpoints", "Retail, outdoor, campaign")],

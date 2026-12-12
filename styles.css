@@ -468,3 +468,7 @@ html, body { overflow-x: clip; }
 }
 .gallery img[src*="archetype"] { background: none; }
 .gallery img[src*="movo/screens"], .gallery img[src*="movo/flow"] { background: none; }
+
+/* Movo: live supergraphic canvases and the brand-flip video */
+.movo-sg { display: block; width: 100%; aspect-ratio: 16 / 9; background: #0a0a0a; cursor: crosshair; touch-action: pan-y; }
+.movo-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #0a0a0a; }
