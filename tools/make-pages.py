@@ -628,7 +628,7 @@ PROJECTS = [
                ("nixie/w03.jpg", "Mark", "Nixie wordmark in white on a pink to orange gradient"),
                ("nixie/w04.jpg", "For the learner", "Crowd in front of a glass pyramid and a palace", "half"),
                ("nixie/w05.jpg", "For the adventurer", "Climber standing on a snowy ridge above mountains", "half"),
-               ("nixie/w06.jpg", "For the dreamer", "Smiling woman in a red hat looking out of a van window", "half"),
+               ("nixie/w06.jpg?v=2", "For the dreamer", "Smiling woman in a red hat looking out of a van window", "half"),
                ("nixie/w07.jpg", "For the traveler", "Hitchhiker with a backpack holding out a thumb on a forest road", "half"),
                ("nixie/w08.jpg", "Product", "Two small camera drones on pale grey"),
                ("nixie/w09.jpg", "Watch", "Smartwatch with a round red control screen", "half"),
