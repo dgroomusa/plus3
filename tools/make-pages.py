@@ -34,7 +34,7 @@ that focus point, and accent (a colour) to tint the labels of its live blocks. T
 import os, re, subprocess, html, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "28"  # bump when styles.css changes so browsers fetch the new copy
+V = "30"  # bump when styles.css changes so browsers fetch the new copy
 
 E = html.escape
 def chapter(label):
@@ -55,14 +55,14 @@ def swatches(lead, others):
     return ("@html", f'      <div class="swatches">\n        {dot(lead[0], lead[1], " lead")}\n        <div class="swatch-grid">' + "".join(dot(n, c) for n, c in others) + '</div>\n      </div>')
 def feature(img, alt, panel, big, name, text):
     """A product feature: image on a colour panel, with a big figure, a name and live text."""
-    w, h = size(os.path.join(ROOT, "images/work", img))
+    w, h = size(os.path.join(ROOT, "images/work", img.split("?")[0]))
     return ("@html", f'''      <div class="feature">
         <div class="feature-media" style="background:{panel}"><img src="../images/work/{img}" alt="{E(alt)}" width="{w}" height="{h}" loading="lazy"></div>
         <div class="feature-text"><p class="feature-big">{E(big)}</p><h3>{E(name)}</h3><p>{E(text)}</p></div>
       </div>''')
 def stats(img, alt, points, figures_):
     """An image beside a list of live points, with a row of big live figures underneath."""
-    w, h = size(os.path.join(ROOT, "images/work", img))
+    w, h = size(os.path.join(ROOT, "images/work", img.split("?")[0]))
     pts = "".join(f'<div><span class="label">{E(k)}</span><p>{E(v)}</p></div>' for k, v in points)
     figs = "".join(f'<div><span class="label">{E(k)}</span><p><b>{E(n)}</b> {E(u)}</p></div>' for k, n, u in figures_)
     return ("@html", f'''      <div class="stats">
@@ -477,6 +477,33 @@ PROJECTS = [
                ("novell-2/b02.jpg", "Landing page", "Top of the dark campaign landing page with a video and the line Discover 6 IT trends", "half"),
                ("novell-2/b04.jpg", "Product page", "Product page headed Your world is on the move, with devices and three features", "half"),
                ("novell-2/b06.jpg", "Display banners", "Three tall campaign banners, each with a portrait")]),
+  dict(slug="attachmate", title="Attachmate", client="Attachmate",
+       facts=[("Discipline", "Brand identity"), ("Scope", "Creative direction, visual brand"), ("Touchpoints", "Web, product, print")],
+       intro="Working with Tyler Bingham, creative direction and visual brand development.",
+       desc="Attachmate visual brand by +3 with Tyler Bingham: imagery, product marks, web, print and merchandise.",
+       images=[("attachmate/b01.jpg", "Brand imagery", "Collage of photographs and teal and green colour blocks labelled Proven, Human, Fresh and Modern"),
+               ("attachmate/b02.jpg", "Product marks", "Attachmate Databridge mark beside a sign-in screen and three small product marks"),
+               ("attachmate/b03.jpg", "Website", "Home page on a desktop display with a white helmet and the line Use protection", "half"),
+               ("attachmate/b04.jpg", "Website", "A dark product page on a desktop display with the line Capture the power of legacy", "half"),
+               ("attachmate/b05.jpg", "Tablet", "Site pages on two tablets, one with an astronaut and the line No exposure"),
+               ("attachmate/b06.jpg", "Case study", "Two printed pages, one with a worker in a hard hat at a plant", "half"),
+               ("attachmate/b07.jpg", "Brochure covers", "Two brochure covers with diamond line marks on grey and on a blue to green gradient", "half"),
+               ("attachmate/b08.jpg", "Brochure spread", "Teal spread of a data centre aisle with the line Your legacy just became your future", "half"),
+               ("attachmate/b09.jpg", "Brochure spread", "Spread with the line If it ain’t broke, emulate it beside a seated man", "half"),
+               ("attachmate/b10.jpg", "Merchandise", "Black cycling jersey, a name badge and a white mug with the Attachmate mark")]),
+  dict(slug="simplifile", title="Simplifile", client="Simplifile",
+       facts=[("Discipline", "Brand identity"), ("Scope", "Visual brand"), ("Touchpoints", "Posters, outdoor, print, web")],
+       intro="Working with Tyler Bingham, developed the Simplifile visual brand.",
+       desc="Simplifile visual brand by +3 with Tyler Bingham: mark, pattern, the Simplifile smile, posters, outdoor, print and web.",
+       images=[("simplifile/b01.jpg", "Mark", "Simplifile mark in white over a pale desk with a cup and notebook"),
+               ("simplifile/b02.jpg", "Pattern", "Triangles in green, teal and navy above the line E-recording made simple", "half"),
+               ("simplifile/b03.jpg", "The Simplifile smile", "A simple white smile on green", "half"),
+               ("simplifile/b04.jpg", "State posters", "Three posters with smiling Texas, Florida and Idaho shapes"),
+               ("simplifile/b05.jpg", "Portraits", "Black and white portraits of seven people", "half"),
+               ("simplifile/b06.jpg", "Outdoor", "Three bus-shelter posters with tinted portraits", "half"),
+               ("simplifile/b07.jpg", "Brochure", "Green and white brochure spreads with a portrait of an older man", "half"),
+               ("simplifile/b08.jpg", "Merchandise", "A name badge and two green T-shirts with the mark and an Idaho shape", "half"),
+               ("simplifile/b09.jpg", "Website", "Home page on a tablet beside two mugs")]),
   dict(slug="altra", title="Altra", client="Altra", lead_pos="50% 68%", accent="#b8d054",
        facts=[("Discipline", "Brand identity"), ("Scope", "Logo, footwear graphics"), ("Touchpoints", "Retail, outdoor, campaign")],
        intro="Altra is a Utah-based running company, and this work is a presentation of a new direction for the brand. Altra wasn’t started in a corporate office brainstorm session, but in the back room of a Wasatch Mountain running store. Its founders, elite athletes and running store managers, wanted a shoe that let you run the way you were born to. What began as experimental shoe alterations has transformed into the only shoe company to provide a cushioned Zero Drop™ platform and FootShape™ toe box.\n\nThe new direction carries that story through the whole brand: a refreshed logo and color palette, sub-brand marks for fitness, men’s and women’s, footwear graphics and pattern series, a technology story, and a Born to Run campaign across retail and outdoor.",
@@ -501,9 +528,9 @@ PROJECTS = [
          ("altra/c10.jpg", "Women’s", "Women’s sub-brand mark in red over a woman stretching in a city", "third"),
 
          chapter("Footwear"),
-         feature("altra/shoe-superior.jpg", "Superior trail shoe in blue, lime and red", "#f1f1f3", "v3.0", "Superior",
+         feature("altra/shoe-superior.jpg?v=2", "Superior trail shoe in blue, lime and red", "#f1f1f3", "v3.0", "Superior",
                  "Claw your way to the top with the all-new Superior. The Superior 2.0 updates our versatile, lightweight trail running shoe with more grip and less weight. The FootShape™ toe box lets your toes relax and spread out in uphill and downhill trail conditions while the fully cushioned Zero Drop™ platform helps you maintain proper form across long distances. TrailClaw™ outsole technology features canted lugs beneath your metatarsals for ultimate gripping in the gnarliest of terrain. A removable StoneGuard™ rock protection plate protects your feet from sharp rocks and can be removed when being used on less demanding terrain. InnerFlex™ midsole technology gives your foot that extra degree of responsiveness across unpredictable terrain. Improve your rocky relationship with the new Superior 2.0."),
-         feature("altra/shoe-lonepeak.jpg", "Lone Peak trail shoe in yellow, lime and black", "#f1f1f3", "v2.0", "Lone Peak",
+         feature("altra/shoe-lonepeak.jpg?v=2", "Lone Peak trail shoe in yellow, lime and black", "#f1f1f3", "v2.0", "Lone Peak",
                  "The Lone Peak 2.0™ was inspired by one of the most rocky, rugged mountains in the Wasatch Range and was designed to tackle the gnarly terrain of the Wasatch 100. The FootShape™ toe box allows your toes to relax and spread out naturally for more comfort and stability in uphill and downhill trail conditions."),
          ("altra/c11.jpg", "Colorways", "Four trail shoes in green, blue, lime and red colorways", "third"),
          ("altra/c12.jpg", "Pattern series", "Four trail shoes with halftone, harlequin, hexagon and doodle patterns", "third"),

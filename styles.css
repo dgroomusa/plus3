@@ -441,3 +441,17 @@ html, body { overflow-x: clip; }
 .tile-type { background: radial-gradient(60% 34% at 50% 108%, rgba(120, 12, 10, .55), transparent 70%), #050505; }
 .tile-type .tt { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: -0.02em; line-height: 0.9; font-size: 44px; font-size: 8.6cqw; color: #585858; text-align: left; }
 .tile-type b { font-weight: 700; color: #dcdcdc; }
+
+/* Altra: palette in one row, shoes side by side (smaller, combined) */
+@media (min-width: 801px) {
+  .swatch.lead { grid-column: 1 / 3; }
+  .swatch-grid { grid-column: 4 / 13; grid-template-columns: repeat(6, 1fr); gap: var(--gutter); align-items: end; }
+  .feature { grid-column: span 6; display: block; }
+  .feature + .feature { margin-top: 0; }
+  .feature-media { padding: 8% 10%; }
+  .feature-text { display: grid; grid-template-columns: auto 1fr; column-gap: clamp(24px, 3vw, 56px); align-items: start; margin-top: 24px; }
+  .feature-big { grid-row: 1 / 3; font-size: clamp(48px, 5vw, 96px); line-height: .9; }
+  .feature-text h3 { margin: 6px 0 10px; }
+  .feature-text p:last-child { font-size: 14px; }
+}
+.feature-media img { background: none; }
