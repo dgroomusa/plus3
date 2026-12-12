@@ -758,6 +758,31 @@ PROJECTS = [
          ("oktiv/app3.jpg", "Print", "Hand holding a blue Oktiv folder with pale concentric arcs", "inset"),
          ("oktiv/app5.jpg", "Keynote", "Conference stage with a large screen showing the Oktiv logo beside abstract blue shapes"),
        ]),
+  dict(slug="ngentix", title="Ngentix", client="Ngentix", accent="#00b26e",
+       facts=[("Discipline", "Brand identity"), ("Scope", "Visual identity"), ("Touchpoints", "Logo, color, type, icons")],
+       intro="The OS for Next-Gen Enterprises. Building the Agentic Enterprise: the unified platform for autonomous business execution. Ngentix is a comprehensive platform for building, deploying, and managing multi-agent systems.\n\nFeaturing a modular, scalable architecture for autonomous agents that can communicate, learn, collaborate, and accomplish complex tasks. Designed for flexibility, security, and extensibility, Ngentix supports diverse domains, including task automation, distributed problem-solving, and autonomous operations.",
+       desc="Ngentix brand identity by +3: logo, color, typography and iconography for a multi-agent software platform.",
+       images=[
+         ("ngentix/logo-pair.jpg", "Logo", "Green Ngentix wordmark on near-black and on white"),
+
+         chapter("Logo"),
+         ("ngentix/logo.jpg", "Wordmark", "Ngentix wordmark in near-black on white, with a small stepped square ahead of the n", "half"),
+         ("ngentix/tagline.jpg", "Tagline", "The OS for Next-Gen Enterprises, in white on green", "half"),
+
+         chapter("Color"),
+         ("ngentix/wheel.jpg", "Color study", "Color wheel with five marked points: two warm, and three in the green range with the main green largest", "half"),
+         ("ngentix/colors.jpg", "Palette", "Primary green and pale green, black and white, with secondary, tertiary, semantic and neutral rows", "half"),
+
+         chapter("Typography"),
+         ("ngentix/type1.jpg", "Manrope", "Alphabet and numerals set in Manrope, in light, medium and bold", "half"),
+         ("ngentix/type2.jpg", "Type in use", "Headline, intro and body text with a button, on a light panel and a dark panel", "half"),
+
+         chapter("Iconography"),
+         ("ngentix/icons1.jpg", "Color icons", "Two rows of five line icons with green and pale green accents", "half"),
+         ("ngentix/icons2.jpg", "Stroke and fill", "A set of interface icons shown in stroke and in fill", "half"),
+
+         ("ngentix/board.jpg", "Brand board", "Green circle labelled N_Green beside a grid of brand tiles: photos, the tagline, the logo, an arrow and a pattern"),
+       ]),
   dict(slug="altra", title="Altra", client="Altra", lead_pos="50% 68%", accent="#b8d054",
        facts=[("Discipline", "Brand identity"), ("Scope", "Logo, footwear graphics"), ("Touchpoints", "Retail, outdoor, campaign")],
        intro="Altra is a Utah-based running company, and this work is a presentation of a new direction for the brand. Altra wasn’t started in a corporate office brainstorm session, but in the back room of a Wasatch Mountain running store. Its founders, elite athletes and running store managers, wanted a shoe that let you run the way you were born to. What began as experimental shoe alterations has transformed into the only shoe company to provide a cushioned Zero Drop™ platform and FootShape™ toe box.\n\nThe new direction carries that story through the whole brand: a refreshed logo and color palette, sub-brand marks for fitness, men’s and women’s, footwear graphics and pattern series, a technology story, and a Born to Run campaign across retail and outdoor.",
