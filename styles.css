@@ -431,3 +431,8 @@ html, body { overflow-x: clip; }
 .art-hero.tint img { mix-blend-mode: multiply; filter: grayscale(1) brightness(1.18) contrast(1.25); }
 .art-hero.tint .art-tag { background: #f2f2ef; color: #0d0d0d; }   /* off-white reads on both the colour and the black line */
 .art-hero { overflow: hidden; }   /* a zoomed hero image stays inside its frame */
+
+/* Work tile drawn live instead of using a picture: a coloured circle with a short label */
+.tile-art { aspect-ratio: 7 / 4; background: #1a1a19; display: grid; place-items: center; container-type: inline-size; transition: opacity .2s; }
+.tile-art span { display: grid; place-items: center; width: 30%; aspect-ratio: 1; border-radius: 50%; background: var(--c); color: #0d0d0d; font-weight: 600; letter-spacing: -0.04em; line-height: 1; font-size: 28px; font-size: 8.4cqw; }
+.tile a:hover .tile-art { opacity: .85; }
