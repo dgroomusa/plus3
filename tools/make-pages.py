@@ -840,6 +840,25 @@ PROJECTS = [
          chapter("Booth"),
          ("stitcherai/booth.jpg", "Booth", "Trade show stand with a StitcherAI panel, a monitor and a white counter, with a visitor taking a photo"),
        ]),
+  dict(slug="rocky-mountain-waterfowl", title="Rocky Mountain Waterfowl", client="Rocky Mountain Waterfowl", accent="#c4ac44",
+       facts=[("Discipline", "Brand identity"), ("Scope", "Logo, color"), ("Touchpoints", "Badge, apparel")],
+       intro="An identity for Rocky Mountain Waterfowl. The mark is a round badge: a duck decoy on the water above a pair of mountain peaks, ringed by the name. It is drawn in a single line weight so it holds up in one color, and it sits on a palette of earth tones, from pale clay and gold to dark greens and slate.",
+       desc="Rocky Mountain Waterfowl brand identity by +3: a round badge logo, an earth-tone palette, and the mark on a cap and a vest.",
+       images=[
+         ("rocky-mountain-waterfowl/reeds.jpg", "Reeds at sunset", "Tall reeds lit gold against a pale evening sky"),
+
+         chapter("Logo"),
+         ("rocky-mountain-waterfowl/badge.jpg", "Badge", "Round white badge on dark olive: a duck decoy above two mountain peaks, ringed by the words Rocky Mountain Waterfowl", "half"),
+         ("rocky-mountain-waterfowl/badge-pair.jpg", "Light and dark", "The badge in dark on white beside the badge in grey on dark olive", "half"),
+
+         chapter("Color"),
+         ("rocky-mountain-waterfowl/colors.jpg", "Palette", "The badge on nine color blocks: pale clay, gold, khaki, olive, two deep teals, rust, navy and charcoal", "half"),
+         ("rocky-mountain-waterfowl/duck.jpg", "Mallard", "Mallard drake swimming on calm grey water", "half"),
+
+         chapter("Applications"),
+         ("rocky-mountain-waterfowl/cap.jpg", "Cap", "Black trucker cap with the badge on the front panel", "half"),
+         ("rocky-mountain-waterfowl/vest.jpg", "Vest", "Hunter in a flat cap aiming a shotgun, with the badge on the chest of his vest", "half"),
+       ]),
   dict(slug="altra", title="Altra", client="Altra", lead_pos="50% 68%", accent="#b8d054",
        facts=[("Discipline", "Brand identity"), ("Scope", "Logo, footwear graphics"), ("Touchpoints", "Retail, outdoor, campaign")],
        intro="Altra is a Utah-based running company, and this work is a presentation of a new direction for the brand. Altra wasn’t started in a corporate office brainstorm session, but in the back room of a Wasatch Mountain running store. Its founders, elite athletes and running store managers, wanted a shoe that let you run the way you were born to. What began as experimental shoe alterations has transformed into the only shoe company to provide a cushioned Zero Drop™ platform and FootShape™ toe box.\n\nThe new direction carries that story through the whole brand: a refreshed logo and color palette, sub-brand marks for fitness, men’s and women’s, footwear graphics and pattern series, a technology story, and a Born to Run campaign across retail and outdoor.",
