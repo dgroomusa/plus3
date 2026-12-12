@@ -36,7 +36,7 @@ that focus point, and accent (a colour) to tint the labels of its live blocks. T
 import os, re, subprocess, html, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "34"  # bump when styles.css changes so browsers fetch the new copy
+V = "35"  # bump when styles.css changes so browsers fetch the new copy
 
 E = html.escape
 def chapter(label):
@@ -55,6 +55,17 @@ def swatches(lead, others):
     """Colour palette as live circles. lead and others are (name, css colour)."""
     dot = lambda n, c, cls="": f'<div class="swatch{cls}"><i style="background:{c}"></i><span class="label">{E(n)}</span></div>'
     return ("@html", f'      <div class="swatches">\n        {dot(lead[0], lead[1], " lead")}\n        <div class="swatch-grid">' + "".join(dot(n, c) for n, c in others) + '</div>\n      </div>')
+def palette(*rows):
+    """Colour palette as live bands. Each row is (label, [hex, ...]) or (label, [(hex, weight), ...]); the first row is the tall one."""
+    def ink(h):
+        r, g, b = (int(h[i:i+2], 16) for i in (1, 3, 5))
+        return "#0d0d0d" if (r * 299 + g * 587 + b * 114) / 1000 > 150 else "#ffffff"
+    out = []
+    for k, (label, cols) in enumerate(rows):
+        cols = [c if isinstance(c, tuple) else (c, 1) for c in cols]
+        bars = "".join(f'<i style="background:{h}; color:{ink(h)}; flex-grow:{w}"><span>{h.upper()}</span></i>' for h, w in cols)
+        out.append(f'<div class="palette-row{" lead" if k == 0 else ""}"><span class="label">{E(label)}</span><div class="palette-bars">{bars}</div></div>')
+    return ("@html", '      <div class="palette">\n        ' + "\n        ".join(out) + '\n      </div>')
 def feature(img, alt, panel, big, name, text):
     """A product feature: image on a colour panel, with a big figure, a name and live text."""
     w, h = size(os.path.join(ROOT, "images/work", img.split("?")[0]))
@@ -801,14 +812,18 @@ PROJECTS = [
 
          chapter("Logo"),
          ("stitcherai/logo-light.jpg", "Logo, light", "StitcherAI logo in near-black on white, with a teal four-point star", "half"),
-         ("stitcherai/logo-dark.jpg", "Logo, dark", "StitcherAI logo in white on near-black, with a teal four-point star", "half"),
+         ("stitcherai/logo-dark.jpg?v=2", "Logo on dark, and mark", "Small StitcherAI logo in white on near-black beside the four-point star mark alone on white", "half"),
 
          chapter("Color"),
-         ("stitcherai/colors.jpg", "Palette", "Primary teals, black and white, with secondary, tertiary, semantic and neutral rows", "half"),
-         ("stitcherai/board.jpg", "Brand board", "Columns of teal, pale blue and green panels with short headlines, photos and an abstract teal shape", "half"),
+         palette(("Primary", [("#2a9faa", 5), ("#6be0d6", 3), ("#000000", 1), ("#ffffff", 1)]),
+                 ("Secondary", ["#284c56", "#2d8396", "#17a6b4", "#34c8d5", "#41edfe", "#8ff6ff", "#a1e4de", "#b8f5ef", "#bde7ec"]),
+                 ("Tertiary", ["#8ac398", "#b1d292", "#c8dfbb", "#aecc5e", "#d9dc67", "#4d6aae", "#7f95c0", "#b8c6e1", "#de6b3e"]),
+                 ("Semantic", ["#58c67d", "#f09348", "#e85f56", "#579ceb"]),
+                 ("Neutrals", ["#141518", "#192023", "#242d2e", "#424549", "#5a5c5f", "#858587", "#9d9d9f", "#b4b4b5", "#cacacb", "#e1e1e2", "#ededed", "#f8f8f8"])),
 
-         chapter("Photography"),
-         ("stitcherai/photography.jpg", "Photography", "Collage of people at work in bright offices, with teal color blocks and two abstract teal textures", "inset"),
+         chapter("Imagery"),
+         ("stitcherai/board.jpg", "Brand board", "Columns of teal, pale blue and green panels with short headlines, photos and an abstract teal shape", "half"),
+         ("stitcherai/photography.jpg", "Photography", "Collage of people at work in bright offices, with teal color blocks and two abstract teal textures", "half"),
 
          chapter("Typography"),
          ("stitcherai/type1.jpg", "Sora", "Alphabet and numerals set in Sora, in light, medium and bold", "half"),
