@@ -763,11 +763,11 @@ PROJECTS = [
        intro="The OS for Next-Gen Enterprises. Building the Agentic Enterprise: the unified platform for autonomous business execution. Ngentix is a comprehensive platform for building, deploying, and managing multi-agent systems.\n\nFeaturing a modular, scalable architecture for autonomous agents that can communicate, learn, collaborate, and accomplish complex tasks. Designed for flexibility, security, and extensibility, Ngentix supports diverse domains, including task automation, distributed problem-solving, and autonomous operations.",
        desc="Ngentix brand identity by +3: logo, color, typography and iconography for a multi-agent software platform.",
        images=[
-         ("ngentix/logo-pair.jpg", "Logo", "Green Ngentix wordmark on near-black and on white"),
+         ("ngentix/tagline.jpg", "Tagline", "The OS for Next-Gen Enterprises, in white on green"),
 
          chapter("Logo"),
          ("ngentix/logo.jpg", "Wordmark", "Ngentix wordmark in near-black on white, with a small stepped square ahead of the n", "half"),
-         ("ngentix/tagline.jpg", "Tagline", "The OS for Next-Gen Enterprises, in white on green", "half"),
+         ("ngentix/logo-pair.jpg", "Logo", "Green Ngentix wordmark on near-black and on white", "half"),
 
          chapter("Color"),
          ("ngentix/wheel.jpg", "Color study", "Color wheel with five marked points: two warm, and three in the green range with the main green largest", "half"),
