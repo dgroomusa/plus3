@@ -470,7 +470,7 @@ PROJECTS = [
        facts=[("Discipline", "Campaign"), ("Scope", "Marketing campaign"), ("Touchpoints", "Web, tablet, outdoor, display")],
        intro="Working with Turnstyle and Tyler Bingham, developed “We know what your world looks like” Novell Marketing Campaign.",
        desc="Novell marketing campaign by +3 with Turnstyle and Tyler Bingham: We know what your world looks like.",
-       images=[("novell-2/w01.jpg", "Campaign key visual", "Black and white city seen from above with the line Novell. Because we know what your world looks like."),
+       images=[("novell-2/w01.jpg?v=2", "Campaign key visual", "Black and white city seen from above with the line Novell. Because we know what your world looks like."),
                ("novell-2/b03.jpg", "Website", "Campaign page on a desktop display beside a white coffee cup with a red N", "half"),
                ("novell-2/b05.jpg", "Outdoor", "A framed campaign poster and a bus-shelter poster, each with a portrait", "half"),
                ("novell-2/b01.jpg", "Tablet", "Campaign pages on two tablets with statistics in red"),
