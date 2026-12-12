@@ -274,7 +274,7 @@ html, body { overflow-x: clip; }
 
 /* Work page heading */
 .page-head { padding-top: clamp(80px, 12vw, 180px); padding-bottom: 32px; align-items: baseline; }
-.page-head h1 { grid-column: 1 / 9; margin: 0; font-size: clamp(56px, 10vw, 160px); font-weight: 500; letter-spacing: -0.045em; line-height: .9; }
+.page-head h1 { grid-column: 1 / 9; margin: 0; font-size: clamp(44px, 7.5vw, 120px); font-weight: 500; letter-spacing: -0.035em; line-height: 0.95; }  /* same as project titles */
 .page-head .label { grid-column: 9 / 13; justify-self: end; margin: 0; }
 .nav [aria-current="page"] { color: var(--accent); }
 
