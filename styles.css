@@ -466,3 +466,4 @@ html, body { overflow-x: clip; }
   .gallery figure.wide img { height: auto; }
   .gallery figure.quarter { grid-column: span 6; }
 }
+.gallery img[src*="archetype"] { background: none; }

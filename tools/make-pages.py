@@ -36,7 +36,7 @@ that focus point, and accent (a colour) to tint the labels of its live blocks. T
 import os, re, subprocess, html, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "31"  # bump when styles.css changes so browsers fetch the new copy
+V = "32"  # bump when styles.css changes so browsers fetch the new copy
 
 E = html.escape
 def chapter(label):
@@ -678,17 +678,17 @@ PROJECTS = [
                ("basic/w10.jpg", "Drinks", "Three silver cans with a bolt, a share symbol and a cross", "third"),
                ("basic/w11.jpg", "Coffee", "Two pouches, one black and one white, with coffee beans", "half"),
                ("basic/w12.jpg", "Juice", "Three white cartons with red and orange fruit", "half")]),
-  dict(slug="movo", title="Movo", client="Movo, concept", lead_pos="50% 74%", accent="#fe6c30",
+  dict(slug="movo", title="Movo", client="Movo, concept", lead_pos="50% 12%", accent="#fe6c30",
        facts=[("Discipline", "Brand identity"), ("Scope", "Brand, app design"), ("Touchpoints", "App, outdoor, apparel, social")],
        intro="Say hi to movo: an AI-powered travel platform that learns your preferences and automatically creates personalized trips, adjusts itineraries instantly, and handles bookings, recommendations, and travel disruptions.\n\nMost travel tools focus on booking. Few focus on becoming a trusted travel companion. The positioning, “The AI that knows how you travel”, makes the brand feel less like a booking platform and more like an AI co-pilot for life experiences.",
        desc="Movo, a concept brand and app by +3: the AI that knows how you travel. Identity, imagery, out-of-home, apparel and app design.",
        images=[
-         ("movo/hero.jpg", "Brand imagery", "Two cyclists in orange riding past a red wall"),
+         ("movo/hero.jpg?v=2", "Brand imagery", "Two cyclists in orange riding past a red wall"),
 
          chapter("Foundation"),
          statement("Why movo exists", "To remove the stress of travel planning and help people experience the world in ways that feel uniquely theirs."),
          ("movo/logo.jpg", "Logo", "Movo logo in white on orange", "half"),
-         ("movo/archetype.jpg", "Archetype: the Explorer, then the Sage", "Wheel of twelve brand archetypes with the Explorer segment marked in orange", "half"),
+         ("movo/archetype.png", "Archetype: the Explorer, then the Sage", "Wheel of twelve brand archetypes with the Explorer segment marked in orange", "half"),
 
          chapter("Imagery"),
          ("movo/photo-01.jpg", "Centered, symmetrical, saturated", "Two travelers with orange cases against a teal wall with two red fish", "third"),
