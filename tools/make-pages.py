@@ -783,6 +783,32 @@ PROJECTS = [
 
          ("ngentix/board.jpg", "Brand board", "Green circle labelled N_Green beside a grid of brand tiles: photos, the tagline, the logo, an arrow and a pattern"),
        ]),
+  dict(slug="stitcherai", title="StitcherAI", client="StitcherAI", accent="#2b9faa",
+       facts=[("Discipline", "Brand identity"), ("Scope", "Visual identity, booth"), ("Touchpoints", "Logo, color, type, icons, event")],
+       intro="FinOps Redefined for Cloud+. By streamlining cloud spending, FinOps empowers teams to uncover hidden savings, enhance performance, and drive smarter decisions, ultimately significantly boosting agility and financial control.\n\nAchieve these benefits by integrating robust analytics, automating cost monitoring, fostering cross-team collaboration, and adopting agile cloud management practices. Regular evaluation and adjustments ensure optimized resource allocation and financial planning.",
+       desc="StitcherAI brand identity by +3: logo, color, typography, iconography and a trade show booth for FinOps software.",
+       images=[
+         ("stitcherai/tagline.jpg", "Tagline", "Achieve 100x Better FinOps Outcomes with StitcherAI, in white on teal"),
+
+         chapter("Logo"),
+         ("stitcherai/logo-light.jpg", "Logo, light", "StitcherAI logo in near-black on white, with a teal four-point star", "half"),
+         ("stitcherai/logo-dark.jpg", "Logo, dark", "StitcherAI logo in white on near-black, with a teal four-point star", "half"),
+
+         chapter("Color"),
+         ("stitcherai/colors.jpg", "Palette", "Primary teals, black and white, with secondary, tertiary, semantic and neutral rows", "half"),
+         ("stitcherai/board.jpg", "Brand board", "Columns of teal, pale blue and green panels with short headlines, photos and an abstract teal shape", "half"),
+
+         chapter("Typography"),
+         ("stitcherai/type1.jpg", "Sora", "Alphabet and numerals set in Sora, in light, medium and bold", "half"),
+         ("stitcherai/type2.jpg", "Type in use", "Headline and body text with a button, on a light panel and a dark panel", "half"),
+
+         chapter("Iconography"),
+         ("stitcherai/icons1.jpg", "Color icons", "A round teal mark beside fifteen small color icons", "half"),
+         ("stitcherai/icons2.jpg", "Stroke and fill", "A set of interface icons shown in stroke and in fill", "half"),
+
+         chapter("Booth"),
+         ("stitcherai/booth.jpg", "Booth", "Trade show stand with a StitcherAI panel, a monitor and a white counter, with a visitor taking a photo"),
+       ]),
   dict(slug="altra", title="Altra", client="Altra", lead_pos="50% 68%", accent="#b8d054",
        facts=[("Discipline", "Brand identity"), ("Scope", "Logo, footwear graphics"), ("Touchpoints", "Retail, outdoor, campaign")],
        intro="Altra is a Utah-based running company, and this work is a presentation of a new direction for the brand. Altra wasn’t started in a corporate office brainstorm session, but in the back room of a Wasatch Mountain running store. Its founders, elite athletes and running store managers, wanted a shoe that let you run the way you were born to. What began as experimental shoe alterations has transformed into the only shoe company to provide a cushioned Zero Drop™ platform and FootShape™ toe box.\n\nThe new direction carries that story through the whole brand: a refreshed logo and color palette, sub-brand marks for fitness, men’s and women’s, footwear graphics and pattern series, a technology story, and a Born to Run campaign across retail and outdoor.",
