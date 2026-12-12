@@ -436,3 +436,8 @@ html, body { overflow-x: clip; }
 .tile-art { aspect-ratio: 7 / 4; background: #1a1a19; display: grid; place-items: center; container-type: inline-size; transition: opacity .2s; }
 .tile-art span { display: grid; place-items: center; width: 30%; aspect-ratio: 1; border-radius: 50%; background: var(--c); color: #0d0d0d; font-weight: 600; letter-spacing: -0.04em; line-height: 1; font-size: 28px; font-size: 8.4cqw; }
 .tile a:hover .tile-art { opacity: .85; }
+
+/* Type tile: stacked title set live (Led Zeppelin book). Helvetica to match the book's cover. */
+.tile-type { background: radial-gradient(60% 34% at 50% 108%, rgba(120, 12, 10, .55), transparent 70%), #050505; }
+.tile-type .tt { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: -0.02em; line-height: 0.9; font-size: 44px; font-size: 8.6cqw; color: #585858; text-align: left; }
+.tile-type b { font-weight: 700; color: #dcdcdc; }
