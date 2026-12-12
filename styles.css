@@ -455,3 +455,14 @@ html, body { overflow-x: clip; }
   .feature-text p:last-child { font-size: 14px; }
 }
 .feature-media img { background: none; }
+
+/* mixed card sizes: "wide" is two thirds of a row and exactly as tall as a square third beside it; "quarter" is four across */
+.gallery { container-type: inline-size; }
+.gallery figure.wide { grid-column: span 8; }
+.gallery figure.wide img { height: calc((100cqw - 2 * var(--gutter)) / 3); object-fit: cover; }
+.gallery figure.quarter { grid-column: span 3; }
+@media (max-width: 800px) {
+  .gallery figure.wide { grid-column: 1 / 13; }
+  .gallery figure.wide img { height: auto; }
+  .gallery figure.quarter { grid-column: span 6; }
+}

@@ -23,7 +23,9 @@ THE LAYOUT RULES (applied by this script, so every project page is the same):
   5. Close     The last image runs edge to edge when it is a wide image.
   6. Captions  Every image gets a number; a short label is optional.
 
-Each image is (file, caption, alt) with an optional fourth item: "half", "third" (three
+Each image is (file, caption, alt) with an optional fourth item: "half", "third", "quarter"
+(four across), "wide" (two thirds of a row, as tall as a square "third" beside it; give it an
+image about twice as wide as it is tall), "third" (three
 across, for lower-resolution boards that must stay small to stay sharp) or "bleed:50% 40%"
 (force edge to edge, cropped wide around that focus point).
 A project can also mix in live blocks built from real text instead of pictures of text:
@@ -34,7 +36,7 @@ that focus point, and accent (a colour) to tint the labels of its live blocks. T
 import os, re, subprocess, html, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "30"  # bump when styles.css changes so browsers fetch the new copy
+V = "31"  # bump when styles.css changes so browsers fetch the new copy
 
 E = html.escape
 def chapter(label):
@@ -521,22 +523,22 @@ PROJECTS = [
        intro="This was a complete brand solution completed for Center7/INC.",
        desc="Center7/INC brand solution by +3: mark, stationery, ads, event banners, product sheets and brochure.",
        images=[("center7/lead.jpg", "Mark", "Center7/INC mark in white on blue"),
+               ("center7/wide06.jpg", "Event banners", "Five hanging banners with black and white photos of men in suits", "wide"),
                ("center7/b02.jpg", "Stationery", "Letterhead, envelope and business cards", "third"),
                ("center7/b03.jpg", "Ad", "Ad headed Solutions to liberate your soul with a black and white street photo", "third"),
                ("center7/b04.jpg", "Ad", "Ad headed You’re free to choose with a man standing at a fork in the road", "third"),
                ("center7/b05.jpg", "Ad", "Ad headed Freedom, it’s not just a state of mind with a man sitting by water", "third"),
-               ("center7/b06.jpg", "Event banners", "Five hanging banners with black and white photos of men in suits", "third"),
-               ("center7/b07.jpg", "APPCenter", "Product sheet with a man pushing another in a shopping cart beside a blue letter A", "third"),
-               ("center7/b08.jpg", "PROFITCenter", "Product sheet with a man in a shopping cart beside an orange letter P", "third"),
-               ("center7/b09.jpg", "PILOTCenter", "Product sheet with a man holding a briefcase beside a green letter P", "third"),
-               ("center7/b10.jpg", "Product sheet, back", "Text page with a green band across the top", "third"),
+               ("center7/b07.jpg", "APPCenter", "Product sheet with a man pushing another in a shopping cart beside a blue letter A", "quarter"),
+               ("center7/b08.jpg", "PROFITCenter", "Product sheet with a man in a shopping cart beside an orange letter P", "quarter"),
+               ("center7/b09.jpg", "PILOTCenter", "Product sheet with a man holding a briefcase beside a green letter P", "quarter"),
+               ("center7/b10.jpg", "Product sheet, back", "Text page with a green band across the top", "quarter"),
                ("center7/b12.jpg", "Folder", "Open blue and grey folder holding a brochure", "third"),
-               ("center7/b13.jpg", "Brochure cover", "Brochure cover with a man in a dark suit", "third"),
-               ("center7/b14.jpg", "E2U", "Spread with a pale blue page opposite the heading E2U", "third"),
-               ("center7/b15.jpg", "US>U", "Spread with a man pushing another in a shopping cart opposite a grey page", "third"),
+               ("center7/wide15.jpg", "US>U", "Spread with a man pushing another in a shopping cart opposite a grey page", "wide"),
+               ("center7/b13.jpg", "Brochure cover", "Brochure cover with a man in a dark suit", "quarter"),
+               ("center7/b14.jpg", "E2U", "Spread with a pale blue page opposite the heading E2U", "quarter"),
+               ("center7/b17.jpg", "E2B", "Spread headed E2B with a man in a suit seen from behind", "quarter"),
+               ("center7/b18.jpg", "V2R", "Spread headed V2R with a man sitting in a shopping cart", "quarter"),
                ("center7/b16.jpg", "Spread", "Spread with a headless dark suit holding papers above an office block", "third"),
-               ("center7/b17.jpg", "E2B", "Spread headed E2B with a man in a suit seen from behind", "third"),
-               ("center7/b18.jpg", "V2R", "Spread headed V2R with a man sitting in a shopping cart", "third"),
                ("center7/b19.jpg", "End", "Closing spread with a pale blue page and the word End", "third"),
                ("center7/b20.jpg", "Back cover", "Blue back cover with pale bars", "third")]),
   dict(slug="klein", title="Klein Bicycles", client="Klein Bicycles",
@@ -643,7 +645,7 @@ def figures(p):
             if p.get("lead_pos"): cls, style = "bleed lead", f' style="object-position: {p["lead_pos"]}"'
             elif not wide: warn.append(f'{p["slug"]}: the lead image is not wide; choose a wider one or set lead_pos (rule 2)')
         elif flag.startswith("bleed:"): cls, style = "bleed lead", f' style="object-position: {flag[6:]}"'
-        elif flag in ("half", "third"): cls = flag   # rule 4
+        elif flag in ("half", "third", "wide", "quarter"): cls = flag   # rule 4
         elif tall: cls = "tall"                      # rule 4
         elif i == len(imgs) and wide: cls = "bleed"  # rule 5: close
         else: cls = ""
