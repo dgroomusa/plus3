@@ -122,7 +122,7 @@ PROJECTS = [
                ("universe-2020/b07.jpg", "Display banners", "Three tall banners in red, blue and pink reading Universe 2020 and Solve your digital dilemma")]),
   dict(slug="jaguar-racing", title="Jaguar TCS Racing × Micro Focus", client="Micro Focus",
        facts=[("Discipline", "Sponsorship campaign"), ("Scope", "Graphic design, interaction design, advertising"), ("Touchpoints", "Web, mobile, print, display")],
-       intro="",  # no description yet: add one and the Project / Description block appears
+       intro="Micro Focus sponsored Jaguar TCS Racing, and this work carried the partnership across the website, mobile, an e-book, display ads and event banners under one line: “Run and Transform—At 280 kph. Different track. Same race.”",
        desc="Micro Focus and Jaguar TCS Racing sponsorship campaign by +3: web, mobile, print and display.",
        images=[("jaguar-racing/b01.jpg", "Campaign key visual", "Jaguar Formula E race car in teal light with the Micro Focus mark"),
                ("jaguar-racing/b03.jpg", "Campaign website", "Run and Transform campaign web page with the race car"),
@@ -563,7 +563,7 @@ PROJECTS = [
                ("klein/b16.jpg", "Back cover", "White back cover with the Klein mark", "third")]),
   dict(slug="kuali", title="Kuali", client="Kuali",
        facts=[("Discipline", "Brand identity"), ("Scope", "Identity system"), ("Touchpoints", "Stationery, events, print")],
-       intro="",  # no description yet: add one and the Project / Description block appears
+       intro="Brand identity for Kuali, an education software company. A friendly green wordmark and a set of geometric K shapes carry across business cards, flags, an event stand, badges and print, under lines like “Inspired Education Starts with Kuali.”",
        desc="Kuali brand identity by +3: mark, stationery, flags, event stand, badges and print.",
        images=[("kuali/lead.jpg?v=2", "Mark", "Kuali wordmark in white on green with a faint pattern of K shapes"),
                ("kuali/w05.jpg?v=2", "Event stand", "Exhibition stand with a pull-up banner, a counter and a wall showing a dog and the line Educations Best Friend", "half"),
@@ -573,7 +573,7 @@ PROJECTS = [
                ("kuali/w07.jpg?v=2", "Print", "Three book covers with geometric K shapes in green and blue")]),
   dict(slug="marimekko", title="Marimekko", client="Marimekko",
        facts=[("Discipline", "Packaging"), ("Scope", "Packaging"), ("Touchpoints", "Boxes, tags, bags")],
-       intro="",  # no description yet: add one and the Project / Description block appears
+       intro="Packaging for Marimekko. Boxes, tags and a shopping bag are built around bold poppy and wave patterns in blue, red and black, with a quiet lowercase wordmark.",
        desc="Marimekko packaging by +3: boxes, tags, pattern and shopping bag.",
        images=[("marimekko/w01.jpg", "Mark", "Black and white profile of a woman in a wide-brimmed hat with the Marimekko wordmark"),
                ("marimekko/w03.jpg", "Boxes", "Three patterned boxes in blue, red and black", "half"),
@@ -582,7 +582,7 @@ PROJECTS = [
                ("marimekko/w05.jpg", "Pattern", "Large red and orange poppies with black centres on pink")]),
   dict(slug="wonderland", title="Wonderland", client="Wonderland",
        facts=[("Discipline", "Editorial"), ("Scope", "Magazine design"), ("Touchpoints", "Covers, features")],
-       intro="",  # no description yet: add one and the Project / Description block appears
+       intro="Editorial design for Wonderland magazine: two covers and a run of feature spreads that pair large black and white portraits with oversized type and shots of red, pink and purple.",
        desc="Wonderland magazine design by +3: covers and feature spreads.",
        images=[("wonderland/w01.jpg", "Covers", "Two Wonderland covers, one with a pink-haired figure holding an ice cream and one with a pale face on black"),
                ("wonderland/w04.jpg", "Feature opener", "Spread with a woman in a black dress opposite a large letter M", "third"),
@@ -596,7 +596,7 @@ PROJECTS = [
                ("wonderland/w12.jpg", "Feature", "Spread with a reclining figure in black under a pink and purple pull quote", "third")]),
   dict(slug="8kinds", title="8 Kinds of Wonderful", client="Novell",
        facts=[("Discipline", "Editorial"), ("Scope", "Brochure"), ("Touchpoints", "Print")],
-       intro="",  # no description yet: add one and the Project / Description block appears
+       intro="A Novell brochure built on the number eight: eight colored circles, eight numbered offers, and a cover that invites readers to “see the color of saving.”",
        desc="8 Kinds of Wonderful, a Novell brochure by +3: cover, eight numbered offers and back cover.",
        images=[("8kinds/lead.jpg", "Cover", "Brochure cover titled 8 Kinds of Wonderful with a woman wearing a red nose"),
                ("8kinds/b01.jpg?v=3", "Eight is great", "Spread with eight numbered circles in different colors", "half"),
@@ -605,7 +605,7 @@ PROJECTS = [
                ("8kinds/b05.jpg", "Offers", "Six small spreads, each with a numbered offer", "half")]),
   dict(slug="chester-zoo", title="Chester Zoo", client="Chester Zoo",
        facts=[("Discipline", "Brand identity"), ("Scope", "Identity, visitor guide"), ("Touchpoints", "Icons, guide, map")],
-       intro="",  # no description yet: add one and the Project / Description block appears
+       intro="Brand identity for Chester Zoo: a bold white mark on red, a family of twelve animal icons in bright colors, and a visitor guide with color-coded sections and an illustrated map.",
        desc="Chester Zoo brand identity by +3: mark, animal icons, visitor guide and map.",
        images=[("chester-zoo/w01.jpg", "Mark", "Chester Zoo mark in white on red"),
                ("chester-zoo/w03.jpg", "Icons", "Twelve small animal icons in different colors", "half"),
@@ -616,7 +616,7 @@ PROJECTS = [
                ("chester-zoo/w07.jpg", "Map", "Illustrated zoo map in blue and green with numbered markers", "half")]),
   dict(slug="nixie", title="Nixie", client="Nixie",
        facts=[("Discipline", "Brand identity"), ("Scope", "Identity, campaign"), ("Touchpoints", "Product, wearable, outdoor")],
-       intro="",  # no description yet: add one and the Project / Description block appears
+       intro="Brand identity and campaign for Nixie, a small camera drone. “A world of outside” speaks to the learner, the adventurer, the dreamer and the traveler, and carries through to the watch app, posters and a billboard.",
        desc="Nixie brand identity by +3: mark, campaign, wearable and outdoor.",
        images=[("nixie/w01.jpg", "A world of outside", "Man asleep in an orange hammock by a lake, with the line A world of outside"),
                ("nixie/w03.jpg", "Mark", "Nixie wordmark in white on a pink to orange gradient"),
@@ -631,7 +631,7 @@ PROJECTS = [
                ("nixie/w12.jpg", "Life flies by", "Forest road seen from above with the line Life flies by")]),
   dict(slug="pero", title="Pero", client="Pero",
        facts=[("Discipline", "Brand identity"), ("Scope", "Identity, packaging"), ("Touchpoints", "Packaging, apparel, posters")],
-       intro="",  # no description yet: add one and the Project / Description block appears
+       intro="Brand identity and packaging for Pero, a coffee substitute. A soft wordmark, four flavor colors (mint, hazelnut, original and vanilla) and black tins, with posters built on the line “I am not coffee.”",
        desc="Pero brand identity by +3: mark, packaging, flavor colors, apparel and posters.",
        images=[("pero/w01.jpg", "Mark", "Pero wordmark in white on black with a faint pattern of rounded shapes"),
                ("pero/w03.jpg", "Tin, original", "Pale grey tin labelled Pero coffee substitute original", "half"),
@@ -643,7 +643,7 @@ PROJECTS = [
                ("pero/w05.jpg", "Apparel", "Man in a dark Pero T-shirt against a warm grey wall")]),
   dict(slug="slab", title="Slab", client="Slab",
        facts=[("Discipline", "Brand identity"), ("Scope", "Identity system"), ("Touchpoints", "Icons, packaging, signage, app")],
-       intro="",  # no description yet: add one and the Project / Description block appears
+       intro="Brand identity for Slab. The mark is a circle with one quarter cut out, and a set of round icons in the same spirit runs across cups, bags, apparel, signage, the interior and an app.",
        desc="Slab brand identity by +3: mark, icons, packaging, signage, interior and app.",
        images=[("slab/w01.jpg", "Mark", "White circle with a quarter cut out, on orange"),
                ("slab/w03.jpg", "Space", "Timber-roofed room with people at tables and a round black Slab mark over it", "half"),
@@ -655,7 +655,7 @@ PROJECTS = [
                ("slab/w08.jpg", "Interior", "Stone wall with Slab cards beside a dining room with tables and chairs")]),
   dict(slug="sprouts", title="Sprouts", client="Sprouts Farmers Market",
        facts=[("Discipline", "Brand identity"), ("Scope", "Identity system"), ("Touchpoints", "Badges, vehicle, signage")],
-       intro="",  # no description yet: add one and the Project / Description block appears
+       intro="Brand identity for Sprouts Farmers Market: a badge mark with a small truck, extended into a color-coded family of badges and applied to delivery trucks, signage and totes.",
        desc="Sprouts Farmers Market brand identity by +3: badge mark, color system, truck, signage and tote.",
        images=[("sprouts/w01.jpg", "Mark", "White Sprouts Farmers Market badge on red"),
                ("sprouts/w03.jpg", "Badge system", "Grid of small badges in many colors beside one large black badge", "half"),
@@ -665,7 +665,7 @@ PROJECTS = [
                ("sprouts/w06.jpg", "Truck", "Delivery truck with a red Sprouts panel along its side")]),
   dict(slug="basic", title="Basic", client="Basic",
        facts=[("Discipline", "Packaging"), ("Scope", "Packaging system"), ("Touchpoints", "Bottles, cartons, cans, pouches")],
-       intro="",  # no description yet: add one and the Project / Description block appears
+       intro="Packaging for Basic, a range of everyday goods. One plain system (a letter B, a simple icon and a single accent color) runs across bottles, cartons, cans and pouches, from stock and milk to coffee and cleaning products.",
        desc="Basic packaging by +3: one system across bottles, cartons, cans and pouches.",
        images=[("basic/w01.jpg", "Mark", "Basic wordmark in white on a dark band above pale grey"),
                ("basic/w03.jpg", "Stock, black", "Three black bottles with a cow, a pig and a chicken", "half"),
@@ -678,6 +678,42 @@ PROJECTS = [
                ("basic/w10.jpg", "Drinks", "Three silver cans with a bolt, a share symbol and a cross", "third"),
                ("basic/w11.jpg", "Coffee", "Two pouches, one black and one white, with coffee beans", "half"),
                ("basic/w12.jpg", "Juice", "Three white cartons with red and orange fruit", "half")]),
+  dict(slug="movo", title="Movo", client="Movo, concept", lead_pos="50% 74%", accent="#fe6c30",
+       facts=[("Discipline", "Brand identity"), ("Scope", "Brand, app design"), ("Touchpoints", "App, outdoor, apparel, social")],
+       intro="Say hi to movo: an AI-powered travel platform that learns your preferences and automatically creates personalized trips, adjusts itineraries instantly, and handles bookings, recommendations, and travel disruptions.\n\nMost travel tools focus on booking. Few focus on becoming a trusted travel companion. The positioning, “The AI that knows how you travel”, makes the brand feel less like a booking platform and more like an AI co-pilot for life experiences.",
+       desc="Movo, a concept brand and app by +3: the AI that knows how you travel. Identity, imagery, out-of-home, apparel and app design.",
+       images=[
+         ("movo/hero.jpg", "Brand imagery", "Two cyclists in orange riding past a red wall"),
+
+         chapter("Foundation"),
+         statement("Why movo exists", "To remove the stress of travel planning and help people experience the world in ways that feel uniquely theirs."),
+         ("movo/logo.jpg", "Logo", "Movo logo in white on orange", "half"),
+         ("movo/archetype.jpg", "Archetype: the Explorer, then the Sage", "Wheel of twelve brand archetypes with the Explorer segment marked in orange", "half"),
+
+         chapter("Imagery"),
+         ("movo/photo-01.jpg", "Centered, symmetrical, saturated", "Two travelers with orange cases against a teal wall with two red fish", "third"),
+         ("movo/photo-03.jpg", "", "A couple in yellow coats with luggage and a dog before a yellow hotel", "third"),
+         ("movo/photo-05.jpg", "", "Two young travelers standing in a cobbled street", "third"),
+         ("movo/photo-09.jpg", "", "Two people in orange suits with orange cases and a pale blue scooter", "third"),
+         ("movo/photo-11.jpg", "", "Three travelers in coats with cases and a cat before a blue door", "third"),
+         ("movo/photo-15.jpg", "", "Two travelers with orange backpacks facing orange and blue doors", "third"),
+
+         chapter("Examples"),
+         ("movo/billboard.jpg", "Out-of-home", "Wide station billboard in pink reading Your Smart Travel Companion", "half"),
+         ("movo/airport.jpg", "Airport display", "Tall airport screen with a woman in yellow in a hedge garden", "half"),
+         ("movo/cardigan.jpg", "Apparel", "Orange cardigan over a white Movo T-shirt", "half"),
+         ("movo/merch.jpg", "Merchandise", "Orange tote, watch, pouch, beanie and luggage tags", "half"),
+         ("movo/suitcase.jpg", "Luggage", "Orange hard-shell suitcase with a white Movo logo", "half"),
+         ("movo/instagram.jpg", "Social", "Three social posts with travelers above green, yellow and orange bands", "half"),
+
+         chapter("App"),
+         ("movo/flow.jpg", "App flow", "Flow diagram of the app from welcome through taste check to trips and the day plan", "wide"),
+         ("@html", '''      <div class="note third"><span class="label">See it live</span><p><a href="https://dgroomusa.github.io/movo/movo_page">The full brand page →</a><br><a href="https://dgroomusa.github.io/movo/">The app prototype →</a></p></div>'''),
+         ("movo/screens-dark.jpg", "Onboarding, dark", "Eight onboarding screens in dark mode"),
+         ("movo/screens-light-1.jpg", "Planning, light", "Six planning screens in light mode"),
+         ("movo/screens-light-2.jpg", "The trip, light", "Five trip screens in light mode"),
+         ("movo/phone-hand.jpg", "", "Hand holding a phone showing bands of orange, pink and yellow with the Movo logo"),
+       ]),
   dict(slug="altra", title="Altra", client="Altra", lead_pos="50% 68%", accent="#b8d054",
        facts=[("Discipline", "Brand identity"), ("Scope", "Logo, footwear graphics"), ("Touchpoints", "Retail, outdoor, campaign")],
        intro="Altra is a Utah-based running company, and this work is a presentation of a new direction for the brand. Altra wasn’t started in a corporate office brainstorm session, but in the back room of a Wasatch Mountain running store. Its founders, elite athletes and running store managers, wanted a shoe that let you run the way you were born to. What began as experimental shoe alterations has transformed into the only shoe company to provide a cushioned Zero Drop™ platform and FootShape™ toe box.\n\nThe new direction carries that story through the whole brand: a refreshed logo and color palette, sub-brand marks for fitness, men’s and women’s, footwear graphics and pattern series, a technology story, and a Born to Run campaign across retail and outdoor.",
