@@ -36,7 +36,7 @@ that focus point, and accent (a colour) to tint the labels of its live blocks. T
 import os, re, subprocess, html, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "36"  # bump when styles.css changes so browsers fetch the new copy
+V = "37"  # bump when styles.css changes so browsers fetch the new copy
 
 E = html.escape
 def chapter(label):
@@ -838,7 +838,7 @@ PROJECTS = [
          ("stitcherai/app-dark.jpg", "Dashboard, dark", "The same Pipeline Runs dashboard in dark mode with the side menu collapsed", "half"),
 
          chapter("Booth"),
-         ("stitcherai/booth.jpg", "Booth", "Trade show stand with a StitcherAI panel, a monitor and a white counter, with a visitor taking a photo"),
+         ("stitcherai/booth.jpg", "Booth", "Trade show stand with a StitcherAI panel, a monitor and a white counter, with a visitor taking a photo", "small"),
        ]),
   dict(slug="rocky-mountain-waterfowl", title="Rocky Mountain Waterfowl", client="Rocky Mountain Waterfowl", accent="#c4ac44",
        facts=[("Discipline", "Brand identity"), ("Scope", "Logo, color"), ("Touchpoints", "Badge, apparel")],
@@ -944,6 +944,7 @@ def figures(p):
             elif not wide: warn.append(f'{p["slug"]}: the lead image is not wide; choose a wider one or set lead_pos (rule 2)')
         elif flag.startswith("bleed:"): cls, style = "bleed lead", f' style="object-position: {flag[6:]}"'
         elif flag in ("half", "third", "wide", "quarter"): cls = flag   # rule 4
+        elif flag == "small": cls = "small"         # a single image held to two thirds of the width
         elif flag == "inset": cls = ""              # stays inside the margins even when it closes the page
         elif tall: cls = "tall"                      # rule 4
         elif i == len(imgs) and wide: cls = "bleed"  # rule 5: close

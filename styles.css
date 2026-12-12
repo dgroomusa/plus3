@@ -493,3 +493,7 @@ html, body { overflow-x: clip; }
   .palette-row.lead .palette-bars { height: 180px; }
 }
 @media (prefers-reduced-motion: reduce) { .palette-bars i { transition: none; } }
+
+/* a single image held to two thirds of the width, on the right like the tall ones */
+.gallery figure.small { grid-column: 5 / 13; }
+@media (max-width: 800px) { .gallery figure.small { grid-column: 1 / 13; } }
