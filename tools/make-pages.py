@@ -740,7 +740,7 @@ PROJECTS = [
        intro="Oktiv is the modern operating platform for title and escrow professionals, bringing clarity, automation, and confidence to every real estate closing.\n\nThe brand exists to empower the people behind every closing with software that removes complexity, builds confidence, and helps every transaction move forward with certainty.",
        desc="Oktiv brand identity by +3: strategy, logo, color, typography, graphic elements and applications for title and escrow software.",
        images=[
-         ("oktiv/app2.jpg", "App", "Hand holding a phone with a blue Oktiv screen"),
+         ("oktiv/app2.jpg?v=2", "App", "Hand holding a phone with a blue Oktiv screen"),
 
          chapter("Foundation"),
          note("Purpose", "To modernize title and escrow operations so professionals can focus on people instead of paperwork."),
@@ -748,7 +748,7 @@ PROJECTS = [
          note("Mission", "Build software that helps title professionals close faster, serve better, and grow confidently."),
 
          chapter("Identity"),
-         ("oktiv/logo1.jpg", "Logo", "Oktiv logo in blue on white and in white on black", "third"),
+         ("oktiv/logo1.jpg?v=2", "Logo", "Oktiv logo in blue on white and in white on black", "third"),
          ("oktiv/colors.jpg", "Palette", "Blue, pale blue and grey-blue blocks above secondary oranges, blues, olives and a row of neutrals", "third"),
          ("oktiv/type1.jpg", "Archivo", "Alphabet and numerals set in Archivo, in regular, medium and semi bold", "third"),
 
@@ -765,9 +765,9 @@ PROJECTS = [
 
          chapter("Applications"),
          ("oktiv/app1.jpg", "Cap", "Person in a black cap with a blue ring mark", "half"),
-         ("oktiv/app4.jpg", "Keynote", "Conference stage with a large screen showing the Oktiv logo beside a smiling woman at a desk", "half"),
-         ("oktiv/app3.jpg", "Print", "Hand holding a blue Oktiv folder with pale concentric arcs", "inset"),
-         ("oktiv/app5.jpg", "Keynote", "Conference stage with a large screen showing the Oktiv logo beside abstract blue shapes"),
+         ("oktiv/app4.jpg?v=2", "Keynote", "Conference stage with a large screen showing the Oktiv logo beside a smiling woman at a desk", "half"),
+         ("oktiv/app3.jpg?v=2", "Print", "Hand holding a blue Oktiv folder with pale concentric arcs", "inset"),
+         ("oktiv/app5.jpg?v=2", "Keynote", "Conference stage with a large screen showing the Oktiv logo beside abstract blue shapes"),
        ]),
   dict(slug="ngentix", title="Ngentix", client="Ngentix", accent="#00b26e",
        facts=[("Discipline", "Brand identity"), ("Scope", "Visual identity"), ("Touchpoints", "Logo, color, type, icons, website")],
