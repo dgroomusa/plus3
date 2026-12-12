@@ -807,6 +807,9 @@ PROJECTS = [
          ("stitcherai/colors.jpg", "Palette", "Primary teals, black and white, with secondary, tertiary, semantic and neutral rows", "half"),
          ("stitcherai/board.jpg", "Brand board", "Columns of teal, pale blue and green panels with short headlines, photos and an abstract teal shape", "half"),
 
+         chapter("Photography"),
+         ("stitcherai/photography.jpg", "Photography", "Collage of people at work in bright offices, with teal color blocks and two abstract teal textures", "inset"),
+
          chapter("Typography"),
          ("stitcherai/type1.jpg", "Sora", "Alphabet and numerals set in Sora, in light, medium and bold", "half"),
          ("stitcherai/type2.jpg", "Type in use", "Headline and body text with a button, on a light panel and a dark panel", "half"),
