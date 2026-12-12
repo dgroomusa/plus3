@@ -598,13 +598,11 @@ PROJECTS = [
        facts=[("Discipline", "Editorial"), ("Scope", "Brochure"), ("Touchpoints", "Print")],
        intro="",  # no description yet: add one and the Project / Description block appears
        desc="8 Kinds of Wonderful, a Novell brochure by +3: cover, eight numbered offers and back cover.",
-       images=[("8kinds/b01.jpg?v=2", "Eight is great", "Spread with eight numbered circles in different colors"),
-               ("8kinds/b02.jpg", "Cover", "Brochure cover titled 8 Kinds of Wonderful with a woman wearing a red nose", "half"),
+       images=[("8kinds/lead.jpg", "Cover", "Brochure cover titled 8 Kinds of Wonderful with a woman wearing a red nose"),
+               ("8kinds/b01.jpg?v=3", "Eight is great", "Spread with eight numbered circles in different colors", "half"),
                ("8kinds/b03.jpg", "Back cover", "Spread with a red page of white text opposite a mint page", "half"),
                ("8kinds/b04.jpg", "Offers", "Two spreads, each with a black page opposite a numbered offer", "half"),
-               ("8kinds/b05.jpg", "Offers", "Six small spreads, each with a numbered offer", "half"),
-               ("8kinds/w01.jpg", "Cover, teal", "The same cover with a teal nose and a teal circle", "half"),
-               ("8kinds/w06.jpg", "Back cover, teal", "Spread with a teal page of text opposite a yellow page", "half")]),
+               ("8kinds/b05.jpg", "Offers", "Six small spreads, each with a numbered offer", "half")]),
   dict(slug="chester-zoo", title="Chester Zoo", client="Chester Zoo",
        facts=[("Discipline", "Brand identity"), ("Scope", "Identity, visitor guide"), ("Touchpoints", "Icons, guide, map")],
        intro="",  # no description yet: add one and the Project / Description block appears
