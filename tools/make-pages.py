@@ -512,7 +512,7 @@ PROJECTS = [
                ("susecon/w02.jpg", "Mark", "SUSECON mark on a rounded green shape", "half"),
                ("susecon/w04.jpg", "Website", "Event site on a desktop display", "half"),
                ("susecon/w05.jpg", "Banners", "Two tall welcome banners in green and white", "half"),
-               ("susecon/w06.jpg", "App and outdoor", "Event app on two phones beside a bus-shelter poster", "half"),
+               ("susecon/w06.jpg?v=2", "App and outdoor", "Event app on two phones beside a bus-shelter poster", "half"),
                ("susecon/w07.jpg", "Badge and T-shirt", "A name badge beside a man in a green SUSECON T-shirt", "half"),
                ("susecon/w08.jpg", "Flags and poster", "Pole flags above a person holding up a green poster", "half"),
                ("susecon/w03.jpg", "SUSECON 14", "White SUSECON 14 mark on a teal to green gradient")]),
