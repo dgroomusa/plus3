@@ -36,7 +36,7 @@ that focus point, and accent (a colour) to tint the labels of its live blocks. T
 import os, re, subprocess, html, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "40"  # bump when styles.css changes so browsers fetch the new copy
+V = "41"  # bump when styles.css changes so browsers fetch the new copy
 
 E = html.escape
 def chapter(label):
@@ -735,12 +735,12 @@ PROJECTS = [
          chapter("Brand flip"),
          ("@html", '''      <figure><video class="movo-video" src="../images/work/movo/brand-flip.mp4" poster="../images/work/movo/brand-flip-poster.jpg" controls muted loop playsinline preload="none"></video><figcaption class="label">The whole brand, one slide a second</figcaption></figure>'''),
        ]),
-  dict(slug="oktiv", title="Oktiv", client="Oktiv", accent="#2b74c9",
+  dict(slug="oktiv", title="Oktiv", client="Oktiv", accent="#ff5146",
        facts=[("Discipline", "Brand identity"), ("Scope", "Brand strategy, identity"), ("Touchpoints", "Logo, color, type, applications")],
        intro="Oktiv is the modern operating platform for title and escrow professionals, bringing clarity, automation, and confidence to every real estate closing.\n\nThe brand exists to empower the people behind every closing with software that removes complexity, builds confidence, and helps every transaction move forward with certainty.",
        desc="Oktiv brand identity by +3: strategy, logo, color, typography, graphic elements and applications for title and escrow software.",
        images=[
-         ("oktiv/app2.jpg?v=2", "App", "Hand holding a phone with a blue Oktiv screen"),
+         ("oktiv/app2.jpg?v=3", "App", "Hand holding a phone with a coral Oktiv screen"),
 
          chapter("Foundation"),
          note("Purpose", "To modernize title and escrow operations so professionals can focus on people instead of paperwork."),
@@ -748,8 +748,8 @@ PROJECTS = [
          note("Mission", "Build software that helps title professionals close faster, serve better, and grow confidently."),
 
          chapter("Identity"),
-         ("oktiv/logo1.jpg?v=2", "Logo", "Oktiv logo in blue on white and in white on black", "third"),
-         ("oktiv/colors.jpg", "Palette", "Blue, pale blue and grey-blue blocks above secondary oranges, blues, olives and a row of neutrals", "third"),
+         ("oktiv/logo1.jpg?v=3", "Logo", "Oktiv logo in coral on white and on black", "third"),
+         ("oktiv/colors.jpg?v=2", "Palette", "Coral, pale blue and cream blocks above secondary pinks, blues, olives and a row of neutrals", "third"),
          ("oktiv/type1.jpg", "Archivo", "Alphabet and numerals set in Archivo, in regular, medium and semi bold", "third"),
 
          chapter("Elements"),
@@ -760,14 +760,14 @@ PROJECTS = [
          ("oktiv/pattern2.jpg", "Form", "Curved grey architectural form of stacked layers", "third"),
 
          chapter("Photography"),
-         ("oktiv/images1.jpg", "People", "Five photos of people smiling at work", "half"),
-         ("oktiv/images2.jpg", "People", "Man in a checked shirt leaning back at his desk with his hands behind his head", "half"),
+         ("oktiv/images1.jpg?v=2", "People", "Five photos of people smiling at work and outdoors", "half"),
+         ("oktiv/images2.jpg?v=2", "Duotone", "Portraits in sunglasses treated in coral, lilac and navy", "half"),
 
          chapter("Applications"),
-         ("oktiv/app1.jpg", "Cap", "Person in a black cap with a blue ring mark", "half"),
-         ("oktiv/app4.jpg?v=2", "Keynote", "Conference stage with a large screen showing the Oktiv logo beside a smiling woman at a desk", "half"),
-         ("oktiv/app3.jpg?v=2", "Print", "Hand holding a blue Oktiv folder with pale concentric arcs", "inset"),
-         ("oktiv/app5.jpg?v=2", "Keynote", "Conference stage with a large screen showing the Oktiv logo beside abstract blue shapes"),
+         ("oktiv/app1.jpg?v=2", "Cap", "Person in a black cap with a coral pill-shaped mark", "half"),
+         ("oktiv/app4.jpg?v=3", "Keynote", "Conference stage with a large screen showing the Oktiv logo beside three duotone portraits", "half"),
+         ("oktiv/app3.jpg?v=3", "Print", "Hand holding a coral Oktiv folder with white concentric arcs", "inset"),
+         ("oktiv/app5.jpg?v=3", "Keynote", "Conference stage with a large screen showing the Oktiv logo beside a coral and pale green curved form"),
        ]),
   dict(slug="ngentix", title="Ngentix", client="Ngentix", accent="#00b26e",
        facts=[("Discipline", "Brand identity"), ("Scope", "Visual identity"), ("Touchpoints", "Logo, color, type, icons, website")],
@@ -925,11 +925,8 @@ def onward(slug):
     nxt, prev = TILES[(i + 1) % len(TILES)], TILES[i - 1]
     return f'''
     <nav class="onward row" aria-label="More projects">
-      <a class="onward-next" href="{nxt["slug"]}.html">
-        <span class="onward-text"><span class="label"><b>{nxt["num"]}</b> Next project</span><span class="onward-title">{nxt["title"]} <span class="go" aria-hidden="true">→</span></span><span class="label onward-what">{nxt["what"]}</span></span>
-        <span class="onward-art">{nxt["art"]}</span>
-      </a>
-      <a class="onward-prev label" href="{prev["slug"]}.html">← Previous: {prev["title"]}</a>
+      <a class="onward-prev label" href="{prev["slug"]}.html">← Previous <span>{prev["title"]}</span></a>
+      <a class="onward-next label" href="{nxt["slug"]}.html">Next <span>{nxt["title"]}</span> <i aria-hidden="true">→</i></a>
     </nav>'''
 
 def figures(p):

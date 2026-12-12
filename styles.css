@@ -498,26 +498,16 @@ html, body { overflow-x: clip; }
 .gallery figure.small { grid-column: 5 / 13; }
 @media (max-width: 800px) { .gallery figure.small { grid-column: 1 / 13; } }
 
-/* Foot of a project page: the next project (in Work page order), with a small way back to the previous one */
-.onward { border-top: 1px solid var(--line); padding-top: 20px; padding-bottom: clamp(56px, 7vw, 104px); row-gap: 28px; }
-.onward-next { grid-column: 1 / 13; display: grid; grid-template-columns: subgrid; align-items: end; }
-.onward-text { grid-column: 1 / 8; display: flex; flex-direction: column; align-self: stretch; }
-.onward-text .label b { color: var(--accent); font-weight: 500; margin-right: 8px; }
-.onward-title { margin-top: auto; padding-top: 32px; font-size: clamp(36px, 5.6vw, 96px); font-weight: 500; line-height: 0.98; letter-spacing: -0.035em; text-wrap: balance; }
-.onward-title .go { color: var(--accent); display: inline-block; transition: transform .25s; }
-.onward-what { margin-top: 14px; color: var(--muted); }
-.onward-art { grid-column: 9 / 13; display: block; }
-.onward-art img { display: block; width: 100%; height: auto; transition: opacity .2s; }
-.onward-next:hover .onward-title { color: var(--accent); }
-.onward-next:hover .go { transform: translateX(10px); }
-.onward-next:hover .onward-art img, .onward-next:hover .tile-art { opacity: .85; }
-.onward-prev { grid-column: 1 / 13; justify-self: start; color: var(--muted); padding: 14px 16px 14px 0; margin: -14px 0; }  /* 46px tall for a thumb, without moving it */
-.onward-prev:hover { color: var(--accent); }
-@media (max-width: 800px) {
-  .onward-text { grid-column: 1 / 13; }
-  .onward-art { grid-column: 1 / 13; margin-top: 24px; }
-}
-@media (prefers-reduced-motion: reduce) { .onward-title .go { transition: none; } }
+/* Foot of a project page: one quiet line, previous project on the left and the next (Work page order) on the right */
+.onward { border-top: 1px solid var(--line); align-items: center; }
+.onward a { padding: 22px 0; }
+.onward a span { color: var(--ink); margin-left: 10px; }
+.onward a i { font-style: normal; color: var(--accent); margin-left: 6px; display: inline-block; transition: transform .2s; }
+.onward-prev { grid-column: 1 / 7; justify-self: start; }
+.onward-next { grid-column: 7 / 13; justify-self: end; text-align: right; }
+.onward a:hover, .onward a:hover span { color: var(--accent); }
+.onward-next:hover i { transform: translateX(4px); }
+@media (prefers-reduced-motion: reduce) { .onward a i { transition: none; } }
 
 /* Back to top: bottom-right, with a ring that fills as the page is read */
 .totop { position: fixed; right: 20px; bottom: 20px; z-index: 9; width: 52px; height: 52px; border-radius: 50%; border: 0; padding: 0; background: rgba(13, 13, 13, .72); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); cursor: pointer; display: grid; place-items: center; opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .2s, transform .2s, visibility .2s; }
@@ -531,3 +521,6 @@ html, body { overflow-x: clip; }
 .totop:hover .bar { stroke: var(--accent); }
 .totop:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .totop, .totop .bar { transition: none; } }
+
+/* keep the footer's right-hand link clear of the back-to-top button */
+body:has(.totop) .footer .label:last-child { padding-right: 68px; }
