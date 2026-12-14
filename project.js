@@ -14,3 +14,10 @@
     more.textContent = open ? 'Less \u2212' : 'More +';
   });
 })();
+
+/* Mosaic: a new order on every visit. Without JavaScript the tiles keep the order in the page. */
+document.querySelectorAll('[data-shuffle]').forEach(el => {
+  const tiles = [...el.children];
+  for (let i = tiles.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [tiles[i], tiles[j]] = [tiles[j], tiles[i]]; }
+  el.append(...tiles);
+});

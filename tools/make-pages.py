@@ -29,14 +29,14 @@ image about twice as wide as it is tall), "third" (three
 across, for lower-resolution boards that must stay small to stay sharp) or "bleed:50% 40%"
 (force edge to edge, cropped wide around that focus point).
 A project can also mix in live blocks built from real text instead of pictures of text:
-chapter(), statement(), panel(), note(), swatches(), feature(), stats(). They are defined below.
+chapter(), statement(), panel(), note(), swatches(), feature(), stats(), mosaic(). They are defined below.
 A project can set lead_pos (e.g. "50% 68%") to crop its lead image to a wide frame around
 that focus point, and accent (a colour) to tint the labels of its live blocks. The project number comes from its tile on work.html.
 """
 import os, re, subprocess, html, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "45"  # bump when styles.css changes so browsers fetch the new copy
+V = "46"  # bump when styles.css changes so browsers fetch the new copy
 
 E = html.escape
 def chapter(label):
@@ -66,6 +66,16 @@ def palette(*rows):
         bars = "".join(f'<i style="background:{h}; color:{ink(h)}; flex-grow:{w}"><span>{h.upper()}</span></i>' for h, w in cols)
         out.append(f'<div class="palette-row{" lead" if k == 0 else ""}"><span class="label">{E(label)}</span><div class="palette-bars">{bars}</div></div>')
     return ("@html", '      <div class="palette">\n        ' + "\n        ".join(out) + '\n      </div>')
+def mosaic(*tiles):
+    """A tight grid of square tiles, three across, shown in a new order on every visit (project.js).
+    Each tile is (file, alt) with an optional third item "wide" for a tile two squares wide;
+    give that one an image twice as wide as it is tall. Keep to a number that fills whole rows."""
+    out = []
+    for t in tiles:
+        w, h = size(os.path.join(ROOT, "images/work", t[0].split("?")[0]))
+        cls = ' class="wide"' if len(t) > 2 and t[2] == "wide" else ""
+        out.append(f'<img{cls} src="../images/work/{t[0]}" alt="{E(t[1])}" width="{w}" height="{h}" loading="lazy">')
+    return ("@html", '      <div class="mosaic" data-shuffle>\n        ' + "\n        ".join(out) + '\n      </div>')
 def feature(img, alt, panel, big, name, text):
     """A product feature: image on a colour panel, with a big figure, a name and live text."""
     w, h = size(os.path.join(ROOT, "images/work", img.split("?")[0]))
@@ -786,6 +796,16 @@ PROJECTS = [
          chapter("Iconography"),
          ("ngentix/icons1.jpg", "Color icons", "Two rows of five line icons with green and pale green accents", "half"),
          ("ngentix/icons2.jpg", "Stroke and fill", "A set of interface icons shown in stroke and in fill", "half"),
+
+         chapter("Agents"),
+         mosaic(("ngentix/bot-family.jpg", "Four white rounded robots in a row: a cube on wheels, a pod on legs, a low disc and an upright figure", "wide"),
+                ("ngentix/bot-line.jpg", "Robot head drawn in one thin black line with an orange nose"),
+                ("ngentix/bot-float.jpg", "White floating round robot with a dark visor and blue eyes"),
+                ("ngentix/bot-desk.jpg", "Small black and white robot on two round feet on a desk"),
+                ("ngentix/bot-round.jpg", "Round robot with two glowing ring eyes on a dark face"),
+                ("ngentix/bot-rover.jpg", "White wheeled robot with a round black face and green eyes"),
+                ("ngentix/bot-scout.jpg", "White spherical robot with a screen showing two round eyes"),
+                ("ngentix/bot-sphere.jpg", "White sphere built from layered panels with one orange segment")),
 
          chapter("Brand in use"),
          ("ngentix/board.jpg?v=2", "Brand board", "Grid of nine brand tiles: photos, the tagline on green, the logo, an arrow, a green room, a dot pattern and a robot", "half"),
