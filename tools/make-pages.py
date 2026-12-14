@@ -821,8 +821,8 @@ PROJECTS = [
 
          chapter("Website"),
          ("ngentix/web-noit.jpg", "Home, no IT", "Home page panel reading No IT? No Problem. with a gear marked IT and a green head marked AI", "half"),
-         ("ngentix/web-agents.jpg", "Home, agents", "Six cards under the heading Common Agents and Use Cases", "half"),
-         ("ngentix/web-hub.jpg", "Agent Hub", "Agent Hub page with a search field and three agent cards", "third"),
+         ("ngentix/web-hub.jpg", "Agent Hub", "Agent Hub page with a search field and three agent cards", "half"),
+         ("ngentix/web-agents.jpg", "Home, agents", "Six cards under the heading Common Agents and Use Cases", "third"),
          ("ngentix/web-about.jpg", "About", "About Ngentix page with three white robot shapes", "third"),
          ("ngentix/web-waitlist.jpg", "Waitlist", "Join our Waitlist page with a short form", "third"),
        ]),
