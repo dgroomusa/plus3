@@ -190,7 +190,7 @@ PROJECTS = [
                ("bee-happy/b06.jpg", "Icons", "Row of eleven line icons including a carrot, an ice cream, an apple and a car", "half"),
                ("bee-happy/b08.jpg", "Bandages and stickers", "Three colored bandages and four round stickers carrying the icons", "half"),
                ("bee-happy/b07.jpg", "Illustration", "Line illustrations of two fish on red and a sleeping bear on teal"),
-               ("bee-happy/b09.jpg?v=3", "Photography", "Grid of nine photographs of young children laughing, playing and smiling"),
+               ("bee-happy/b09.jpg?v=4", "Photography", "Grid of six photographs of young children laughing, playing and smiling"),
                ("bee-happy/b05.jpg", "Dot pattern", "Red polka dots on white"),
                ("bee-happy/b10.jpg", "Website", "Bee Happy Pediatrics home page on a laptop with a smiling child")]),
   dict(slug="xing", title="Xing Cycling", client="Xing",
