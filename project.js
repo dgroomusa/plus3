@@ -15,17 +15,21 @@
   });
 })();
 
-/* Mosaic: a new order on every visit, with the colour tiles kept apart (never side by side, stacked or
-   corner to corner). Without JavaScript the tiles keep the order in the page. */
+/* Mosaic: a new order on every visit, with the colour tiles kept apart: never side by side or stacked, and
+   not corner to corner either when the grid has room for that. Without JavaScript the tiles keep the order in the page. */
 document.querySelectorAll('[data-shuffle]').forEach(el => {
   const tiles = [...el.children], marks = tiles.filter(t => t.classList.contains('mark'));
-  const apart = () => {
+  const apart = corners => {
     const r = marks.map(m => m.getBoundingClientRect());
-    return r.every((a, i) => r.every((b, j) => j <= i || Math.abs(a.left - b.left) > a.width * 1.5 || Math.abs(a.top - b.top) > a.height * 1.5));
+    return r.every((a, i) => r.every((b, j) => {
+      if (j <= i) return true;
+      const dx = Math.round(Math.abs(a.left - b.left) / a.width), dy = Math.round(Math.abs(a.top - b.top) / a.height);
+      return corners ? dx > 1 || dy > 1 : dx + dy > 1;
+    }));
   };
-  for (let tries = 0; tries < 60; tries++) {
+  for (let tries = 0; tries < 240; tries++) {
     for (let i = tiles.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [tiles[i], tiles[j]] = [tiles[j], tiles[i]]; }
     el.append(...tiles);
-    if (apart()) break;
+    if (apart(tries < 120)) break;
   }
 });
