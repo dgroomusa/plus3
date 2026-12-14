@@ -889,7 +889,7 @@ PROJECTS = [
          ("altra/c13.jpg", "Pattern series", "Four trail shoes with dot, circle and triangle patterns", "third"),
 
          chapter("Technology"),
-         stats("altra/xray.jpg", "X-ray of a foot on a blue to green gradient with three callouts",
+         stats("altra/xray.jpg?v=2", "X-ray of a foot on a lime to green gradient with three callouts",
                [("Flex_Free", "Simple motion free to flow as the Altra construction is set at the proper angle and weight distribution."),
                 ("Zero_Drop", "Encourages low-impact landing with a bent knee and a soft foot strike."),
                 ("Foot_Shape", "Lets toes relax and spread out naturally for more speed and stability.")],
