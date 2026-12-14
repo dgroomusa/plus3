@@ -541,7 +541,7 @@ body:has(.totop) .footer .label:last-child { padding-right: 68px; }
 .mosaic .tile.wide { grid-column: span 2; aspect-ratio: auto; height: 0; min-height: 100%; } /* as tall as the squares in its row, never taller */
 /* a small mark worked into a picture so it reads as part of the object: --turn leans it to follow the surface.
    "glow" is a pair of small lights for dark surfaces; "print" is ink on a light surface, taking on its shading. */
-.mosaic .decal { position: absolute; width: 5.5%; aspect-ratio: 1; display: grid; grid-template-columns: 1fr 1fr; transform: translate(-50%, -50%) var(--turn, none); }
+.mosaic .decal { position: absolute; width: 5.5%; aspect-ratio: 1; display: grid; grid-template-columns: 1fr 1fr; transform: translate(-50%, -50%) var(--turn, rotate(0deg)); }
 .mosaic .decal i { aspect-ratio: 1; background: currentColor; animation: mark-step 3.6s ease-in-out infinite; }
 .mosaic .decal i + i { grid-area: 2 / 2; animation-delay: -1.8s; }
 .mosaic .decal.glow { mix-blend-mode: screen; }
