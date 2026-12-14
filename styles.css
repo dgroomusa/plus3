@@ -403,10 +403,10 @@ html, body { overflow-x: clip; }
 }
 
 /* a board rebuilt as live text on its own colour; sits in the grid like an image */
-.panel { aspect-ratio: 1250 / 679; box-sizing: border-box; padding: clamp(16px, 2.2vw, 44px); display: flex; flex-direction: column; justify-content: center; }
-.panel-label { font-size: clamp(11px, 0.85vw, 15px); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.9em; }
-.panel p { margin: 0; font-size: clamp(14px, 1.06vw, 20px); line-height: 1.42; letter-spacing: -0.005em; }
-@media (max-width: 1100px) { .panel { aspect-ratio: auto; } }
+.panel { aspect-ratio: 1250 / 679; box-sizing: border-box; container-type: inline-size; padding: 0 6%; display: flex; flex-direction: column; justify-content: center; }
+.panel-label { font-size: clamp(11px, 2.3cqw, 15px); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.9em; }
+.panel p { margin: 0; font-size: clamp(12px, 3.5cqw, 20px); line-height: 1.42; letter-spacing: -0.005em; }
+@media (max-width: 1100px) { .panel { aspect-ratio: auto; padding: 24px; } .panel p { font-size: 15px; } .panel-label { font-size: 12px; } }
 
 /* Band hero: a field of a collection's images in black and white, crossed by a colour band with one word */
 .band-hero { grid-column: 1 / 13; width: 100vw; margin-left: calc(50% - 50vw); position: relative; overflow: hidden; background: #111; }
