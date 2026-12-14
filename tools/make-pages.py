@@ -816,7 +816,7 @@ PROJECTS = [
                 mark("#d3fdb1", "#00b26e", "#042222", "Ngentix mark in green and deep green on pale green")),
 
          chapter("Brand in use"),
-         ("ngentix/board.jpg?v=2", "Brand board", "Grid of nine brand tiles: photos, the tagline on green, the logo, an arrow, a green room, a dot pattern and a robot", "half"),
+         ("ngentix/board.jpg?v=3", "Brand board", "Grid of nine brand tiles: photos, the tagline on green, the logo, an arrow, a green room, a dot pattern and a robot", "half"),
          ("ngentix/web-home-tall.jpg", "Home", "Dark home page with the headline No Code. No IT. Just Prompt. beside a laptop, above a panel reading Empowering the world's best operators", "half"),
 
          chapter("Website"),
