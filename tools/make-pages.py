@@ -36,7 +36,7 @@ that focus point, and accent (a colour) to tint the labels of its live blocks. T
 import os, re, subprocess, html, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "47"  # bump when styles.css changes so browsers fetch the new copy
+V = "48"  # bump when styles.css changes so browsers fetch the new copy
 
 E = html.escape
 def chapter(label):
@@ -70,16 +70,21 @@ def mark(background, first, second, label):
     """A colour tile for mosaic(): two small squares meeting at a corner, which take turns to light up."""
     return f'<div class="mark" role="img" aria-label="{E(label)}" style="background:{background}"><i style="background:{first}"></i><i style="background:{second}"></i></div>'
 def mosaic(*tiles):
-    """A tight grid of square tiles, three across, shown in a new order on every visit (project.js).
-    Each tile is (file, alt) with an optional third item "wide" for a tile two squares wide;
-    give that one an image twice as wide as it is tall. A tile can also be mark(...), a colour
-    tile carrying a two-square mark. Four across: keep the squares (a wide one counts as two) to a multiple of four."""
+    """A tight grid of square tiles, four across, shown in a new order on every visit (project.js).
+    Each tile is (file, alt) with an optional third item: "wide" for a tile two squares wide (give it
+    an image twice as wide as it is tall), or ("58% 20%", colour, colour) to set a small two-square
+    mark on the picture at that point, like a decal. A tile can also be mark(...), a colour tile
+    carrying the mark large. Keep the squares (a wide one counts as two) to a multiple of four."""
     out = []
     for t in tiles:
         if isinstance(t, str): out.append(t); continue
         w, h = size(os.path.join(ROOT, "images/work", t[0].split("?")[0]))
-        cls = ' class="wide"' if len(t) > 2 and t[2] == "wide" else ""
-        out.append(f'<img{cls} src="../images/work/{t[0]}" alt="{E(t[1])}" width="{w}" height="{h}" loading="lazy">')
+        opt = t[2] if len(t) > 2 else None
+        decal = ""
+        if isinstance(opt, tuple):
+            x, y = opt[0].split()
+            decal = f'<span class="decal" style="left:{x}; top:{y}" aria-hidden="true"><i style="background:{opt[1]}"></i><i style="background:{opt[2]}"></i></span>'
+        out.append(f'<div class="tile{" wide" if opt == "wide" else ""}"><img src="../images/work/{t[0]}" alt="{E(t[1])}" width="{w}" height="{h}" loading="lazy">{decal}</div>')
     return ("@html", '      <div class="mosaic" data-shuffle>\n        ' + "\n        ".join(out) + '\n      </div>')
 def feature(img, alt, panel, big, name, text):
     """A product feature: image on a colour panel, with a big figure, a name and live text."""
@@ -804,13 +809,13 @@ PROJECTS = [
 
          chapter("Agents"),
          mosaic(("ngentix/bot-family.jpg", "Four white rounded robots in a row: a cube on wheels, a pod on legs, a low disc and an upright figure", "wide"),
-                ("ngentix/bot-line.jpg", "Robot head drawn in one thin black line with an orange nose"),
-                ("ngentix/bot-float.jpg", "White floating round robot with a dark visor and blue eyes"),
-                ("ngentix/bot-desk.jpg", "Small black and white robot on two round feet on a desk"),
-                ("ngentix/bot-round.jpg", "Round robot with two glowing ring eyes on a dark face"),
-                ("ngentix/bot-rover.jpg", "White wheeled robot with a round black face and green eyes"),
-                ("ngentix/bot-scout.jpg", "White spherical robot with a screen showing two round eyes"),
-                ("ngentix/bot-sphere.jpg", "White sphere built from layered panels with one orange segment"),
+                ("ngentix/bot-line.jpg", "Robot head drawn in one thin black line with an orange nose", ("73% 38%", "#00b26e", "#042222")),
+                ("ngentix/bot-float.jpg", "White floating round robot with a dark visor and blue eyes", ("60% 28%", "#00b26e", "#042222")),
+                ("ngentix/bot-desk.jpg", "Small black and white robot on two round feet on a desk", ("70% 40%", "#d3fdb1", "#00b26e")),
+                ("ngentix/bot-round.jpg", "Round robot with two glowing ring eyes on a dark face", ("54% 20%", "#d3fdb1", "#00b26e")),
+                ("ngentix/bot-rover.jpg", "White wheeled robot with a round black face and green eyes", ("76% 25%", "#d3fdb1", "#00b26e")),
+                ("ngentix/bot-scout.jpg", "White spherical robot with a screen showing two round eyes", ("58% 20%", "#00b26e", "#042222")),
+                ("ngentix/bot-sphere.jpg", "White sphere built from layered panels with one orange segment", ("52% 41%", "#00b26e", "#042222")),
                 mark("#141518", "#d3fdb1", "#00b26e", "Ngentix mark in pale green and green on near-black"),
                 mark("#00b26e", "#d3fdb1", "#042222", "Ngentix mark in pale green and deep green on green"),
                 mark("#d3fdb1", "#00b26e", "#042222", "Ngentix mark in green and deep green on pale green")),
