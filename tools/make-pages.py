@@ -292,7 +292,7 @@ PROJECTS = [
                ("blinc/b15.jpg", "Alice", "Spread titled Alice opposite a portrait with pale hair and a red ruff", "third"),
                ("blinc/b16.jpg", "Wonderland of the future", "Text spread with two character portraits on the right", "third"),
                ("blinc/b17.jpg", "The queen of H", "Spread with a figure in red ruffles opposite a serif headline", "third"),
-               ("blinc/b25.jpg", "Cover, Jellyfish", "Blinc cover with a portrait in profile among pale jellyfish and the line The future of humankind"),
+               ("blinc/b25.jpg?v=2", "Cover, Jellyfish", "Blinc cover with a portrait in profile among pale jellyfish and the line The future of humankind"),
                ("blinc/b18.jpg", "Fashion organic", "Spread titled fashion organic opposite a figure covered in blue and orange growths", "half"),
                ("blinc/b19.jpg", "Feature", "Spread with a figure crowned in red flowers opposite two numbered columns", "half"),
                ("blinc/b20.jpg", "Image spread", "Full spread of a figure in profile under a translucent teal veil", "half"),
