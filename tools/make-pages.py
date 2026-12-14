@@ -36,7 +36,7 @@ that focus point, and accent (a colour) to tint the labels of its live blocks. T
 import os, re, subprocess, html, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "46"  # bump when styles.css changes so browsers fetch the new copy
+V = "47"  # bump when styles.css changes so browsers fetch the new copy
 
 E = html.escape
 def chapter(label):
@@ -66,12 +66,17 @@ def palette(*rows):
         bars = "".join(f'<i style="background:{h}; color:{ink(h)}; flex-grow:{w}"><span>{h.upper()}</span></i>' for h, w in cols)
         out.append(f'<div class="palette-row{" lead" if k == 0 else ""}"><span class="label">{E(label)}</span><div class="palette-bars">{bars}</div></div>')
     return ("@html", '      <div class="palette">\n        ' + "\n        ".join(out) + '\n      </div>')
+def mark(background, first, second, label):
+    """A colour tile for mosaic(): two small squares meeting at a corner, which take turns to light up."""
+    return f'<div class="mark" role="img" aria-label="{E(label)}" style="background:{background}"><i style="background:{first}"></i><i style="background:{second}"></i></div>'
 def mosaic(*tiles):
     """A tight grid of square tiles, three across, shown in a new order on every visit (project.js).
     Each tile is (file, alt) with an optional third item "wide" for a tile two squares wide;
-    give that one an image twice as wide as it is tall. Keep to a number that fills whole rows."""
+    give that one an image twice as wide as it is tall. A tile can also be mark(...), a colour
+    tile carrying a two-square mark. Four across: keep the squares (a wide one counts as two) to a multiple of four."""
     out = []
     for t in tiles:
+        if isinstance(t, str): out.append(t); continue
         w, h = size(os.path.join(ROOT, "images/work", t[0].split("?")[0]))
         cls = ' class="wide"' if len(t) > 2 and t[2] == "wide" else ""
         out.append(f'<img{cls} src="../images/work/{t[0]}" alt="{E(t[1])}" width="{w}" height="{h}" loading="lazy">')
@@ -805,19 +810,21 @@ PROJECTS = [
                 ("ngentix/bot-round.jpg", "Round robot with two glowing ring eyes on a dark face"),
                 ("ngentix/bot-rover.jpg", "White wheeled robot with a round black face and green eyes"),
                 ("ngentix/bot-scout.jpg", "White spherical robot with a screen showing two round eyes"),
-                ("ngentix/bot-sphere.jpg", "White sphere built from layered panels with one orange segment")),
+                ("ngentix/bot-sphere.jpg", "White sphere built from layered panels with one orange segment"),
+                mark("#141518", "#d3fdb1", "#00b26e", "Ngentix mark in pale green and green on near-black"),
+                mark("#00b26e", "#d3fdb1", "#042222", "Ngentix mark in pale green and deep green on green"),
+                mark("#d3fdb1", "#00b26e", "#042222", "Ngentix mark in green and deep green on pale green")),
 
          chapter("Brand in use"),
          ("ngentix/board.jpg?v=2", "Brand board", "Grid of nine brand tiles: photos, the tagline on green, the logo, an arrow, a green room, a dot pattern and a robot", "half"),
          ("ngentix/web-home-tall.jpg", "Home", "Dark home page with the headline No Code. No IT. Just Prompt. beside a laptop, above a panel reading Empowering the world's best operators", "half"),
 
          chapter("Website"),
-         ("ngentix/web-features.jpg", "Home, features", "Home page panels reading Empowering the world's best operators and Software that works for you", "half"),
          ("ngentix/web-noit.jpg", "Home, no IT", "Home page panel reading No IT? No Problem. with a gear marked IT and a green head marked AI", "half"),
          ("ngentix/web-agents.jpg", "Home, agents", "Six cards under the heading Common Agents and Use Cases", "half"),
-         ("ngentix/web-hub.jpg", "Agent Hub", "Agent Hub page with a search field and three agent cards", "half"),
-         ("ngentix/web-about.jpg", "About", "About Ngentix page with three white robot shapes", "half"),
-         ("ngentix/web-waitlist.jpg", "Waitlist", "Join our Waitlist page with a short form", "half"),
+         ("ngentix/web-hub.jpg", "Agent Hub", "Agent Hub page with a search field and three agent cards", "third"),
+         ("ngentix/web-about.jpg", "About", "About Ngentix page with three white robot shapes", "third"),
+         ("ngentix/web-waitlist.jpg", "Waitlist", "Join our Waitlist page with a short form", "third"),
        ]),
   dict(slug="stitcherai", title="StitcherAI", client="StitcherAI", accent="#2b9faa",
        facts=[("Discipline", "Brand identity"), ("Scope", "Visual identity, booth"), ("Touchpoints", "Logo, color, type, icons, app, event")],

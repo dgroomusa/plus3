@@ -533,8 +533,15 @@ body:has(.totop) .footer .label:last-child { padding-right: 68px; }
   .gallery figure.beside img { height: auto; aspect-ratio: 1; }
 }
 
-/* Mosaic: a tight field of square tiles, three across, like a brand board. One tile can run two wide.
+/* Mosaic: a tight field of square tiles, four across (two on a phone), like a brand board. One tile can run two wide.
    project.js puts the tiles in a new order on each visit; "dense" keeps the field full whatever the order. */
-.mosaic { grid-column: 1 / 13; display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-flow: dense; gap: clamp(4px, .5vw, 8px); }
+.mosaic { grid-column: 1 / 13; display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-flow: dense; gap: clamp(4px, .5vw, 8px); }
 .mosaic img { aspect-ratio: 1; object-fit: cover; }
 .mosaic img.wide { grid-column: span 2; aspect-ratio: auto; height: 0; min-height: 100%; } /* as tall as the squares in its row, never taller */
+/* a colour tile in the mosaic: two squares meeting at a corner, lighting up in turn like a thinking indicator */
+.mosaic .mark { aspect-ratio: 1; display: grid; grid-template-columns: 1fr 1fr; width: 100%; padding: 36%; box-sizing: border-box; }
+.mosaic .mark i { aspect-ratio: 1; animation: mark-step 2.4s ease-in-out infinite; }
+.mosaic .mark i + i { grid-area: 2 / 2; animation-delay: -1.2s; }
+@keyframes mark-step { 0%, 40%, 100% { opacity: 1; } 60%, 80% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .mosaic .mark i { animation: none; } }
+@media (max-width: 800px) { .mosaic { grid-template-columns: repeat(2, 1fr); } }
