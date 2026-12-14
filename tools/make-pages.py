@@ -36,7 +36,7 @@ that focus point, and accent (a colour) to tint the labels of its live blocks. T
 import os, re, subprocess, html, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "49"  # bump when styles.css changes so browsers fetch the new copy
+V = "50"  # bump when styles.css changes so browsers fetch the new copy
 
 E = html.escape
 def chapter(label):
@@ -75,7 +75,8 @@ def mosaic(*tiles):
     an image twice as wide as it is tall), or ("58% 20%", colour, colour, kind, turn) to work a small
     two-square mark into the picture at that point. kind is "glow" (a pair of lights, for dark surfaces) or
     "print" (ink on the surface, for light ones); turn is an optional CSS transform that leans the mark to
-    follow the surface it sits on. A tile can also be mark(...), a colour tile
+    follow the surface it sits on, and a sixth item sets its width (default 5.5% of the tile). Centre it on the
+    object and clear anything already printed there out of the image first, so the mark is not sitting on another. A tile can also be mark(...), a colour tile
     carrying the mark large. Keep the squares (a wide one counts as two) to a multiple of four."""
     out = []
     for t in tiles:
@@ -86,7 +87,8 @@ def mosaic(*tiles):
         if isinstance(opt, tuple):
             x, y = opt[0].split()
             kind = opt[3] if len(opt) > 3 else "print"
-            turn = f"; --turn:{opt[4]}" if len(opt) > 4 else ""
+            turn = f"; --turn:{opt[4]}" if len(opt) > 4 and opt[4] else ""
+            if len(opt) > 5: turn += f"; width:{opt[5]}"
             decal = f'<span class="decal {kind}" style="left:{x}; top:{y}{turn}" aria-hidden="true"><i style="color:{opt[1]}"></i><i style="color:{opt[2]}"></i></span>'
         out.append(f'<div class="tile{" wide" if opt == "wide" else ""}"><img src="../images/work/{t[0]}" alt="{E(t[1])}" width="{w}" height="{h}" loading="lazy">{decal}</div>')
     return ("@html", '      <div class="mosaic" data-shuffle>\n        ' + "\n        ".join(out) + '\n      </div>')
@@ -813,12 +815,12 @@ PROJECTS = [
 
          chapter("Agents"),
          mosaic(("ngentix/bot-family.jpg", "Four white rounded robots in a row: a cube on wheels, a pod on legs, a low disc and an upright figure", "wide"),
-                ("ngentix/bot-desk.jpg", "Small black and white robot on two round feet on a desk", ("69.5% 40%", "#d3fdb1", "#00b26e", "glow", "perspective(40px) rotateY(-38deg)")),
-                ("ngentix/bot-sphere.jpg", "White sphere built from layered panels with one green segment", ("47% 43%", "#00b26e", "#042222", "print soft", "rotate(-24deg) skewX(-10deg)")),
-                ("ngentix/bot-pods.jpg", "Black and white egg-shaped robot on two legs with a green ring light, between two smaller pods", ("59% 50%", "#d3fdb1", "#00b26e", "glow", "perspective(60px) rotateY(18deg)")),
-                ("ngentix/bot-claw.jpg", "Grey and white egg-shaped robot with two curved claw arms and green lights", ("49.8% 49.6%", "#d3fdb1", "#00b26e", "glow")),
-                ("ngentix/bot-egg.jpg", "White egg-shaped robot with black arms carrying green light bars", ("43.6% 29%", "#d3fdb1", "#00b26e", "glow", "perspective(50px) rotateX(46deg) rotate(-6deg)")),
-                ("ngentix/bot-orb.jpg", "White round robot with a dark visor, green lights and two curved arms", ("70% 57%", "#00b26e", "#042222", "print", "rotate(9deg) skewX(8deg)")),
+                ("ngentix/bot-desk.jpg", "Small black and white robot on two round feet on a desk", ("73.7% 40.1%", "#d3fdb1", "#00b26e", "glow", "perspective(40px) rotateY(-30deg)", "6%")),
+                ("ngentix/bot-sphere.jpg", "White sphere built from layered panels with one green segment", ("55% 51.3%", "#00b26e", "#042222", "print soft", "rotate(-24deg) skewX(-8deg)", "7%")),
+                ("ngentix/bot-pods.jpg", "Black and white egg-shaped robot on two legs, between two smaller pods", ("52.4% 58.1%", "#d3fdb1", "#00b26e", "glow", "", "6.5%")),
+                ("ngentix/bot-claw.jpg", "Grey and white egg-shaped robot with two curved claw arms and green lights", ("50% 50.1%", "#d3fdb1", "#00b26e", "glow", "", "6.5%")),
+                ("ngentix/bot-egg.jpg", "White egg-shaped robot with black arms carrying green light bars", ("42.5% 58.5%", "#00b26e", "#042222", "print", "skewY(-3deg)", "6.5%")),
+                ("ngentix/bot-orb.jpg", "White round robot with a dark visor, green lights and two curved arms", ("54.8% 28.8%", "#00b26e", "#042222", "print", "rotate(24deg)", "6.5%")),
                 mark("#141518", "#d3fdb1", "#00b26e", "Ngentix mark in pale green and green on near-black"),
                 mark("#00b26e", "#d3fdb1", "#042222", "Ngentix mark in pale green and deep green on green"),
                 mark("#d3fdb1", "#00b26e", "#042222", "Ngentix mark in green and deep green on pale green"),
