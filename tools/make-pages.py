@@ -36,15 +36,21 @@ that focus point, and accent (a colour) to tint the labels of its live blocks. T
 import os, re, subprocess, html, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "51"  # bump when styles.css changes so browsers fetch the new copy
+V = "52"  # bump when styles.css changes so browsers fetch the new copy
 
 E = html.escape
 def chapter(label):
     """A small section marker inside a project page."""
     return ("@html", f'      <p class="chapter label">{E(label)}</p>')
 def statement(label, text):
-    """A large piece of live text across the page: a manifesto, a tagline, a brand line."""
-    return ("@html", f'      <div class="statement"><span class="label">{E(label)}</span><p>{E(text)}</p></div>')
+    """Live text across the page: a manifesto, a tagline, a brand line. Give text as one string for a single large
+    line, or as a list of parts to set it on the grid: each part is a string or (string, columns), numbered in
+    order and laid out on three columns under hairline rules."""
+    if isinstance(text, str):
+        return ("@html", f'      <div class="statement"><span class="label">{E(label)}</span><p>{E(text)}</p></div>')
+    parts = [t if isinstance(t, tuple) else (t, 1) for t in text]
+    cells = "".join(f'<p{f" class=\"span{n}\"" if n > 1 else ""}><span class="label">{k:02d}</span>{E(t)}</p>' for k, (t, n) in enumerate(parts, 1))
+    return ("@html", f'      <div class="statement set"><span class="label">{E(label)}</span><div class="statement-cells">{cells}</div></div>')
 def panel(label, text, background, caption, ink="#fff", span="third"):
     """A board rebuilt as live text on its own colour. It takes a number and a caption like an image."""
     return ("@panel", label, text, background, caption, ink, span)
@@ -226,7 +232,8 @@ PROJECTS = [
        desc="Xing cycling brand identity by +3: mark, kit, caps, tees and campaign.",
        images=[("xing/lead.jpg", "Mark", "Mint Xing mark over misty forested mountains"),
                ("xing/w01.jpg", "Mark and wordmark", "Xing diamond mark in mint on dark green beside the Xing wordmark on white"),
-               statement("Manifesto", "What gets you outta that bed? What pushes you to climb that last hill? Why do you challenge yourself? The love of cycling—it’s hard yet rewarding. The sport for the many. So pedal & roll those two wheels & achieve great things."),
+               statement("Manifesto", ["What gets you outta that bed?", "What pushes you to climb that last hill?", "Why do you challenge yourself?",
+                                       ("The love of cycling—it’s hard yet rewarding. The sport for the many.", 2), "So pedal & roll those two wheels & achieve great things."]),
                ("xing/b04.jpg", "Riders", "Collage of road cyclists in a town and a mountain biker on a trail"),
                ("xing/b05.jpg", "Cap, confetti", "Cycling cap with a multicolor speckle pattern on a mannequin head", "half"),
                ("xing/b06.jpg", "Cap, mint", "Mint cycling cap with the Xing mark on a mannequin head", "half"),

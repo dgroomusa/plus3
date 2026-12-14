@@ -401,6 +401,18 @@ html, body { overflow-x: clip; }
   .statement .label, .statement p { grid-column: 1 / 13; }
   .statement p { margin-top: 20px; }
 }
+/* statement set on the grid: numbered parts on three columns, one text size, hairline rules */
+.statement.set { border-top: 0; padding-top: 0; }
+.statement.set > .label { border-top: 1px solid var(--line); padding-top: 12px; }
+.statement-cells { grid-column: 4 / 13; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(32px, 4vw, 64px) var(--gutter); }
+.statement-cells p { grid-column: auto; max-width: none; border-top: 1px solid var(--line); padding-top: 12px; font-size: clamp(19px, 1.7vw, 30px); line-height: 1.18; letter-spacing: -0.02em; text-wrap: balance; }
+.statement-cells p.span2 { grid-column: span 2; }
+.statement-cells p .label { display: block; margin-bottom: clamp(28px, 4vw, 72px); letter-spacing: 0.02em; }
+@media (max-width: 800px) {
+  .statement.set > .label, .statement-cells { grid-column: 1 / 13; }
+  .statement-cells { grid-template-columns: 1fr; margin-top: 20px; }
+  .statement-cells p, .statement-cells p.span2 { grid-column: auto; margin-top: 0; }
+}
 
 /* a board rebuilt as live text on its own colour; sits in the grid like an image */
 .panel { aspect-ratio: 1250 / 679; box-sizing: border-box; container-type: inline-size; padding: 0 6%; display: flex; flex-direction: column; justify-content: center; }
