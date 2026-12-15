@@ -332,7 +332,7 @@ PROJECTS = [
                ("abo/b04.jpg", "Logos", "ABO Holdings, Inc. logo in grey on dark and ABO Plasma logo in red on white, each with three circles"),
                ("abo/b03.jpg", "Concept", "The four blood groups A, B, AB and O above diagrams of their red blood cell antigens"),
                ("abo/b05.jpg", "Plasma", "Lab technician at a microscope with a line explaining plasma extraction"),
-               ("abo/b07.jpg?v=2", "Business cards", "Black and white business cards with the three-circle mark", "half"),
+               ("abo/b07.jpg?v=3", "Business cards", "Black and white business cards with the three-circle mark", "half"),
                ("abo/b08.jpg", "Banners", "Two standing banners reading Be the Hero and Heros Wear Latex", "half"),
                ("abo/b09.jpg", "Purpose", "Lab scene with the words Prevent, Research and Save and a line under each"),
                ("abo/b10.jpg", "Building sign", "ABO Holdings, Inc. sign on the corner of an office building")]),
