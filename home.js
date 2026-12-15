@@ -8,7 +8,9 @@
       animation; the first words of the hint line are a button that does the same for the keyboard.
       On load the plus sweeps in from the left, then the number counts 0 → 1 → 2 → 3; every click (away
       from links) counts it up again and sends a ripple.
-      The background grid is drawn once and reused. Drawing stops while the hero is off screen.
+      Three layers, to keep it steady: the background grid is an ordinary picture set as the hero's CSS
+      background; the animated canvas covers only the area the +3 needs; the stray dot is its own small
+      element. In the grid animation drawing stops completely whenever the +3 is at rest.
       With reduced motion the field shows a still +3 and no stray dot.
       hero-lab.html is the tryout page this came from.
    2. Featured carousel: three slides, auto-advance every 7 s, paused while pointing at the numbers or on keyboard focus. */
@@ -33,8 +35,12 @@
   const COUNT_AT = 1000;        // intro: the count starts this long after the plus begins
 
   let W = 0, H = 0, gap = 18, rowH = 16, glyphR = 2.6;
-  let glyph = [], back = [];                 // +3 dots (they move) and background dots (they stay put)
-  let bg = null, backA = 1, backBusy = false; // the background grid as a picture, and how strongly it shows
+  let glyph = [];                            // the +3 dots: the only ones that move
+  let bgUrl = null;                          // the background grid, as a picture handed to CSS
+  const MARGIN = 56;                         // room around the +3 for nudges and ripples
+  const view = { x: 0, y: 0, w: 0, h: 0, wide: false }; // where the animated canvas sits inside the hero
+  const box = { x0: 0, y0: 0, x1: 0, y1: 0 }; // the +3 itself
+  let shrinkTimer = 0;
   let mode = 'grid', built = false;
   let running = false, visible = true;
   let swarmT0 = 0, barsT0 = 0;
@@ -69,24 +75,21 @@
   function build() {
     const r = field.getBoundingClientRect();
     W = Math.round(r.width); H = Math.round(r.height);
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    const scale = Math.min(dpr, Math.sqrt(4e6 / (W * H))); // keep it under ~4 megapixels
-    canvas.width = Math.round(W * scale); canvas.height = Math.round(H * scale);
-    Object.assign(canvas.style, { left: '0', top: '0', width: W + 'px', height: H + 'px' });
-    ctx.setTransform(scale, 0, 0, scale, 0, 0);
-
     gap = W < 700 ? 13 : W < 1200 ? 16 : 18;
     rowH = gap * Math.sqrt(3) / 2;
     glyphR = W < 700 ? 2.1 : 2.6;
     const m = glyphMasks(W, H);
 
-    // background grid: drawn once into a picture, then stamped onto the canvas each frame
-    bg = document.createElement('canvas'); bg.width = canvas.width; bg.height = canvas.height;
-    const g = bg.getContext('2d'); g.setTransform(scale, 0, 0, scale, 0, 0);
+    // background grid: drawn once on a throwaway canvas, then handed to CSS as an image. It holds every
+    // dot, the +3's own places included, so the grid is whole when the swarm has left home.
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const off = document.createElement('canvas'); off.width = W * dpr; off.height = H * dpr;
+    const g = off.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
     g.fillStyle = FAINT; g.beginPath();
 
     const first = !built && !reduce; // the intro plays once, never on a resize
-    glyph = []; back = [];
+    glyph = [];
+    box.x0 = box.y0 = Infinity; box.x1 = box.y1 = 0;
     let row = 0, sx = 0, sy = 0, px0 = Infinity, px1 = 0;
     for (let y = gap / 2; y < H; y += rowH, row++) {
       for (let x = (row % 2 ? gap / 2 : 0) + gap / 2; x < W; x += gap) {
@@ -94,7 +97,9 @@
         const plus = m.plus[i] > 128;
         let mask = 0; // bit k set = this dot is part of digit k
         if (!plus) m.digits.forEach((dm, k) => { if (dm[i] > 128) mask |= 1 << k; });
-        if (!plus && !mask) { g.moveTo(x + 1.1, y); g.arc(x, y, 1.1, 0, 6.283); back.push({ x, y, len: 0 }); continue; }
+        g.moveTo(x + 1.1, y); g.arc(x, y, 1.1, 0, 6.283);
+        if (!plus && !mask) continue; // only +3 dots are animated
+        if (x < box.x0) box.x0 = x; if (x > box.x1) box.x1 = x; if (y < box.y0) box.y0 = y; if (y > box.y1) box.y1 = y;
         const u = 0.3 + Math.random() * 0.7;
         glyph.push({ hx: x, hy: y, x, y, vx: 0, vy: 0, plus, mask, delay: 0, lit: plus ? (first ? 0 : 1) : inDigit({ mask }, count.digit), len: 0, wd: 0,
           u, p1: Math.random() * 6.283, p2: Math.random() * 6.283, p3: Math.random() * 6.283, w1: 0.25 + Math.random() * 0.35, w2: 0.5 + Math.random() * 0.5 });
@@ -103,6 +108,15 @@
       }
     }
     g.fill();
+    off.toBlob(blob => {
+      if (!blob) return;
+      const url = URL.createObjectURL(blob);
+      field.style.backgroundImage = `url(${url})`;
+      field.style.backgroundSize = `${W}px ${H}px`;
+      field.style.backgroundRepeat = 'no-repeat';
+      if (bgUrl) URL.revokeObjectURL(bgUrl);
+      bgUrl = url;
+    });
     C.x = sx / glyph.length; C.y = sy / glyph.length;
     if (first) {
       // Intro: the plus sweeps in from the left, each dot later the further right it sits
@@ -112,7 +126,22 @@
       stray.hideUntil = intro.t0 + 2600; // the stray dot turns up once the +3 has landed
     }
     built = true;
+    setView(mode === 'swarm');
     wake();
+  }
+
+  // The animated canvas is only as big as the animation needs: tight around the +3, or wider for the swarm's cloud.
+  function setView(wide) {
+    let x0 = box.x0 - MARGIN, y0 = box.y0 - MARGIN, x1 = box.x1 + MARGIN, y1 = box.y1 + MARGIN;
+    if (wide) { x0 = Math.min(x0, C.x - W * 0.46); x1 = Math.max(x1, C.x + W * 0.46); y0 = Math.min(y0, C.y - H * 0.24); y1 = Math.max(y1, C.y + H * 0.24); }
+    view.x = Math.max(0, Math.floor(x0)); view.y = Math.max(0, Math.floor(y0));
+    view.w = Math.min(W, Math.ceil(x1)) - view.x; view.h = Math.min(H, Math.ceil(y1)) - view.y; view.wide = wide;
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const scale = Math.min(dpr, Math.sqrt(3.5e6 / (view.w * view.h))); // keep it under ~3.5 megapixels
+    canvas.width = Math.round(view.w * scale); canvas.height = Math.round(view.h * scale);
+    Object.assign(canvas.style, { left: view.x + 'px', top: view.y + 'px', width: view.w + 'px', height: view.h + 'px', right: 'auto', bottom: 'auto' });
+    ctx.setTransform(scale, 0, 0, scale, -view.x * scale, -view.y * scale);
+    if (built) draw(performance.now());
   }
 
   /* ---- switching animation ---- */
@@ -121,6 +150,9 @@
     mode = next;
     swarmT0 = barsT0 = performance.now();
     ripples.push({ x: ox ?? C.x, y: oy ?? C.y, r: 0, power: 5 });
+    clearTimeout(shrinkTimer);
+    if (mode === 'swarm') setView(true);
+    else if (view.wide) shrinkTimer = setTimeout(() => setView(false), 1800); // let the swarm fly home first
     wake();
   }
   const nextMode = (ox, oy) => setMode(MODES[(MODES.indexOf(mode) + 1) % MODES.length], ox, oy);
@@ -153,6 +185,7 @@
     const t = now / 1000;
     if (count.next && now >= count.next) { setDigit(count.digit + 1); count.next = count.digit < 3 ? now + STEP_MS : 0; }
 
+    let busy = mode !== 'grid' || ripples.length > 0 || count.next > 0;
     const g = mode === 'swarm' ? gather(now) : 1;
     const R = W < 700 ? 90 : 150, R2 = R * R;
     // grid and bars: the nudge is capped, so the cursor bends the +3 like a lens and never opens a hole. swarm: a loose cloud scatters.
@@ -163,7 +196,9 @@
       const waiting = d.plus && now < intro.t0 + d.delay; // plus dot whose turn hasn't come yet
       const digit = mode === 'swarm' && !count.next ? 3 : count.digit;
       const target = d.plus ? (waiting ? 0 : 1) : inDigit(d, digit);
-      d.lit += (target - d.lit) * (d.plus ? 0.12 : 0.3);
+      if (waiting) busy = true;
+      const diff = target - d.lit;
+      if (Math.abs(diff) < 0.004) d.lit = target; else { d.lit += diff * (d.plus ? 0.12 : 0.3); busy = true; }
 
       let tx = waiting ? d.hx - PLUS_SLIDE : d.hx, ty = d.hy;
       if (mode === 'swarm' && g < 1) {
@@ -183,6 +218,8 @@
       }
       d.vx = (d.vx + ax) * damp; d.vy = (d.vy + ay) * damp;
       d.x += d.vx; d.y += d.vy;
+      if (Math.abs(d.vx) < 0.01 && Math.abs(d.vy) < 0.01 && Math.abs(tx - d.x) < 0.05 && Math.abs(ty - d.y) < 0.05) { d.x = tx; d.y = ty; d.vx = d.vy = 0; }
+      else busy = true;
 
       // bars: a slow diagonal wave takes each dot from a dot, to a stripe, to nearly solid
       let len = 0, wd = 0;
@@ -191,55 +228,27 @@
         len = p * gap * 1.02; wd = p * (rowH * 0.86 - glyphR * 2);
       }
       d.len += (len - d.len) * 0.14; d.wd += (wd - d.wd) * 0.14;
+      if (d.len < 0.05 && !len) d.len = d.wd = 0; else if (mode !== 'bars') busy = true;
     }
 
-    // background dots stay in place; in bars they lean into short strokes near the pointer, in swarm the grid dims
-    backA += ((mode === 'swarm' ? 0.28 : 1) - backA) * 0.08;
-    if (mode === 'bars' || backBusy) {
-      backBusy = false;
-      const on = mode === 'bars' && pointer.active;
-      for (const b of back) {
-        let len = 0;
-        if (on) { const q = (b.x - pointer.x) ** 2 + (b.y - pointer.y) ** 2; if (q < R2 * 2.2) len = smooth(1 - Math.sqrt(q) / (R * 1.5)) * gap * 0.9; }
-        if (len || b.len) { b.len += (len - b.len) * 0.16; if (b.len < 0.05) b.len = 0; else backBusy = true; }
-      }
-    }
     for (let i = ripples.length - 1; i >= 0; i--) { const rp = ripples[i]; rp.r += 14; rp.power *= 0.965; if (rp.power < 0.1) ripples.splice(i, 1); }
 
-    // the stray dot: a slow wander that shies away from the pointer, but not fast enough to escape
-    const s = t * 0.5 + stray.seed;
-    const bx = W * (0.5 + 0.40 * Math.sin(s * 0.31) * Math.cos(s * 0.07)), by = H * (0.5 + 0.27 * Math.sin(s * 0.43 + 1.7));
-    let fx = 0, fy = 0;
-    if (pointer.active) { const dx = bx + stray.fx - pointer.x, dy = by + stray.fy - pointer.y, dist = Math.hypot(dx, dy) || 1; if (dist < 130) { const f = smooth(1 - dist / 130) * 60; fx = (dx / dist) * f; fy = (dy / dist) * f; } }
-    stray.fx += (fx - stray.fx) * 0.05; stray.fy += (fy - stray.fy) * 0.05;
-    stray.x = Math.max(16, Math.min(W - 16, bx + stray.fx)); stray.y = Math.max(90, Math.min(H - 16, by + stray.fy));
-    stray.a += ((now > stray.hideUntil ? 1 : 0) - stray.a) * 0.08;
+    return busy;
   }
 
   // the direction the bars lean: along the grid's own diagonal, up and to the right
   const BX = 0.5, BY = -Math.sqrt(3) / 2;
 
   function draw(now) {
-    ctx.clearRect(0, 0, W, H);
+    ctx.clearRect(view.x, view.y, view.w, view.h);
     const R = W < 700 ? 90 : 150;
-
-    // background
-    if (bg) { ctx.globalAlpha = backA; ctx.drawImage(bg, 0, 0, W, H); ctx.globalAlpha = 1; }
-    if (backBusy) {
-      ctx.strokeStyle = FAINT; ctx.lineCap = 'round'; ctx.lineWidth = 2.2; ctx.beginPath();
-      for (const b of back) if (b.len > 0.4) { const h = b.len / 2; ctx.moveTo(b.x - BX * h, b.y - BY * h); ctx.lineTo(b.x + BX * h, b.y + BY * h); }
-      ctx.stroke();
-    }
 
     // the +3
     const g = mode === 'swarm' ? gather(now) : 1, loose = mode === 'swarm' ? 1 - g : 0;
     ctx.lineCap = 'round';
     for (const d of glyph) {
       const a = d.lit;
-      if (a < 0.03) { // an unlit dot is just part of the grid
-        if (!d.plus) { ctx.globalAlpha = backA; ctx.fillStyle = FAINT; ctx.beginPath(); ctx.arc(d.x, d.y, 1.1, 0, 6.283); ctx.fill(); }
-        continue;
-      }
+      if (a < 0.03) continue; // an unlit dot is just part of the grid behind
       const n = pointer.active ? smooth(1 - Math.hypot(d.x - pointer.x, d.y - pointer.y) / R) : 0;
       const r = (1.1 + (glyphR - 1.1) * a) * (1 - 0.4 * loose) + n * 1.4;
       ctx.globalAlpha = Math.min(1, a) * (1 - 0.25 * loose * (1 - d.u));
@@ -252,35 +261,49 @@
     }
     ctx.globalAlpha = 1;
 
-    // the stray dot, with a slow ring so it reads as something to catch
-    if (stray.a > 0.02) {
-      const pulse = (now / 1600) % 1;
-      ctx.strokeStyle = ACCENT; ctx.lineWidth = 1.2; ctx.globalAlpha = stray.a * (1 - pulse) * 0.7;
-      ctx.beginPath(); ctx.arc(stray.x, stray.y, 6 + pulse * 18, 0, 6.283); ctx.stroke();
-      ctx.globalAlpha = stray.a; ctx.fillStyle = ACCENT;
-      ctx.beginPath(); ctx.arc(stray.x, stray.y, 4.6, 0, 6.283); ctx.fill();
-      ctx.globalAlpha = 1;
-    }
   }
 
   function loop(now) {
     if (!running) return;
-    step(now); draw(now);
-    requestAnimationFrame(loop);
+    const busy = step(now); draw(now);
+    if (busy) requestAnimationFrame(loop);
+    else running = false; // everything is at rest: stop drawing until something happens
   }
-  function start() { if (reduce || running || !visible || document.hidden || !built) return; running = true; requestAnimationFrame(loop); }
-  function stop() { running = false; }
+  function start() { if (reduce || !visible || document.hidden || !built) return; roam(); if (running) return; running = true; requestAnimationFrame(loop); }
+  function stop() { running = false; roaming = false; }
   function wake() { if (reduce) draw(performance.now()); else start(); }
+
+  /* The stray dot is its own small element, moved with a transform, so it costs almost nothing to keep
+     wandering while the +3 is at rest. A slow wander that shies away from the pointer, but not fast enough to escape. */
+  const strayEl = document.createElement('span');
+  strayEl.className = 'stray'; strayEl.setAttribute('aria-hidden', 'true');
+  if (!reduce) field.appendChild(strayEl);
+  let roaming = false;
+  function roam() { if (roaming || reduce) return; roaming = true; requestAnimationFrame(wander); }
+  function wander(now) {
+    if (!roaming) return;
+    const s = now / 2000 + stray.seed;
+    const bx = W * (0.5 + 0.40 * Math.sin(s * 0.31) * Math.cos(s * 0.07)), by = H * (0.5 + 0.27 * Math.sin(s * 0.43 + 1.7));
+    let fx = 0, fy = 0;
+    if (pointer.active) { const dx = bx + stray.fx - pointer.x, dy = by + stray.fy - pointer.y, dist = Math.hypot(dx, dy) || 1; if (dist < 130) { const f = smooth(1 - dist / 130) * 60; fx = (dx / dist) * f; fy = (dy / dist) * f; } }
+    stray.fx += (fx - stray.fx) * 0.05; stray.fy += (fy - stray.fy) * 0.05;
+    stray.x = Math.max(16, Math.min(W - 16, bx + stray.fx)); stray.y = Math.max(90, Math.min(H - 16, by + stray.fy));
+    stray.a = now > stray.hideUntil ? 1 : 0;
+    strayEl.style.transform = `translate(${stray.x.toFixed(1)}px, ${stray.y.toFixed(1)}px)`;
+    strayEl.style.opacity = stray.a;
+    requestAnimationFrame(wander);
+  }
 
   const local = e => { const r = field.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
   const nearStray = (p, touch) => stray.a > 0.5 && Math.hypot(p.x - stray.x, p.y - stray.y) < (touch ? 44 : 30);
-  const caught = (x, y) => { stray.hideUntil = performance.now() + 1100; stray.seed += 7 + Math.random() * 20; stray.a = 0; nextMode(x, y); };
+  const caught = (x, y) => { stray.hideUntil = performance.now() + 1100; stray.a = 0; strayEl.style.opacity = 0; setTimeout(() => { stray.seed += 7 + Math.random() * 20; }, 400); nextMode(x, y); };
   field.addEventListener('pointermove', e => {
     const p = local(e); pointer.x = p.x; pointer.y = p.y; pointer.active = true;
     field.style.cursor = nearStray(p) ? 'pointer' : '';
+    wake();
   });
-  field.addEventListener('pointerleave', () => { pointer.active = false; });
-  field.addEventListener('pointerup', e => { if (e.pointerType === 'touch') pointer.active = false; });
+  field.addEventListener('pointerleave', () => { pointer.active = false; wake(); });
+  field.addEventListener('pointerup', e => { if (e.pointerType === 'touch') { pointer.active = false; wake(); } });
   field.addEventListener('pointerdown', e => {
     if (reduce || e.target.closest('a, button')) return;
     const p = local(e); pointer.x = p.x; pointer.y = p.y; pointer.active = true;
@@ -288,6 +311,7 @@
     ripples.push({ x: p.x, y: p.y, r: 0, power: 2.2 });
     countUp(STEP_MS); // count 0 → 3 again
     if (mode === 'swarm') swarmT0 = performance.now() - 3200; // and pull a loose swarm together
+    wake();
   });
   // the keyboard's way to catch the dot
   if (swap) swap.addEventListener('click', () => { if (reduce) return; caught(stray.x, stray.y); });

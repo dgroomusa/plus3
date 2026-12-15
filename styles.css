@@ -233,6 +233,11 @@ html, body { overflow-x: clip; }
 .home .nav { position: fixed; top: 0; left: 0; right: 0; }
 .field { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; cursor: crosshair; touch-action: pan-y; }
 .field canvas { position: absolute; inset: 0; display: block; }
+/* the stray dot: catch it to change the animation (home.js moves it) */
+.stray { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity .5s; will-change: transform; }
+.stray::before { content: ""; position: absolute; left: -4.6px; top: -4.6px; width: 9.2px; height: 9.2px; border-radius: 50%; background: var(--accent); }
+.stray::after { content: ""; position: absolute; left: -24px; top: -24px; width: 48px; height: 48px; border-radius: 50%; border: 1.2px solid var(--accent); animation: stray-ring 1.6s linear infinite; }
+@keyframes stray-ring { from { transform: scale(.25); opacity: .7; } to { transform: scale(1); opacity: 0; } }
 .field-text {
   position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
   padding-bottom: clamp(24px, 4vw, 48px); align-items: end; pointer-events: none;
