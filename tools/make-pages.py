@@ -502,7 +502,7 @@ PROJECTS = [
                ("lw/w03.jpg", "Icons", "Five white icons on orange: two figures, a dog, a car and a van"),
                ("lw/c05.jpg", "Product", "Close view of a lacrosse net beside a black backpack with a stick", "half"),
                ("lw/c06.jpg", "Bottle and retail", "White water bottle with an orange cap beside a store display reading Get your head in the game", "half"),
-               ("lw/w07.jpg", "Brand image", "Lacrosse player in a helmet holding a stick, in near darkness")]),
+               ("lw/w07.jpg?v=3", "Brand image", "Lacrosse player in a helmet holding a stick, in near darkness")]),
   dict(slug="3181", title="31/81", client="31/81 Photography",
        facts=[("Discipline", "Brand identity"), ("Scope", "Brand development"), ("Touchpoints", "Stationery, apparel, calendar, storefront")],
        intro="Brand development for 31/81 photography.",
