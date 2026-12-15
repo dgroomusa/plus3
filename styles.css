@@ -612,12 +612,10 @@ body:has(.totop) .footer .label:last-child { padding-right: 68px; }
 
 /* Flyleaf logo stage: one live logo whose background and colours follow the chip you pick or point at */
 .lstage { position: relative; aspect-ratio: 21 / 9; overflow: hidden; background: var(--bg); transition: background .45s ease; }
-.lstage svg { position: absolute; top: 50%; transform: translateY(-50%); }
+.lstage-logo { position: absolute; left: 50%; top: 46%; width: 11%; transform: translate(-50%, -50%); }
 .lstage path { transition: fill .45s ease; }
-.lstage-logo { left: 9%; width: 38%; }
-.lstage-logo .m { fill: var(--m); } .lstage-logo .w { fill: var(--w); }
-.lstage-big { right: -13%; height: 158%; fill: var(--t); }
-.lstage-chips { position: absolute; left: 9%; bottom: 10%; display: flex; gap: clamp(8px, .8vw, 14px); }
+.lstage-logo .m { fill: var(--m); }
+.lstage-chips { position: absolute; left: 50%; bottom: 9%; transform: translateX(-50%); display: flex; gap: clamp(8px, .8vw, 14px); }
 .lstage-chips button { width: clamp(26px, 2.4vw, 40px); aspect-ratio: 1; padding: 0; border: 0; border-radius: 42% 0 42% 0; cursor: pointer; box-shadow: 0 0 0 1px rgba(0, 0, 0, .14), 0 0 0 2px rgba(255, 255, 255, .28); transition: transform .25s ease; }
 .lstage-chips button:is(:hover, :focus-visible) { transform: scale(1.18); outline: none; }
 .lstage-chips button:focus-visible { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #111; }
@@ -633,5 +631,5 @@ body:has(.totop) .footer .label:last-child { padding-right: 68px; }
 .lstage:has(.c4:hover) { --bg: #676c72; --m: #fff; --w: #fff; --t: rgba(255,255,255,.10); }
 .lstage:has(.c5:hover) { --bg: #00cfb6; --m: #fff; --w: #fff; --t: rgba(255,255,255,.16); }
 .lstage:has(.c6:hover) { --bg: #ef4136; --m: #fff; --w: #fff; --t: rgba(255,255,255,.13); }
-@media (max-width: 700px) { .lstage { aspect-ratio: 4 / 3; } .lstage-logo { left: 8%; width: 62%; top: 42%; } .lstage-big { right: -22%; height: 120%; } .lstage-chips { left: 8%; bottom: 8%; gap: 10px; } .lstage-chips button { width: 34px; } }
+@media (max-width: 700px) { .lstage { aspect-ratio: 4 / 3; } .lstage-logo { width: 26%; top: 42%; } .lstage-chips { gap: 10px; } .lstage-chips button { width: 34px; } }
 @media (prefers-reduced-motion: reduce) { .lstage, .lstage path, .lstage-chips button { transition: none; } }
