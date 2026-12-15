@@ -910,7 +910,7 @@ PROJECTS = [
          ("stitcherai/booth.jpg", "Booth", "Trade show stand with a StitcherAI panel, a monitor and a white counter, with a visitor taking a photo", "small"),
        ]),
   dict(slug="flyleaf", title="Flyleaf", client="Flyleaf", accent="#39b54a",
-       facts=[("Discipline", "Brand identity"), ("Scope", "Visual identity"), ("Touchpoints", "Logo, color, type, app, print, outdoor")],
+       facts=[("Discipline", "Brand identity"), ("Scope", "Visual identity"), ("Touchpoints", "Logo, color, type, app, print, badge, apparel, outdoor")],
        intro="Brand identity for Flyleaf, an online marketing plan builder: “Marketing plans made simple.” A leaf-shaped mark and a rounded wordmark lead a green palette, with Colfax as the typeface, carried across business cards, an app, apparel and outdoor.",
        desc="Flyleaf brand identity by +3: logo, mark, color, typography and applications for an online marketing plan builder.",
        images=[
@@ -925,11 +925,13 @@ PROJECTS = [
                  ("Neutrals", ["#676c72", "#939598", "#f1f2f2"])),
 
          chapter("Typography"),
-         ("flyleaf/type.jpg?v=4", "Colfax", "Type specimen for Colfax on near-black: a large white Aa beside oversized thin green numerals that run off the edge, with the five weights from Thin to Bold and the alphabet beneath", "bleed"),
+         ("flyleaf/type.jpg?v=5", "Colfax", "Type specimen for Colfax on near-black: a large white Aa beside oversized thin green numerals that run off the edge, with the five weights from Thin to Bold and the alphabet beneath", "bleed"),
 
          chapter("Applications"),
          ("flyleaf/cards-app.jpg", "Business cards and app", "Front and back of a business card beside two phones showing the app launch screen in a green leaf pattern and a login screen", "inset"),
-         ("flyleaf/hat-outdoor.jpg", "Apparel and outdoor", "Charcoal cap with a green Flyleaf wordmark beside a green poster in a bus shelter reading This little piggy went to market")]),
+         ("flyleaf/badges.jpg", "Badge", "Front and back of a staff badge on a dark lanyard: the green Flyleaf wordmark, a job title and a portrait on the front, the mark and a QR code on the back", "third"),
+         ("flyleaf/cap.jpg", "Cap", "Charcoal cap with a green Flyleaf wordmark on pale grey", "third"),
+         ("flyleaf/outdoor.jpg", "Outdoor", "Green Flyleaf poster in a bus shelter reading This little piggy went to market", "third")]),
   dict(slug="rocky-mountain-waterfowl", title="Rocky Mountain Waterfowl", client="Rocky Mountain Waterfowl", accent="#c4ac44",
        facts=[("Discipline", "Brand identity"), ("Scope", "Logo, color"), ("Touchpoints", "Badge, apparel")],
        intro="An identity for Rocky Mountain Waterfowl. The mark is a round badge: a duck decoy on the water above a pair of mountain peaks, ringed by the name. It is drawn in a single line weight so it holds up in one color, and it sits on a palette of earth tones, from pale clay and gold to dark greens and slate.",
