@@ -714,7 +714,7 @@ PROJECTS = [
                ("slab/w05.jpg?v=2", "Icons and T-shirt", "Rows of round icons beside a man in a black printed T-shirt", "half"),
                ("slab/w07.jpg", "Beanie and signage", "Grey beanie beside two photos of Slab signs", "half"),
                ("slab/w09.jpg", "App and bags", "Phone with an orange app screen beside two paper bags", "half"),
-               ("slab/w08.jpg", "Interior", "Stone wall with Slab cards beside a dining room with tables and chairs")]),
+               ("slab/w08.jpg?v=2", "Interior", "Stone wall with Slab cards beside a dining room with tables and chairs")]),
   dict(slug="sprouts", title="Sprouts", client="Sprouts Farmers Market",
        facts=[("Discipline", "Brand identity"), ("Scope", "Identity system"), ("Touchpoints", "Badges, vehicle, signage")],
        intro="Brand identity for Sprouts Farmers Market: a badge mark with a small truck, extended into a color-coded family of badges and applied to delivery trucks, signage and totes.",
