@@ -926,7 +926,7 @@ PROJECTS = [
                  ("Neutrals", ["#676c72", "#939598", "#f1f2f2"])),
 
          chapter("Typography"),
-         ("flyleaf/type.jpg?v=8", "Darker Grotesque and DM Mono", "Type specimen on black: a dark tone-on-tone Aa beside oversized light green numerals that run off the edge, with the seven weights of Darker Grotesque from Light to Black, its alphabet, and a line of DM Mono", "bleed"),
+         ("flyleaf/type.jpg?v=9", "Darker Grotesque and DM Mono", "Type specimen on black: a dark tone-on-tone Aa beside oversized light green numerals, with the seven weights of Darker Grotesque from Light to Black, its alphabet, and a line of DM Mono", "bleed"),
 
          chapter("Applications"),
          ("flyleaf/badges.jpg?v=2", "Badge", "Front and back of a staff badge on a dark lanyard: the green Flyleaf wordmark, a job title and a portrait on the front, the mark and a QR code on the back", "third"),
