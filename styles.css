@@ -274,6 +274,8 @@ html, body { overflow-x: clip; }
 .slide-media { display: block; overflow: hidden; background: #1a1a19; position: relative; }
 /* a soft shade along the bottom keeps the numbers readable on bright photos */
 .slide-media::after { content: ""; position: absolute; inset: auto 0 0 0; height: 32%; background: linear-gradient(to top, rgba(0,0,0,.5), rgba(0,0,0,0)); pointer-events: none; }
+/* on wide screens the numbers only sit at the left, so the shade fades out before the middle */
+@media (min-width: 801px) { .slide-media::after { -webkit-mask-image: linear-gradient(to right, #000 30%, transparent 49%); mask-image: linear-gradient(to right, #000 30%, transparent 49%); } }
 .slide-media img { display: block; width: 100%; height: auto; aspect-ratio: 21 / 9; object-fit: cover; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
 .slide.is-active .slide-media img { animation: settle 1.4s cubic-bezier(.2,.7,.2,1); }
 
