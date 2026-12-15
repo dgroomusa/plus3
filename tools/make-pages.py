@@ -912,7 +912,7 @@ PROJECTS = [
        ]),
   dict(slug="flyleaf", title="Flyleaf", client="Flyleaf", accent="#39b54a",
        facts=[("Discipline", "Brand identity"), ("Scope", "Visual identity"), ("Touchpoints", "Logo, color, type, app, print, badge, apparel, outdoor")],
-       intro="Brand identity for Flyleaf, an online marketing plan builder: “Marketing plans made simple.” A leaf-shaped mark and a rounded wordmark lead a green palette, with Colfax as the typeface, carried across business cards, an app, apparel and outdoor.",
+       intro="Brand identity for Flyleaf, an online marketing plan builder: “Marketing plans made simple.” A leaf-shaped mark and a rounded wordmark lead a green palette, with Darker Grotesque and DM Mono as the typefaces, carried across business cards, an app, apparel and outdoor.",
        desc="Flyleaf brand identity by +3: logo, mark, color, typography and applications for an online marketing plan builder.",
        images=[
          ("flyleaf/logo-colors.jpg?v=2", "Logo on color", "The white Flyleaf wordmark, small, on each of five tall bands of color: red, pale grey, green, teal and slate"),
@@ -926,12 +926,12 @@ PROJECTS = [
                  ("Neutrals", ["#676c72", "#939598", "#f1f2f2"])),
 
          chapter("Typography"),
-         ("flyleaf/type.jpg?v=7", "Colfax", "Type specimen for Colfax on black: a dark tone-on-tone Aa beside oversized thin green numerals that run off the edge, with the five weights from Thin to Bold and the alphabet beneath", "bleed"),
+         ("flyleaf/type.jpg?v=8", "Darker Grotesque and DM Mono", "Type specimen on black: a dark tone-on-tone Aa beside oversized light green numerals that run off the edge, with the seven weights of Darker Grotesque from Light to Black, its alphabet, and a line of DM Mono", "bleed"),
 
          chapter("Applications"),
          ("flyleaf/badges.jpg", "Badge", "Front and back of a staff badge on a dark lanyard: the green Flyleaf wordmark, a job title and a portrait on the front, the mark and a QR code on the back", "third"),
          ("flyleaf/cap.jpg", "Cap", "Charcoal cap with a green Flyleaf wordmark on pale grey", "third"),
-         ("flyleaf/outdoor.jpg?v=2", "Outdoor", "Green Flyleaf poster in a bus shelter: the logo over a white rule, the headline This little piggy went to market in large white type, and a giant tone-on-tone leaf mark running off the bottom corner", "third"),
+         ("flyleaf/outdoor.jpg?v=3", "Outdoor", "Green Flyleaf poster in a bus shelter: the logo over a white rule, the headline This little piggy went to market in large white type, and a giant tone-on-tone leaf mark running off the bottom corner", "third"),
          ("flyleaf/cards-app.jpg", "Business cards and app", "Front and back of a business card beside two phones showing the app launch screen in a green leaf pattern and a login screen")]),
   dict(slug="rocky-mountain-waterfowl", title="Rocky Mountain Waterfowl", client="Rocky Mountain Waterfowl", accent="#c4ac44",
        facts=[("Discipline", "Brand identity"), ("Scope", "Logo, color"), ("Touchpoints", "Badge, apparel")],
