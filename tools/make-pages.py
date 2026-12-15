@@ -179,7 +179,7 @@ PROJECTS = [
        images=[("jaguar-racing/b01.jpg", "Campaign key visual", "Jaguar Formula E race car in teal light with the Micro Focus mark"),
                ("jaguar-racing/b03.jpg", "Campaign website", "Run and Transform campaign web page with the race car"),
                ("jaguar-racing/b02.jpg", "Mobile", "Campaign pages on two phones"),
-               ("jaguar-racing/b04.jpg", "Print", "Campaign print advertisement and editorial spread"),
+               ("jaguar-racing/b04.jpg?v=2", "Print", "Campaign print advertisement and editorial spread"),
                ("jaguar-racing/b05.jpg", "Desktop", "Campaign page on a desktop display"),
                ("jaguar-racing/b06.jpg", "Display banners", "Three vertical display banners with the race car")]),
   dict(slug="software-testing", title="Software Testing Campaign", client="Micro Focus",
