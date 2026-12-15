@@ -914,7 +914,7 @@ PROJECTS = [
        intro="Brand identity for Flyleaf, an online marketing plan builder: “Marketing plans made simple.” A leaf-shaped mark and a rounded wordmark lead a green palette, with Colfax as the typeface, carried across business cards, an app, apparel and outdoor.",
        desc="Flyleaf brand identity by +3: logo, mark, color, typography and applications for an online marketing plan builder.",
        images=[
-         ("flyleaf/logo-green.jpg", "Logo", "White Flyleaf logo, a leaf-shaped mark beside a rounded wordmark, on green with the line Marketing plans made simple"),
+         ("flyleaf/logo-colors.jpg?v=2", "Logo on color", "The white Flyleaf wordmark, small, on each of five tall bands of color: red, pale grey, green, teal and slate"),
 
          chapter("Logo"),
          ("@html", open(os.path.join(ROOT, "tools/flyleaf-logo.html")).read()),
