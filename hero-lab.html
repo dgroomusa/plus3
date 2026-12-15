@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0d0d">
+  <meta name="robots" content="noindex">
+  <title>+3 · Hero lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=64">
+  <style>
+    /* Tryout page only: the bar at the bottom picks the switch and the animation. */
+    .lab .field { height: calc(100vh - 62px); height: calc(100svh - 62px); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+    .lab .field canvas { width: 100%; height: 100%; }
+    .lab-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 7; display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: center;
+      padding: 12px var(--margin); background: rgba(13, 13, 13, .86); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 -1px 0 var(--line); }
+    .lab-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .lab-group > .label { margin: 0 6px 0 0; }
+    .lab-bar button { all: unset; cursor: pointer; font: 500 12px/1 var(--mono, "Geist Mono", monospace); letter-spacing: .06em; text-transform: uppercase;
+      padding: 10px 12px; border: 1px solid var(--line); color: var(--muted); }
+    .lab-bar button:hover { color: var(--ink); border-color: var(--muted); }
+    .lab-bar button[aria-pressed="true"] { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+    .lab-bar button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    @media (max-width: 800px) { .lab .field { height: calc(100svh - 150px); min-height: 520px; } .lab .field-hint { display: block; grid-column: 1 / 13; text-align: left; margin-top: 16px; } .lab-bar { padding-bottom: 16px; } }
+  </style>
+</head>
+<body class="home lab">
+  <nav class="nav row">
+    <a class="logo" href="./"><span>+</span>3</a>
+    <ul>
+      <li><a href="work.html">Work</a></li>
+      <li><a href="./#about">About</a></li>
+      <li><a href="./#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section class="field" aria-label="+3 Design studio">
+      <canvas id="dots" aria-hidden="true"></canvas>
+      <div class="field-text row">
+        <h1>Brand is the sum of every experience<em>.</em></h1>
+        <ul class="field-services label">
+          <li><b>01/</b> Brand strategy</li>
+          <li><b>02/</b> Creative identities</li>
+          <li><b>03/</b> Appropriate touchpoints</li>
+        </ul>
+        <p class="field-hint label" id="hint" aria-live="polite">Catch the yellow dot · Click to count</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="lab-bar" role="group" aria-label="Hero lab controls">
+    <div class="lab-group">
+      <p class="label">Switch by</p>
+      <button type="button" data-switch="hold" aria-pressed="false">Hold</button>
+      <button type="button" data-switch="dot" aria-pressed="true">Stray dot</button>
+      <button type="button" data-switch="plus" aria-pressed="false">The plus</button>
+    </div>
+    <div class="lab-group">
+      <p class="label">Animation</p>
+      <button type="button" data-mode="grid" aria-pressed="true">Grid</button>
+      <button type="button" data-mode="swarm" aria-pressed="false">Swarm</button>
+      <button type="button" data-mode="bars" aria-pressed="false">Bars</button>
+    </div>
+  </div>
+
+  <script src="hero-lab.js?v=1"></script>
+</body>
+</html>
