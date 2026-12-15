@@ -255,7 +255,7 @@ PROJECTS = [
                ("xing/b09.jpg", "Kit, confetti", "Black jersey and bib shorts with speckled cuffs", "half"),
                ("xing/b10.jpg", "Socks", "Two black cycling socks with mint details", "half"),
                ("xing/b17.jpg", "Winter kit", "Black long-sleeve winter kit with mint diagonal stripes, front and back", "half"),
-               ("xing/w06.jpg", "Mark in the landscape", "Mint Xing mark over a black and white canyon"),
+               ("xing/w06.jpg?v=2", "Mark in the landscape", "Mint Xing mark over a black and white canyon"),
                ("xing/b12.jpg", "", "Man in sunglasses and a dark Xing jacket at night", "half"),
                ("xing/b18.jpg", "", "Smiling rider in a cap and gloves shading his eyes", "half"),
                ("xing/b19.jpg", "", "Empty road curving over open moorland"),
