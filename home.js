@@ -72,20 +72,42 @@
     return { plus: draw('+', x0), digits: DIGITS.map(ch => draw(ch, xd + (wThree - probe.measureText(ch).width) / 2)) };
   }
 
-  function build() {
+  function measure() {
     const r = field.getBoundingClientRect();
     W = Math.round(r.width); H = Math.round(r.height);
     gap = W < 700 ? 13 : W < 1200 ? 16 : 18;
     rowH = gap * Math.sqrt(3) / 2;
     glyphR = W < 700 ? 2.1 : 2.6;
-    const m = glyphMasks(W, H);
+  }
 
-    // background grid: drawn once on a throwaway canvas, then handed to CSS as an image. It holds every
-    // dot, the +3's own places included, so the grid is whole when the swarm has left home.
+  // Background grid: drawn once on a throwaway canvas, then handed to CSS as an image. It holds every
+  // dot, the +3's own places included, so the grid is whole when the swarm has left home. It does not
+  // need the font, so it is drawn the moment the script runs: the hero never sits empty waiting for it.
+  let gridKey = '';
+  function grid() {
+    const key = W + 'x' + H; if (key === gridKey) return; gridKey = key;
     const dpr = Math.min(devicePixelRatio || 1, 2);
     const off = document.createElement('canvas'); off.width = W * dpr; off.height = H * dpr;
     const g = off.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
     g.fillStyle = FAINT; g.beginPath();
+    let row = 0;
+    for (let y = gap / 2; y < H; y += rowH, row++)
+      for (let x = (row % 2 ? gap / 2 : 0) + gap / 2; x < W; x += gap) { g.moveTo(x + 1.1, y); g.arc(x, y, 1.1, 0, 6.283); }
+    g.fill();
+    off.toBlob(blob => {
+      if (!blob || key !== gridKey) return;
+      const url = URL.createObjectURL(blob);
+      field.style.backgroundImage = `url(${url})`;
+      field.style.backgroundSize = `${W}px ${H}px`;
+      field.style.backgroundRepeat = 'no-repeat';
+      if (bgUrl) URL.revokeObjectURL(bgUrl);
+      bgUrl = url;
+    });
+  }
+
+  function build() {
+    measure(); grid();
+    const m = glyphMasks(W, H);
 
     const first = !built && !reduce; // the intro plays once, never on a resize
     glyph = [];
@@ -97,7 +119,6 @@
         const plus = m.plus[i] > 128;
         let mask = 0; // bit k set = this dot is part of digit k
         if (!plus) m.digits.forEach((dm, k) => { if (dm[i] > 128) mask |= 1 << k; });
-        g.moveTo(x + 1.1, y); g.arc(x, y, 1.1, 0, 6.283);
         if (!plus && !mask) continue; // only +3 dots are animated
         if (x < box.x0) box.x0 = x; if (x > box.x1) box.x1 = x; if (y < box.y0) box.y0 = y; if (y > box.y1) box.y1 = y;
         const u = 0.3 + Math.random() * 0.7;
@@ -107,16 +128,6 @@
         if (plus) { if (x < px0) px0 = x; if (x > px1) px1 = x; }
       }
     }
-    g.fill();
-    off.toBlob(blob => {
-      if (!blob) return;
-      const url = URL.createObjectURL(blob);
-      field.style.backgroundImage = `url(${url})`;
-      field.style.backgroundSize = `${W}px ${H}px`;
-      field.style.backgroundRepeat = 'no-repeat';
-      if (bgUrl) URL.revokeObjectURL(bgUrl);
-      bgUrl = url;
-    });
     C.x = sx / glyph.length; C.y = sy / glyph.length;
     if (first) {
       // Intro: the plus sweeps in from the left, each dot later the further right it sits
@@ -323,6 +334,7 @@
 
   window.__hero = { get state() { return { mode, running, glyph: glyph.length, digit: count.digit, stray: { x: Math.round(stray.x), y: Math.round(stray.y), a: +stray.a.toFixed(2) } }; } };
 
+  measure(); grid(); // the grid straight away
   // Wait for Geist so the glyph masks use the real letterforms
   (document.fonts ? document.fonts.load('600 200px Geist').catch(() => {}) : Promise.resolve())
     .then(build);
