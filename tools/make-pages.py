@@ -36,7 +36,7 @@ that focus point, and accent (a colour) to tint the labels of its live blocks. T
 import os, re, subprocess, html, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "52"  # bump when styles.css changes so browsers fetch the new copy
+V = "53"  # bump when styles.css changes so browsers fetch the new copy
 
 E = html.escape
 def chapter(label):
@@ -68,9 +68,10 @@ def palette(*rows):
         return "#0d0d0d" if (r * 299 + g * 587 + b * 114) / 1000 > 150 else "#ffffff"
     out = []
     for k, (label, cols) in enumerate(rows):
-        cols = [c if isinstance(c, tuple) else (c, 1) for c in cols]
-        bars = "".join(f'<i style="background:{h}; color:{ink(h)}; flex-grow:{w}"><span>{h.upper()}</span></i>' for h, w in cols)
-        out.append(f'<div class="palette-row{" lead" if k == 0 else ""}"><span class="label">{E(label)}</span><div class="palette-bars">{bars}</div></div>')
+        cols = [(c if isinstance(c, tuple) else (c, 1)) + ("",) for c in cols]   # (hex, weight, optional name)
+        bars = "".join(f'<i style="background:{c[0]}; color:{ink(c[0])}; flex-grow:{c[1]}" data-hex="{c[0].upper()}"><span>{"<b>" + E(c[2]) + "</b>" if c[2] else ""}{c[0].upper()}</span></i>' for c in cols)
+        solo = " solo" if k == 1 and len(rows) == 2 else ""   # a lone second row runs the full width
+        out.append(f'<div class="palette-row{" lead" if k == 0 else ""}{solo}"><span class="label">{E(label)}</span><div class="palette-bars">{bars}</div></div>')
     return ("@html", '      <div class="palette">\n        ' + "\n        ".join(out) + '\n      </div>')
 def mark(background, first, second, label):
     """A colour tile for mosaic(): two small squares meeting at a corner, which take turns to light up."""
@@ -129,7 +130,8 @@ PROJECTS = [
        desc="Micro Focus brand identity by +3: logo, color, typography, photography, pattern, icons and product UI.",
        images=[("micro-focus/b03.jpg", "Brand Central", "Micro Focus Brand Central site on a desktop display and a phone"),
                ("micro-focus/b04.jpg", "Logo", "Micro Focus logo in horizontal and stacked lockups"),
-               ("micro-focus/b05.jpg", "Color", "Brand color palette: blue, grey, white and a row of accent colors"),
+               palette(("Color", [("#0073e7", 1, "Royal Blue"), ("#000000", 1, "Black"), ("#7f7f83", 1, "Grey"), ("#ffffff", 1, "White")]),
+                       ("Accents", [("#594ae2", 1, "Purple"), ("#4f7df2", 1, "Blue"), ("#3ebed3", 1, "Aqua"), ("#38ba83", 1, "Green"), ("#eed25b", 1, "Yellow"), ("#f0803d", 1, "Orange"), ("#e13c4e", 1, "Red")])),
                ("micro-focus/type.jpg?v=2", "Typography", "Type specimen for Aktiv Grotesk, the primary typeface: a large Aa with cap height, x-height and baseline marked, the alphabet, numerals and eight weights from Hair to Black"),
                ("micro-focus/b08.jpg", "Photography", "Grid of portrait and workplace photographs"),
                ("micro-focus/b09.jpg", "Pattern", "Geometric brand pattern of circles and quarter circles with color variations"),

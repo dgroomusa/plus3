@@ -33,3 +33,15 @@ document.querySelectorAll('[data-shuffle]').forEach(el => {
     if (apart(tries < 120)) break;
   }
 });
+
+// colour palette: click a colour to copy its hex code
+document.querySelectorAll('.palette-bars i[data-hex]').forEach(function (bar) {
+  bar.title = 'Copy ' + bar.dataset.hex;
+  bar.addEventListener('click', function () {
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(bar.dataset.hex).then(function () {
+      bar.classList.add('copied');
+      setTimeout(function () { bar.classList.remove('copied'); }, 1100);
+    }, function () {});
+  });
+});
