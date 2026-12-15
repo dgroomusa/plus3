@@ -130,7 +130,7 @@ PROJECTS = [
        images=[("micro-focus/b03.jpg", "Brand Central", "Micro Focus Brand Central site on a desktop display and a phone"),
                ("micro-focus/b04.jpg", "Logo", "Micro Focus logo in horizontal and stacked lockups"),
                ("micro-focus/b05.jpg", "Color", "Brand color palette: blue, grey, white and a row of accent colors"),
-               ("micro-focus/type.jpg", "Typography", "Type specimen for Aktiv Grotesk, the primary typeface: a large Aa with cap height, x-height and baseline marked, the alphabet, numerals and eight weights from Hair to Black"),
+               ("micro-focus/type.jpg?v=2", "Typography", "Type specimen for Aktiv Grotesk, the primary typeface: a large Aa with cap height, x-height and baseline marked, the alphabet, numerals and eight weights from Hair to Black"),
                ("micro-focus/b08.jpg", "Photography", "Grid of portrait and workplace photographs"),
                ("micro-focus/b09.jpg", "Pattern", "Geometric brand pattern of circles and quarter circles with color variations"),
                ("micro-focus/b10.jpg", "Icons", "Grid of white line icons on black", "half"),
