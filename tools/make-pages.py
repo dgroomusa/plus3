@@ -909,6 +909,31 @@ PROJECTS = [
          ("stitcherai/mark.jpg", "Mark", "The four-point star mark alone on white, in teal, pale teal and near-black", "beside"),
          ("stitcherai/booth.jpg", "Booth", "Trade show stand with a StitcherAI panel, a monitor and a white counter, with a visitor taking a photo", "small"),
        ]),
+  dict(slug="flyleaf", title="Flyleaf", client="Flyleaf", accent="#39b54a",
+       facts=[("Discipline", "Brand identity"), ("Scope", "Visual identity"), ("Touchpoints", "Logo, color, type, app, print, outdoor")],
+       intro="Brand identity for Flyleaf, an online marketing plan builder: “Marketing plans made simple.” A leaf-shaped mark and a rounded wordmark lead a green palette, with Colfax as the typeface, carried across business cards, an app, apparel and outdoor.",
+       desc="Flyleaf brand identity by +3: logo, mark, color, typography and applications for an online marketing plan builder.",
+       images=[
+         ("flyleaf/logo-green.jpg", "Logo", "White Flyleaf logo, a leaf-shaped mark beside a rounded wordmark, on green with the line Marketing plans made simple"),
+
+         chapter("Logo"),
+         ("flyleaf/logo-white.jpg", "Primary logo", "Flyleaf logo with a green mark and a charcoal wordmark on white", "half"),
+         ("flyleaf/logo-grey.jpg", "Reversed", "White Flyleaf logo on slate grey", "half"),
+         ("flyleaf/mark-grey.jpg", "Mark", "Green leaf-shaped mark on pale grey", "half"),
+         ("flyleaf/mark-green.jpg", "Mark, reversed", "White leaf-shaped mark on green", "half"),
+         ("flyleaf/logo-colors.jpg", "Logo on color", "The white wordmark on five bands of color: red, pale grey, green, teal and slate", "inset"),
+
+         chapter("Color"),
+         palette(("Primary", [("#39b54a", 1, "Green")]),
+                 ("Supporting", ["#27aae1", "#00cfb6", "#8dc63f", "#d7eb3e", "#ef4136"]),
+                 ("Neutrals", ["#676c72", "#939598", "#f1f2f2"])),
+
+         chapter("Typography"),
+         ("flyleaf/type.jpg", "Colfax", "Alphabet, numerals and symbols set in Colfax, in thin and regular weights, on pale grey", "inset"),
+
+         chapter("Applications"),
+         ("flyleaf/cards-app.jpg", "Business cards and app", "Front and back of a business card beside two phones showing the app launch screen in a green leaf pattern and a login screen", "inset"),
+         ("flyleaf/hat-outdoor.jpg", "Apparel and outdoor", "Charcoal cap with a green Flyleaf wordmark beside a green poster in a bus shelter reading This little piggy went to market")]),
   dict(slug="rocky-mountain-waterfowl", title="Rocky Mountain Waterfowl", client="Rocky Mountain Waterfowl", accent="#c4ac44",
        facts=[("Discipline", "Brand identity"), ("Scope", "Logo, color"), ("Touchpoints", "Badge, apparel")],
        intro="An identity for Rocky Mountain Waterfowl. The mark is a round badge: a duck decoy on the water above a pair of mountain peaks, ringed by the name. It is drawn in a single line weight so it holds up in one color, and it sits on a palette of earth tones, from pale clay and gold to dark greens and slate.",
