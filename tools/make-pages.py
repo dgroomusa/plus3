@@ -36,7 +36,7 @@ that focus point, and accent (a colour) to tint the labels of its live blocks. T
 import os, re, subprocess, html, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "53"  # bump when styles.css changes so browsers fetch the new copy
+V = "54"  # bump when styles.css changes so browsers fetch the new copy
 
 E = html.escape
 def chapter(label):
@@ -134,7 +134,14 @@ PROJECTS = [
                        ("Accents", [("#594ae2", 1, "Purple"), ("#4f7df2", 1, "Blue"), ("#3ebed3", 1, "Aqua"), ("#38ba83", 1, "Green"), ("#eed25b", 1, "Yellow"), ("#f0803d", 1, "Orange"), ("#e13c4e", 1, "Red")])),
                ("micro-focus/type.jpg?v=2", "Typography", "Type specimen for Aktiv Grotesk, the primary typeface: a large Aa with cap height, x-height and baseline marked, the alphabet, numerals and eight weights from Hair to Black"),
                ("micro-focus/b08.jpg", "Photography", "Grid of portrait and workplace photographs"),
-               ("micro-focus/b09.jpg", "Pattern", "Geometric brand pattern of circles and quarter circles with color variations"),
+               ("@html", '''      <figure><div class="patt" role="group" aria-label="Geometric brand pattern of circles, a quarter circle and a triangle, with five color variations">
+        <svg viewBox="0 0 2400 1440" aria-hidden="true"><defs><pattern id="patt-hatch" width="17" height="17" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="17" fill="#46474b"/></pattern></defs>
+          <circle cx="793" cy="519" r="197" fill="url(#patt-hatch)"/>
+          <circle class="tone" cx="1088.5" cy="420.5" r="98.5"/><circle cx="1285.5" cy="420.5" r="98.5" fill="#e9eaec"/><circle cx="1088.5" cy="617.5" r="98.5" fill="#e9eaec"/><circle class="tone" cx="1285.5" cy="617.5" r="98.5"/>
+          <path class="tone" d="M596 716H990V1110A394 394 0 0 1 596 716Z"/>
+          <path d="M990 716H1384V1110Z" fill="#46474b"/></svg>
+        BTNS
+      </div><figcaption class="label">Pattern · point at a color variation</figcaption></figure>'''.replace("BTNS", '''<button type="button" class="patt-t t1" style="top:25.347%" aria-label="Purple variation: recolors the large pattern"><img src="../images/work/micro-focus/pattern-1.jpg" alt="" width="375" height="375" loading="lazy"></button><button type="button" class="patt-t t2" style="top:36.319%" aria-label="Green variation: recolors the large pattern"><img src="../images/work/micro-focus/pattern-2.jpg" alt="" width="375" height="375" loading="lazy"></button><button type="button" class="patt-t t3" style="top:46.528%" aria-label="Aqua variation: recolors the large pattern"><img src="../images/work/micro-focus/pattern-3.jpg" alt="" width="375" height="375" loading="lazy"></button><button type="button" class="patt-t t4" style="top:57.986%" aria-label="Yellow variation: recolors the large pattern"><img src="../images/work/micro-focus/pattern-4.jpg" alt="" width="375" height="375" loading="lazy"></button><button type="button" class="patt-t t5" style="top:68.889%" aria-label="Orange variation: recolors the large pattern"><img src="../images/work/micro-focus/pattern-5.jpg" alt="" width="375" height="375" loading="lazy"></button>''')),
                ("micro-focus/b10.jpg", "Icons", "Grid of white line icons on black", "half"),
                ("micro-focus/b11.jpg", "Illustrated icons", "Nine color illustrated icons on black", "half"),
                ("micro-focus/b12.jpg", "Product family", "Row of six round product marks in different colors"),

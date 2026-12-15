@@ -582,3 +582,20 @@ body:has(.totop) .footer .label:last-child { padding-right: 68px; }
 @keyframes mark-step { 0%, 40%, 100% { opacity: 1; } 60%, 80% { opacity: .25; } }
 @media (prefers-reduced-motion: reduce) { .mosaic .mark i, .mosaic .decal i { animation: none; } }
 @media (max-width: 800px) { .mosaic { grid-template-columns: repeat(2, 1fr); } }
+
+/* Micro Focus pattern board: pointing at a small variation recolours the large pattern */
+.patt { position: relative; aspect-ratio: 2400 / 1440; background: #000; --tone: #0073e6; }
+.patt svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.patt .tone { fill: var(--tone); transition: fill .35s ease; }
+.patt-t { position: absolute; left: 70%; width: 5.208%; aspect-ratio: 1; padding: 0; border: 0; background: none; cursor: pointer; transition: transform .3s ease, opacity .3s ease; }
+.patt-t::before { content: ""; position: absolute; inset: -12%; }
+.patt-t img { display: block; width: 100%; height: 100%; }
+.patt-t:is(:hover, :focus-visible, :focus) { transform: scale(1.4); z-index: 1; outline: none; }
+.patt:has(.patt-t:is(:hover, :focus)) .patt-t:not(:hover, :focus) { opacity: .4; }
+.patt:has(.t1:is(:hover, :focus)) { --tone: #7366e9; }
+.patt:has(.t2:is(:hover, :focus)) { --tone: #37bb82; }
+.patt:has(.t3:is(:hover, :focus)) { --tone: #3dbed3; }
+.patt:has(.t4:is(:hover, :focus)) { --tone: #efd25c; }
+.patt:has(.t5:is(:hover, :focus)) { --tone: #f0803e; }
+.patt-t:focus-visible { box-shadow: 0 0 0 2px #fff; }
+@media (prefers-reduced-motion: reduce) { .patt .tone, .patt-t { transition: none; } }
