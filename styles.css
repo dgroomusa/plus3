@@ -601,3 +601,11 @@ body:has(.totop) .footer .label:last-child { padding-right: 68px; }
 .patt:has(.t5:is(:hover, :focus)) { --tone: #f0803e; }
 .patt-t:focus-visible { box-shadow: 0 0 0 2px #fff; }
 @media (prefers-reduced-motion: reduce) { .patt .tone, .patt-t { transition: none; } }
+/* on phones the large pattern sits on top and the five variations run in a row beneath, big enough to tap */
+@media (max-width: 700px) {
+  .patt { aspect-ratio: 1 / 1; overflow: hidden; }
+  .patt svg { inset: auto; width: 182%; height: auto; aspect-ratio: 2400 / 1440; left: -25%; top: -15%; }
+  .patt-t { width: 13%; top: 76% !important; }
+  .patt-t.t1 { left: 8.5%; } .patt-t.t2 { left: 26%; } .patt-t.t3 { left: 43.5%; } .patt-t.t4 { left: 61%; } .patt-t.t5 { left: 78.5%; }
+  .patt-t:is(:hover, :focus-visible, :focus) { transform: scale(1.15); }
+}
