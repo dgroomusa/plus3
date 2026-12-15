@@ -8,7 +8,9 @@
   document.body.appendChild(b);
   const bar = b.querySelector('.bar'), C = 2 * Math.PI * 23.5;
   bar.style.strokeDasharray = C;
+  const nav = document.querySelector('.nav');
   const onScroll = () => {
+    if (nav) nav.classList.toggle('at-top', scrollY < 8);   // sticky menu: clear at the top, backed once scrolled
     const max = document.documentElement.scrollHeight - innerHeight, p = max > 0 ? Math.min(1, scrollY / max) : 0;
     bar.style.strokeDashoffset = C * (1 - p);
     const show = scrollY > innerHeight * 0.6;

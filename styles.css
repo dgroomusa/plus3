@@ -55,6 +55,10 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 /* Nav */
 .nav { padding-top: 20px; padding-bottom: 20px; align-items: center; }
+/* the menu stays at the top of the screen; it is clear at the very top of a page and gains a dark, blurred backing once the page scrolls (totop.js sets at-top) */
+.nav { position: sticky; top: 0; z-index: 8; background: rgba(13, 13, 13, .82); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 1px 0 var(--line); transition: background .25s, box-shadow .25s; }
+.nav.at-top { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+html { scroll-padding-top: 72px; }
 .logo { grid-column: 1 / 7; font-weight: 600; font-size: 26px; line-height: 1; letter-spacing: -0.03em; }
 .logo span { color: var(--accent); }
 .nav ul { grid-column: 7 / 13; display: flex; gap: var(--gutter); list-style: none; margin: 0; padding: 0; justify-content: flex-end; }
@@ -226,7 +230,7 @@ html, body { overflow-x: clip; }
 .gallery figure.bleed figcaption { padding: 0 var(--margin); } /* text lines up with the page margin */
 
 /* ---------- Home: dot field hero ---------- */
-.home .nav { position: absolute; top: 0; left: 0; right: 0; z-index: 3; }
+.home .nav { position: fixed; top: 0; left: 0; right: 0; }
 .field { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; cursor: crosshair; touch-action: pan-y; }
 .field canvas { position: absolute; inset: 0; display: block; }
 .field-text {
