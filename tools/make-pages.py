@@ -826,8 +826,9 @@ PROJECTS = [
          ("ngentix/tagline.jpg", "Tagline", "The OS for Next-Gen Enterprises, in white on green"),
 
          chapter("Logo"),
-         ("ngentix/logo.jpg", "Wordmark", "Ngentix wordmark in near-black on white, with a small stepped square ahead of the n", "half"),
-         ("ngentix/logo-pair.jpg?v=2", "Logo and mark", "Green Ngentix wordmark on near-black beside the green n mark on white", "half"),
+         ("ngentix/logo-light.jpg", "Wordmark", "Ngentix wordmark in near-black on white, with a small stepped square ahead of the n", "third"),
+         ("ngentix/logo-dark.jpg", "Wordmark, reversed", "Ngentix wordmark in green on near-black", "third"),
+         ("ngentix/logo-mark.jpg", "Mark", "The green n mark with its small stepped square, on white", "third"),
 
          chapter("Color"),
          palette(("Primary", [("#00b26e", 5), ("#d3fdb1", 3), ("#000000", 1), ("#ffffff", 1)]),
