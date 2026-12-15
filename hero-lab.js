@@ -46,7 +46,7 @@
   const inDigit = (d, n) => (n >= 0 ? (d.mask >> n) & 1 : 0);
 
   function glyphMasks(w, h) {
-    const size = Math.min(w * (w < 700 ? 0.78 : 0.56), h * 0.82);
+    const size = Math.min(w * (w < 700 ? 0.78 : 0.56), h * 0.75);
     const make = () => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c.getContext('2d', { willReadFrequently: true }); };
     const font = `600 ${size}px Geist, "Helvetica Neue", Arial, sans-serif`;
     const probe = make(); probe.font = font;
