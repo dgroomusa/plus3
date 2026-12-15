@@ -925,7 +925,7 @@ PROJECTS = [
                  ("Neutrals", ["#676c72", "#939598", "#f1f2f2"])),
 
          chapter("Typography"),
-         ("flyleaf/type.jpg", "Colfax", "Alphabet, numerals and symbols set in Colfax, in thin and regular weights, on pale grey", "inset"),
+         ("flyleaf/type.jpg?v=2", "Colfax", "Type specimen for Colfax: a large white Aa on a green leaf shape, the name set thin, five weights from Thin to Bold, and the alphabet and numerals", "inset"),
 
          chapter("Applications"),
          ("flyleaf/cards-app.jpg", "Business cards and app", "Front and back of a business card beside two phones showing the app launch screen in a green leaf pattern and a login screen", "inset"),
