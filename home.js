@@ -57,7 +57,7 @@
 
   function glyphMasks(w, h) {
     // Draw "+" and each digit on offscreen canvases so each dot can ask "am I inside it?"
-    const size = Math.min(w * (w < 700 ? 0.78 : 0.56), h * 0.75);
+    const size = Math.min(w * (w < 700 ? 0.78 : 0.56), h * 0.82);
     const make = () => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c.getContext('2d', { willReadFrequently: true }); };
     const font = `600 ${size}px Geist, "Helvetica Neue", Arial, sans-serif`;
     const probe = make(); probe.font = font;
