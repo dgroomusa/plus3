@@ -779,7 +779,7 @@ PROJECTS = [
          chapter("App"),
          ("movo/phone-hand.jpg?v=3", "The app", "Hand holding a phone showing bands of orange, pink and yellow with the Movo logo"),
          ("movo/flow.png?v=2", "App flow", "Flow diagram of the app from welcome through taste check to trips and the day plan", "wide"),
-         ("@html", '''      <div class="note third"><span class="label">See it live</span><p><a href="https://dgroomusa.github.io/movo/">The app prototype →</a></p></div>'''),
+         ("@html", '''      <div class="note third"><span class="label">See it live</span><p><a href="https://dgroomusa.github.io/movo/movo-prototype.html">The app prototype →</a></p></div>'''),
          ("movo/screens-dark.png", "Onboarding, dark", "Eight onboarding screens in dark mode", "inset"),
          ("movo/screens-light-1.png", "Planning, light", "Six planning screens in light mode", "inset"),
          ("movo/screens-light-2.png", "The trip, light", "Five trip screens in light mode", "inset"),
