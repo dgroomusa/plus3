@@ -359,7 +359,7 @@ PROJECTS = [
                ("destination-cloud/b08.jpg", "Outdoor", "Destination Cloud billboard with red arches and a cloud on a tiled station wall"),
                ("destination-cloud/b03.jpg", "Mobile", "Destination Cloud pages on two phones"),
                ("destination-cloud/b04.jpg", "Display ads", "Destination Cloud banner ads placed on a web page, shown on a desktop display"),
-               ("destination-cloud/b05.jpg", "Landing page", "Full-length Destination Cloud landing page with a three-step journey to the cloud"),
+               ("destination-cloud/b05.jpg", "Landing page", "Full-length Destination Cloud landing page with a three-step journey to the cloud", "inset"),
                ("destination-cloud/b07.jpg", "Print", "Magazine spread with a Destination Cloud advertisement on the right-hand page"),
                ("destination-cloud/social.jpg", "Social", "Two Destination Cloud posts in a social feed on tablets: a yellow stepped pyramid and a grey spiral stair", "half"),
                ("destination-cloud/email.jpg", "Email", "A Destination Cloud email banner with red steps and a cloud, and a small email signature banner", "half"),
