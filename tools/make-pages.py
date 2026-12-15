@@ -244,7 +244,7 @@ PROJECTS = [
        intro="Developed a simple and powerful cycling brand identity to embody the love of a sport that is for the masses. Cycling provides low-impact cardiovascular exercise, muscle strengthening, and stress reduction. It promotes sustainability, offers a sense of freedom and adventure, and can be a social activity. These benefits enhance physical, mental, and social well-being, making cycling a sport suitable for all.",
        desc="Xing cycling brand identity by +3: mark, kit, caps, tees and campaign.",
        images=[("xing/lead.jpg", "Mark", "Mint Xing mark over misty forested mountains"),
-               ("xing/w01.jpg?v=2", "Mark and wordmark", "Xing diamond mark in mint on dark green beside the Xing wordmark on white"),
+               ("xing/w01.jpg?v=3", "Mark and wordmark", "Xing diamond mark in mint on dark green beside the Xing wordmark on white"),
                statement("Manifesto", ["What gets you outta that bed?", "What pushes you to climb that last hill?", "Why do you challenge yourself?",
                                        ("The love of cycling—it’s hard yet rewarding. The sport for the many.", 2), "So pedal & roll those two wheels & achieve great things."]),
                ("xing/b04.jpg", "Riders", "Collage of road cyclists in a town and a mountain biker on a trail"),
