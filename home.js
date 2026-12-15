@@ -5,7 +5,7 @@
       nudges the +3 dots a few pixels aside (never far enough to open a gap). The background grid is a fixed image, and
       drawing stops completely whenever the +3 is at rest.
       With reduced motion the field shows a still +3.
-   2. Featured carousel: three slides, auto-advance every 7 s, paused while pointing at the numbers or on keyboard focus. */
+   2. Featured carousel: four slides, auto-advance every 7 s, paused while pointing at the numbers or on keyboard focus. */
 
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;

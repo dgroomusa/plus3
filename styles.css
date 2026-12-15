@@ -250,7 +250,7 @@ html, body { overflow-x: clip; }
 .slides { position: relative; container-type: inline-size; }
 .feature-tabs {
   position: absolute; z-index: 2; left: var(--margin); top: calc(100cqw * 9 / 21); transform: translateY(calc(-100% - 20px));
-  width: min(40cqw, 560px); display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--gutter);
+  width: min(44cqw, 640px); display: grid; grid-template-columns: repeat(4, 1fr); column-gap: var(--gutter);
 }
 .feature-tabs button { all: unset; cursor: pointer; display: grid; gap: 8px; padding: 10px 0; }
 .feature-tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
