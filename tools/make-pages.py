@@ -435,7 +435,7 @@ PROJECTS = [
        facts=[("Discipline", "Book design"), ("Scope", "Cover, layout, typography"), ("Touchpoints", "Print")],
        intro="A book design project: “Good Times Bad Times” is a visually captivating biography of Led Zeppelin, featuring a trove of rare photos, artwork, and memorabilia. With commentary from band members and insiders, the book chronicles the band’s rise to fame and explores the highs and lows of their career, offering a fascinating glimpse into their world. Designed with David Meredith.",
        desc="Good Times Bad Times, a Led Zeppelin book design by +3 with David Meredith: cover, end sheets and spreads.",
-       images=[("led-zeppelin/b05.jpg", "End sheet", "Wall of vintage concert ticket stubs on red"),
+       images=[("led-zeppelin/b05.jpg?v=2", "End sheet", "Wall of vintage concert ticket stubs on red"),
                ("led-zeppelin/b03.jpg", "Cover", "Black book cover reading Good Times Bad Times, with Bad in red"),
                ("led-zeppelin/b04.jpg", "Preface", "Spread with the band’s logotype on black opposite a page of text", "half"),
                ("led-zeppelin/b06.jpg", "Text and image", "Spread with a block of bold text opposite a colour concert photo", "half"),
