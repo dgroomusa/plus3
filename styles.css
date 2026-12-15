@@ -245,6 +245,9 @@ html, body { overflow-x: clip; }
 .field h1 em { font-style: normal; color: var(--accent); }
 .field-services { grid-column: 7 / 10; list-style: none; margin: 0; padding: 0; line-height: 1.9; }
 .field-hint { grid-column: 10 / 13; margin: 0; text-align: right; }
+.field-hint button { all: unset; cursor: pointer; color: var(--ink); }
+.field-hint button:hover { color: var(--accent); }
+.field-hint button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
 /* ---------- Home: featured carousel ---------- */
 .featured { border-top: 1px solid var(--line); padding-top: 20px; padding-bottom: clamp(96px, 12vw, 200px); }
