@@ -929,10 +929,10 @@ PROJECTS = [
          ("flyleaf/type.jpg?v=8", "Darker Grotesque and DM Mono", "Type specimen on black: a dark tone-on-tone Aa beside oversized light green numerals that run off the edge, with the seven weights of Darker Grotesque from Light to Black, its alphabet, and a line of DM Mono", "bleed"),
 
          chapter("Applications"),
-         ("flyleaf/badges.jpg", "Badge", "Front and back of a staff badge on a dark lanyard: the green Flyleaf wordmark, a job title and a portrait on the front, the mark and a QR code on the back", "third"),
+         ("flyleaf/badges.jpg?v=2", "Badge", "Front and back of a staff badge on a dark lanyard: the green Flyleaf wordmark, a job title and a portrait on the front, the mark and a QR code on the back", "third"),
          ("flyleaf/cap.jpg", "Cap", "Charcoal cap with a green Flyleaf wordmark on pale grey", "third"),
          ("flyleaf/outdoor.jpg?v=3", "Outdoor", "Green Flyleaf poster in a bus shelter: the logo over a white rule, the headline This little piggy went to market in large white type, and a giant tone-on-tone leaf mark running off the bottom corner", "third"),
-         ("flyleaf/cards-app.jpg", "Business cards and app", "Front and back of a business card beside two phones showing the app launch screen in a green leaf pattern and a login screen")]),
+         ("flyleaf/cards-app.jpg?v=2", "Business cards and app", "Front and back of a business card beside two phones showing the app launch screen in a green leaf pattern and a login screen")]),
   dict(slug="rocky-mountain-waterfowl", title="Rocky Mountain Waterfowl", client="Rocky Mountain Waterfowl", accent="#c4ac44",
        facts=[("Discipline", "Brand identity"), ("Scope", "Logo, color"), ("Touchpoints", "Badge, apparel")],
        intro="An identity for Rocky Mountain Waterfowl. The mark is a round badge: a duck decoy on the water above a pair of mountain peaks, ringed by the name. It is drawn in a single line weight so it holds up in one color, and it sits on a palette of earth tones, from pale clay and gold to dark greens and slate.",
