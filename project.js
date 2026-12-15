@@ -45,3 +45,8 @@ document.querySelectorAll('.palette-bars i[data-hex]').forEach(function (bar) {
     }, function () {});
   });
 });
+
+// logo stage: clicking a colour chip keeps that colour on
+document.querySelectorAll('.lstage-chips button').forEach(function (chip) {
+  chip.addEventListener('click', function () { chip.closest('.lstage').dataset.pick = chip.dataset.pick; });
+});

@@ -36,7 +36,7 @@ that focus point, and accent (a colour) to tint the labels of its live blocks. T
 import os, re, subprocess, html, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "56"  # bump when styles.css changes so browsers fetch the new copy
+V = "57"  # bump when styles.css changes so browsers fetch the new copy
 
 E = html.escape
 def chapter(label):
@@ -917,11 +917,7 @@ PROJECTS = [
          ("flyleaf/logo-green.jpg", "Logo", "White Flyleaf logo, a leaf-shaped mark beside a rounded wordmark, on green with the line Marketing plans made simple"),
 
          chapter("Logo"),
-         ("flyleaf/logo-white.jpg", "Primary logo", "Flyleaf logo with a green mark and a charcoal wordmark on white", "half"),
-         ("flyleaf/logo-grey.jpg", "Reversed", "White Flyleaf logo on slate grey", "half"),
-         ("flyleaf/mark-grey.jpg", "Mark", "Green leaf-shaped mark on pale grey", "half"),
-         ("flyleaf/mark-green.jpg", "Mark, reversed", "White leaf-shaped mark on green", "half"),
-         ("flyleaf/logo-colors.jpg", "Logo on color", "The white wordmark on five bands of color: red, pale grey, green, teal and slate", "inset"),
+         ("@html", open(os.path.join(ROOT, "tools/flyleaf-logo.html")).read()),
 
          chapter("Color"),
          palette(("Primary", [("#39b54a", 1, "Green")]),
