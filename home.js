@@ -5,7 +5,7 @@
       nudges the +3 dots a few pixels aside (never far enough to open a gap). The background grid is a fixed image, and
       drawing stops completely whenever the +3 is at rest.
       With reduced motion the field shows a still +3.
-   2. Featured carousel: three slides, auto-advance every 7 s, paused on hover/focus. */
+   2. Featured carousel: three slides, auto-advance every 7 s, paused while pointing at the numbers or on keyboard focus. */
 
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -242,7 +242,9 @@
   let current = 0, timer = null, inView = false;
 
   let remaining = DURATION, startedAt = 0;
-  const held = () => featured.matches(':hover, :focus-within');
+  const tablist = document.querySelector('.feature-tabs');
+  // Only pointing at the numbers, or keyboard focus, holds a slide. Hovering the big image does not.
+  const held = () => tablist.matches(':hover') || !!featured.querySelector(':focus-visible');
 
   function show(i, focus) {
     current = (i + slides.length) % slides.length;
@@ -264,7 +266,7 @@
     startedAt = performance.now();
     timer = setTimeout(() => show(current + 1), remaining);
   }
-  // Hover or focus holds the slide where it is: the progress line stops in place and carries on from there afterwards.
+  // Pointing at the numbers, or keyboard focus, holds the slide where it is: the progress line stops in place and carries on from there afterwards.
   function pause() {
     if (timer !== null) { remaining = Math.max(0, remaining - (performance.now() - startedAt)); clearTimeout(timer); timer = null; }
     tabs[current].classList.add('is-paused');
@@ -278,10 +280,11 @@
       if (e.key === 'ArrowLeft') { e.preventDefault(); show(current - 1, true); }
     });
   });
-  featured.addEventListener('mouseenter', pause);
-  featured.addEventListener('mouseleave', () => { if (!featured.matches(':focus-within')) resume(); });
-  featured.addEventListener('focusin', pause);
-  featured.addEventListener('focusout', e => { if (!featured.contains(e.relatedTarget) && !featured.matches(':hover')) resume(); });
+  const settle = () => { if (held()) pause(); else if (timer === null) resume(); };
+  tablist.addEventListener('mouseenter', settle);
+  tablist.addEventListener('mouseleave', settle);
+  featured.addEventListener('focusin', settle);
+  featured.addEventListener('focusout', () => setTimeout(settle, 0));
 
   // Only rotate while the carousel is on screen, so nobody misses the first slide
   new IntersectionObserver(([en]) => {

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=45">
+  <link rel="stylesheet" href="styles.css?v=59">
 </head>
 <body class="home">
   <a class="skip" href="#featured">Skip to featured work</a>
@@ -38,19 +38,19 @@
       </div>
     </section>
 
-    <!-- Featured: three projects rotate every 7 seconds. Hover or focus pauses; the numbers switch slides. -->
+    <!-- Featured: three projects rotate every 7 seconds. Pointing at the numbers or keyboard focus pauses; the numbers switch slides. -->
     <section id="featured" class="featured" aria-roledescription="carousel" aria-label="Featured work">
       <div class="feature-bar row">
         <p class="label"><b>01</b> Featured</p>
+        <a class="label all-link" href="work.html">All work →</a>
+      </div>
+
+      <div class="slides">
         <div class="feature-tabs" role="tablist" aria-label="Featured projects">
           <button role="tab" aria-selected="true" aria-controls="f1" id="t1"><span class="label">01</span><i></i></button>
           <button role="tab" aria-selected="false" aria-controls="f2" id="t2" tabindex="-1"><span class="label">02</span><i></i></button>
           <button role="tab" aria-selected="false" aria-controls="f3" id="t3" tabindex="-1"><span class="label">03</span><i></i></button>
         </div>
-        <a class="label all-link" href="work.html">All work →</a>
-      </div>
-
-      <div class="slides">
         <article class="slide is-active" id="f1" role="tabpanel" aria-labelledby="t1">
           <a href="work/altra.html" class="slide-media" tabindex="-1" aria-hidden="true"><img src="images/work/altra/01.jpg?v=2" alt="" width="2550" height="900"></a>
           <div class="slide-text row">
@@ -111,7 +111,7 @@
     <p class="label"><a href="work.html">All work →</a></p>
   </footer>
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
-  <script src="home.js?v=10"></script>
+  <script src="home.js?v=11"></script>
   <script src="totop.js?v=44"></script>
 </body>
 </html>
