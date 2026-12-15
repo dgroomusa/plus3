@@ -925,7 +925,7 @@ PROJECTS = [
                  ("Neutrals", ["#676c72", "#939598", "#f1f2f2"])),
 
          chapter("Typography"),
-         ("flyleaf/type.jpg?v=6", "Colfax", "Type specimen for Colfax on near-black: a large white Aa beside oversized thin green numerals that run off the edge, with the five weights from Thin to Bold and the alphabet beneath", "bleed"),
+         ("flyleaf/type.jpg?v=7", "Colfax", "Type specimen for Colfax on black: a dark tone-on-tone Aa beside oversized thin green numerals that run off the edge, with the five weights from Thin to Bold and the alphabet beneath", "bleed"),
 
          chapter("Applications"),
          ("flyleaf/badges.jpg", "Badge", "Front and back of a staff badge on a dark lanyard: the green Flyleaf wordmark, a job title and a portrait on the front, the mark and a QR code on the back", "third"),
