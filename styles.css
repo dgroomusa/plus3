@@ -778,3 +778,12 @@ body:has(.totop) .footer .label:last-child { padding-right: 68px; }
 /* Boxes rows start at the text column, each under a hairline, like the Movo app screens */
 .boxes { border-top: 1px solid var(--line); padding-top: clamp(20px, 2.4vw, 40px); }
 @media (min-width: 801px) { .boxes { grid-column: 4 / 13; } .boxes ~ .note.third { grid-column: 4 / span 4; } }
+
+/* FamilySearch photography and illustration: start at the text column, each under a hairline */
+.gallery figure.third:has(img[src*="familysearch/photos-"]), .grid5, .strip:has(img[src*="familysearch/ill-"]) { border-top: 1px solid var(--line); padding-top: clamp(20px, 2.4vw, 40px); }
+@media (min-width: 801px) {
+  .gallery figure.third:has(img[src*="photos-lifestyle-grid"]) { grid-column: 4 / span 3; }
+  .gallery figure.third:has(img[src*="photos-vintage-grid"]) { grid-column: 7 / span 3; }
+  .gallery figure.third:has(img[src*="photos-portraits-grid"]) { grid-column: 10 / span 3; }
+  .grid5, .strip:has(img[src*="familysearch/ill-"]) { grid-column: 4 / 13; }
+}
