@@ -682,3 +682,10 @@ body:has(.totop) .footer .label:last-child { padding-right: 68px; }
 .lightbox button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .lb-nav { display: flex; gap: 8px; flex: none; }
 @media (max-width: 800px) { .lb-stage img { max-height: calc(100dvh - 230px); } .lb-bottom { flex-direction: column-reverse; align-items: stretch; } .lb-nav button { flex: 1; text-align: center; } }
+
+/* Movo: the app flow starts at the text column; the prototype link sits beside the splash screens */
+@media (min-width: 801px) { .gallery figure.wide:has(img[src*="movo/flow"]) { grid-column: 4 / span 8; } }
+.movo-row { grid-column: 1 / 13; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+.gallery .movo-row figure { grid-column: 1 / 13; grid-row: 1; }
+.movo-row .note { grid-column: 9 / 13; grid-row: 1; align-self: start; }
+@media (max-width: 800px) { .movo-row .note { grid-column: 1 / 13; grid-row: 2; margin-top: 40px; } }
