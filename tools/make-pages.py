@@ -36,7 +36,7 @@ that focus point, and accent (a colour) to tint the labels of its live blocks. T
 import os, re, subprocess, html, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "71"  # bump when styles.css changes so browsers fetch the new copy
+V = "72"  # bump when styles.css changes so browsers fetch the new copy
 
 E = html.escape
 def chapter(label):
@@ -834,14 +834,14 @@ PROJECTS = [
          ("movo/flow.png?v=2", "App flow", "Flow diagram of the app from welcome through taste check to trips and the day plan", "wide"),
          ("@fig", '''      <div class="movo-row">
         <figure>
-          <img src="../images/work/movo/screens-splash.png" alt="Three splash screens: the movo mark on orange, then on stripes of pink, gold, cream and olive" width="3424" height="822" loading="lazy">
+          <img src="../images/work/movo/screens-splash.png?v=2" alt="Three splash screens: the movo mark on orange, then on stripes of pink, gold, cream and olive" width="3368" height="822" loading="lazy">
           <figcaption class="label"><b>{n}</b> Splash</figcaption>
         </figure>
         <div class="note"><span class="label">See it live</span><p><a href="https://dgroomusa.github.io/movo/movo-prototype.html">The app prototype →</a></p></div>
       </div>'''),
-         ("movo/screens-dark.png?v=2", "Onboarding, dark", "Five onboarding screens in dark mode: a welcome, then a quick taste check", "inset"),
-         ("movo/screens-light-1.png?v=2", "Planning, light", "Six planning screens in light mode", "inset"),
-         ("movo/screens-light-2.png?v=2", "The trip, light", "Five trip screens in light mode", "inset"),
+         ("movo/screens-dark.png?v=3", "Onboarding, dark", "Five onboarding screens in dark mode: a welcome, then a quick taste check", "inset"),
+         ("movo/screens-light-1.png?v=3", "Planning, light", "Six planning screens in light mode", "inset"),
+         ("movo/screens-light-2.png?v=3", "The trip, light", "Five trip screens in light mode", "inset"),
          chapter("Brand flip"),
          ("@html", '''      <figure><video class="movo-video" src="../images/work/movo/brand-flip.mp4" poster="../images/work/movo/brand-flip-poster.jpg" controls muted loop playsinline preload="none"></video><figcaption class="label">The whole brand, one slide a second</figcaption></figure>'''),
        ]),

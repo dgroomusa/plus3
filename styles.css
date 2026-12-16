@@ -689,3 +689,10 @@ body:has(.totop) .footer .label:last-child { padding-right: 68px; }
 .gallery .movo-row figure { grid-column: 1 / 13; grid-row: 1; }
 .movo-row .note { grid-column: 9 / 13; grid-row: 1; align-self: start; }
 @media (max-width: 800px) { .movo-row .note { grid-column: 1 / 13; grid-row: 2; margin-top: 40px; } }
+
+/* Movo: the screen rows start at the text column with the app flow, each under a hairline */
+.gallery figure.wide:has(img[src*="movo/flow"]), .gallery figure:has(img[src*="movo/screens-"]) { border-top: 1px solid var(--line); padding-top: clamp(20px, 2.4vw, 40px); }
+@media (min-width: 801px) {
+  .gallery figure:has(img[src*="movo/screens-"]) { grid-column: 4 / 13; }
+  .movo-row .note { grid-column: 10 / 13; }
+}
