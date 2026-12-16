@@ -36,7 +36,7 @@ that focus point, and accent (a colour) to tint the labels of its live blocks. T
 import os, re, subprocess, html, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "67"  # bump when styles.css changes so browsers fetch the new copy
+V = "69"  # bump when styles.css changes so browsers fetch the new copy
 
 E = html.escape
 def chapter(label):
@@ -76,6 +76,20 @@ def palette(*rows):
 def mark(background, first, second, label):
     """A colour tile for mosaic(): two small squares meeting at a corner, which take turns to light up."""
     return f'<div class="mark" role="img" aria-label="{E(label)}" style="background:{background}"><i style="background:{first}"></i><i style="background:{second}"></i></div>'
+def strip(label, *items):
+    """A row of small pictures that scrolls sideways; each opens large in a pop-up viewer (project.js).
+    Each item is (file without extension, alt): it needs file.jpg, the large picture, and file-t.jpg, a thumbnail 360 px tall."""
+    lis = []
+    for f, alt in items:
+        w, h = size(os.path.join(ROOT, "images/work", f + ".jpg"))
+        tw, th = size(os.path.join(ROOT, "images/work", f + "-t.jpg"))
+        lis.append(f'<li><button type="button" data-full="../images/work/{f}.jpg" data-w="{w}" data-h="{h}" data-alt="{E(alt)}" aria-label="Enlarge: {E(alt)}"><img src="../images/work/{f}-t.jpg" alt="" width="{tw}" height="{th}" loading="lazy"></button></li>')
+    return ("@html", f'''      <div class="strip" data-lightbox>
+        <ul>
+          ''' + "\n          ".join(lis) + f'''
+        </ul>
+        <p class="label">{E(label)}</p>
+      </div>''')
 def mosaic(*tiles):
     """A tight grid of square tiles, four across, shown in a new order on every visit (project.js).
     Each tile is (file, alt) with an optional third item: "wide" for a tile two squares wide (give it
@@ -786,6 +800,21 @@ PROJECTS = [
          ("movo/photo-09.jpg", "", "Two people in orange suits with orange cases and a pale blue scooter", "third"),
          ("movo/photo-11.jpg", "", "Three travelers in coats with cases and a cat before a blue door", "third"),
          ("movo/photo-15.jpg", "", "Two travelers with orange backpacks facing orange and blue doors", "third"),
+         strip("More imagery · select one to enlarge",
+               ("movo/more-01", "A man in an orange suit and a woman in a spotted dress with a suitcase, against a teal wall of orange fish"),
+               ("movo/more-02", "A couple in yellow and tweed with green luggage and a dog before Big Ben"),
+               ("movo/more-03", "A traveler with an orange backpack facing a grand pale building across a pool"),
+               ("movo/more-04", "Two figures in dark coats with suitcases between tall hedges"),
+               ("movo/more-05", "A girl with a backpack standing between tall hedges"),
+               ("movo/more-06", "A woman in a yellow coat holding a green suitcase on a garden path"),
+               ("movo/more-07", "A traveler with a cream suitcase at a pink hotel desk marked Tokyo"),
+               ("movo/more-08", "A couple in black, each holding a green suitcase, by the sea"),
+               ("movo/more-09", "A couple in yellow and orange with stacked luggage before pastel apartment blocks"),
+               ("movo/more-10", "A woman in a gold patterned coat beside an orange trunk, against a green wall of fish"),
+               ("movo/more-11", "Three travelers sitting on a curb with luggage, facing two teal buses"),
+               ("movo/more-12", "Two travelers with pink backpacks on pink scooters against a blue sky"),
+               ("movo/more-13", "Two travelers in yellow with red cases before a door painted as a yellow fish"),
+               ("movo/more-14", "A couple in yellow and green coats with luggage and a large frog on a city street")),
 
          chapter("Supergraphics"),
          ("@html", '''      <figure class="half"><canvas class="movo-sg" data-kind="dots" role="img" aria-label="Animated field of dots in the brand colors that swell near the pointer"></canvas><figcaption class="label">Dots · move over it, click for a bloom</figcaption></figure>
