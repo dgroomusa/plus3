@@ -875,7 +875,7 @@ PROJECTS = [
        ]),
   dict(slug="ngentix", title="Ngentix", client="Ngentix", accent="#00b26e",
        facts=[("Discipline", "Brand identity"), ("Scope", "Visual identity"), ("Touchpoints", "Logo, color, type, icons, website")],
-       intro="The OS for Next-Gen Enterprises. Building the Agentic Enterprise: the unified platform for autonomous business execution. Ngentix is a comprehensive platform for building, deploying, and managing multi-agent systems.\n\nFeaturing a modular, scalable architecture for autonomous agents that can communicate, learn, collaborate, and accomplish complex tasks. Designed for flexibility, security, and extensibility, Ngentix supports diverse domains, including task automation, distributed problem-solving, and autonomous operations.",
+       intro="Building the Agentic Enterprise: the unified platform for autonomous business execution. Ngentix is a comprehensive platform for building, deploying, and managing multi-agent systems.\n\nFeaturing a modular, scalable architecture for autonomous agents that can communicate, learn, collaborate, and accomplish complex tasks. Designed for flexibility, security, and extensibility, Ngentix supports diverse domains, including task automation, distributed problem-solving, and autonomous operations.",
        desc="Ngentix brand identity by +3: logo, color, typography and iconography for a multi-agent software platform.",
        images=[
          ("ngentix/tagline.jpg", "Tagline", "The OS for Next-Gen Enterprises, in white on green"),
