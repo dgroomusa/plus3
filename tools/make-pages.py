@@ -232,7 +232,10 @@ PROJECTS = [
 
                chapter("Icons"),
                ("familysearch/icons-story-row.jpg", "Story icons", "Twenty-four flat color icons in three rows"),
-               ("familysearch/icons-function-row.jpg", "Function icons", "117 white line icons for interface use, in six rows"),
+               ("@fig", '''      <figure>
+        <picture><source media="(max-width: 800px)" srcset="../images/work/familysearch/icons-function-phone.jpg" width="1200" height="1733"><img src="../images/work/familysearch/icons-function-row.jpg" alt="117 white line icons for interface use" width="2400" height="900" loading="lazy"></picture>
+        <figcaption class="label"><b>{n}</b> Function icons</figcaption>
+      </figure>'''),
 
                chapter("Shapes"),
                ("familysearch/shapes-sets-row.jpg", "Opaque, outline, transparent", "The shape library three times: solid green, thin outline and transparent gold"),
