@@ -36,7 +36,7 @@ that focus point, and accent (a colour) to tint the labels of its live blocks. T
 import os, re, subprocess, html, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "90"  # bump when styles.css changes so browsers fetch the new copy
+V = "91"  # bump when styles.css changes so browsers fetch the new copy
 
 E = html.escape
 def chapter(label):
@@ -203,8 +203,8 @@ PROJECTS = [
                ("familysearch/photos-portraits-row.jpg", "Portraits", "Eight people on pastel backgrounds, each holding an old family photo"),
 
                chapter("Textures"),
-               ("familysearch/g27.jpg?v=2", "Cultural and historical", "Textile and pattern textures from different cultures", "half"),
-               ("familysearch/g28.jpg?v=2", "Graphic", "Tree rings, brush strokes, red layers and a dotted world map", "half"),
+               ("familysearch/textures-cultural-row.jpg", "Cultural and historical", "Textile textures from different cultures: a block-printed floral, Kuba cloth, gold dragon brocade, Pacific tapa, indigo resist dye and a wall of cassette tapes"),
+               ("familysearch/textures-graphic-row.jpg", "Graphic", "Graphic textures: tree rings, red and green dot painting, a dotted world map and green brush strokes"),
 
                chapter("Illustration"),
                ("@html", '''      <ul class="grid5"><li><img src="../images/work/familysearch/ill-01.jpg?v=4" alt="A woman planting a young tree" width="900" height="900" loading="lazy"></li><li><img src="../images/work/familysearch/ill-03.jpg?v=4" alt="A mother lifting a baby" width="900" height="900" loading="lazy"></li><li><img src="../images/work/familysearch/ill-12.jpg?v=4" alt="Three generations embracing" width="900" height="900" loading="lazy"></li><li><img src="../images/work/familysearch/ill-13.jpg?v=4" alt="A man studying a record with a magnifying glass" width="900" height="900" loading="lazy"></li><li><img src="../images/work/familysearch/ill-16.jpg?v=4" alt="A woman holding up an old framed portrait" width="900" height="900" loading="lazy"></li><li><img src="../images/work/familysearch/ill-21.jpg?v=4" alt="A newly married couple" width="900" height="900" loading="lazy"></li><li><img src="../images/work/familysearch/ill-26.jpg?v=4" alt="A family arriving by train" width="900" height="900" loading="lazy"></li><li><img src="../images/work/familysearch/ill-30.jpg?v=4" alt="Dancers in traditional dress" width="900" height="900" loading="lazy"></li><li><img src="../images/work/familysearch/ill-31.jpg?v=4" alt="A family before a temple" width="900" height="900" loading="lazy"></li><li><img src="../images/work/familysearch/ill-33.jpg?v=4" alt="A family searching under a sofa" width="900" height="900" loading="lazy"></li></ul>'''),
