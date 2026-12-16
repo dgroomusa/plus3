@@ -259,7 +259,8 @@ html, body { overflow-x: clip; }
 .feature-bar { align-items: center; margin-bottom: 20px; }
 .feature-bar > .label:first-child { grid-column: 1 / 4; margin: 0; }
 /* the slide numbers and progress lines sit over the bottom left of the image */
-.slides { position: relative; container-type: inline-size; }
+.slides { position: relative; container-type: inline-size; touch-action: pan-y; } /* sideways swipes change the slide; up and down still scrolls */
+.slide-media img { -webkit-user-drag: none; user-select: none; }
 .feature-tabs {
   position: absolute; z-index: 2; left: var(--margin); top: calc(100cqw * 9 / 21); transform: translateY(calc(-100% - 20px));
   width: min(40cqw, 560px); display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--gutter);
@@ -304,7 +305,7 @@ html, body { overflow-x: clip; }
 @media (max-width: 800px) {
   .field h1 { grid-column: 1 / 13; margin-bottom: 20px; }
   .field-services { grid-column: 1 / 13; }
-  .field-hint { display: none; }
+  .field-hint { grid-column: 1 / 13; text-align: left; margin-top: 16px; }
   .feature-bar > .label:first-child { grid-column: 1 / 7; }
   .all-link { grid-column: 7 / 13; }
   .feature-tabs { top: calc(100cqw * 3 / 4); width: auto; right: var(--margin); transform: translateY(calc(-100% - 8px)); }

@@ -11,7 +11,8 @@
       Three layers, to keep it steady: the background grid is an ordinary picture set as the hero's CSS
       background; the animated canvas covers only the area the +3 needs; the stray dot is its own small
       element. In the grid animation drawing stops completely whenever the +3 is at rest.
-      With reduced motion the field shows a still +3 and no stray dot.
+      On a phone a tap does what a click does, and the dots keep their bulge for a moment after the finger lifts.
+      With reduced motion the field shows a still +3 and no stray dot; a tap or click still counts the number, with no movement.
       hero-lab.html is the tryout page this came from.
    2. Featured carousel: three slides, auto-advance every 7 s, paused while pointing at the numbers or on keyboard focus. */
 
@@ -169,13 +170,12 @@
   const nextMode = (ox, oy) => setMode(MODES[(MODES.indexOf(mode) + 1) % MODES.length], ox, oy);
 
   function countUp(delay) {
-    if (reduce) return;
     setDigit(0);
     count.next = performance.now() + delay;
   }
   function setDigit(n) {
     const prev = count.digit; count.digit = n;
-    if (prev === n) return;
+    if (prev === n || reduce) return;
     // dots that switch on or off get a small kick, so each number lands with a little burst
     for (const d of glyph) {
       if (d.plus) continue;
@@ -280,9 +280,9 @@
     if (busy) requestAnimationFrame(loop);
     else running = false; // everything is at rest: stop drawing until something happens
   }
-  function start() { if (reduce || !visible || document.hidden || !built) return; roam(); if (running) return; running = true; requestAnimationFrame(loop); }
+  function start() { if (!visible || document.hidden || !built) return; roam(); if (running) return; running = true; requestAnimationFrame(loop); }
   function stop() { running = false; roaming = false; }
-  function wake() { if (reduce) draw(performance.now()); else start(); }
+  function wake() { start(); }
 
   /* The stray dot is its own small element, moved with a transform, so it costs almost nothing to keep
      wandering while the +3 is at rest. A slow wander that shies away from the pointer, but not fast enough to escape. */
@@ -306,20 +306,27 @@
   }
 
   const local = e => { const r = field.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
-  const nearStray = (p, touch) => stray.a > 0.5 && Math.hypot(p.x - stray.x, p.y - stray.y) < (touch ? 44 : 30);
+  const nearStray = (p, touch) => !reduce && stray.a > 0.5 && Math.hypot(p.x - stray.x, p.y - stray.y) < (touch ? 52 : 30);
   const caught = (x, y) => { stray.hideUntil = performance.now() + 1100; stray.a = 0; strayEl.style.opacity = 0; setTimeout(() => { stray.seed += 7 + Math.random() * 20; }, 400); nextMode(x, y); };
+  let lingerTimer = 0; // on a phone the bulge under the finger stays a moment after it lifts
+  const letGo = () => { pointer.active = false; wake(); };
   field.addEventListener('pointermove', e => {
+    if (reduce) return;
     const p = local(e); pointer.x = p.x; pointer.y = p.y; pointer.active = true;
     field.style.cursor = nearStray(p) ? 'pointer' : '';
     wake();
   });
-  field.addEventListener('pointerleave', () => { pointer.active = false; wake(); });
-  field.addEventListener('pointerup', e => { if (e.pointerType === 'touch') { pointer.active = false; wake(); } });
+  field.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') letGo(); });
+  field.addEventListener('pointercancel', letGo); // the page started to scroll
+  field.addEventListener('pointerup', e => { if (e.pointerType === 'touch') { clearTimeout(lingerTimer); lingerTimer = setTimeout(letGo, 450); } });
   field.addEventListener('pointerdown', e => {
-    if (reduce || e.target.closest('a, button')) return;
+    if (e.target.closest('a, button')) return;
+    if (reduce) { countUp(STEP_MS); wake(); return; } // reduced motion: the number counts, nothing moves
+    const touch = e.pointerType === 'touch';
+    clearTimeout(lingerTimer);
     const p = local(e); pointer.x = p.x; pointer.y = p.y; pointer.active = true;
-    if (nearStray(p, e.pointerType === 'touch')) { caught(p.x, p.y); return; }
-    ripples.push({ x: p.x, y: p.y, r: 0, power: 2.2 });
+    if (nearStray(p, touch)) { caught(p.x, p.y); return; }
+    ripples.push({ x: p.x, y: p.y, r: 0, power: touch ? 3.2 : 2.2 });
     countUp(STEP_MS); // count 0 → 3 again
     if (mode === 'swarm') swarmT0 = performance.now() - 3200; // and pull a loose swarm together
     wake();
@@ -330,7 +337,13 @@
   new IntersectionObserver(([en]) => { visible = en.isIntersecting; visible ? start() : stop(); }).observe(field);
   document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
   let resizeTimer;
-  addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(build, 150); });
+  // Phones fire resize whenever the address bar slides in or out; only rebuild when the hero really changed size.
+  addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => { const r = field.getBoundingClientRect(); if (Math.round(r.width) !== W || Math.round(r.height) !== H) build(); }, 150);
+  });
+  // touch screens: say "tap"
+  if (swap && matchMedia('(hover: none)').matches) { swap.textContent = 'Tap the yellow dot'; const tail = document.getElementById('hint-tail'); if (tail) tail.textContent = ' · Tap to count'; }
 
   window.__hero = { get state() { return { mode, running, glyph: glyph.length, digit: count.digit, stray: { x: Math.round(stray.x), y: Math.round(stray.y), a: +stray.a.toFixed(2) } }; } };
 
@@ -390,6 +403,19 @@
   tablist.addEventListener('mouseleave', settle);
   featured.addEventListener('focusin', settle);
   featured.addEventListener('focusout', () => setTimeout(settle, 0));
+
+  // Swipe sideways on the slides (finger, pen or a mouse drag) for the next or previous one.
+  const deck = document.querySelector('.slides');
+  let sx = null, sy = 0, swiped = false;
+  deck.addEventListener('pointerdown', e => { if (e.target.closest('.feature-tabs')) return; sx = e.clientX; sy = e.clientY; swiped = false; });
+  deck.addEventListener('pointerup', e => {
+    if (sx === null) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) { swiped = true; show(current + (dx < 0 ? 1 : -1)); }
+  });
+  deck.addEventListener('pointercancel', () => { sx = null; });
+  deck.addEventListener('click', e => { if (swiped) { e.preventDefault(); swiped = false; } }, true); // a swipe is not a tap on the link
+  deck.addEventListener('dragstart', e => e.preventDefault());
 
   // Only rotate while the carousel is on screen, so nobody misses the first slide
   new IntersectionObserver(([en]) => {
