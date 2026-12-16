@@ -36,7 +36,7 @@ that focus point, and accent (a colour) to tint the labels of its live blocks. T
 import os, re, subprocess, html, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "89"  # bump when styles.css changes so browsers fetch the new copy
+V = "90"  # bump when styles.css changes so browsers fetch the new copy
 
 E = html.escape
 def chapter(label):
@@ -198,9 +198,9 @@ PROJECTS = [
                ("@html", open(os.path.join(ROOT, "tools/fs-type.html")).read().rstrip()),
 
                ("@html", '''      <div class="statement small"><span class="label">Photography</span><p>Lifestyle, vintage and portraits. Real people, warm light, nothing staged.</p></div>'''),
-               ("familysearch/photos-lifestyle-grid.jpg?v=2", "Lifestyle", "Six color photos of families together, one large, looking at records, phones and old photos", "third"),
-               ("familysearch/photos-vintage-grid.jpg?v=2", "Vintage", "Six historic photos: a wedding, school portraits and an early motor car, in mixed sizes", "third"),
-               ("familysearch/photos-portraits-grid.jpg?v=2", "Portraits", "Seven people on pastel backgrounds holding old family photos, one large", "third"),
+               ("familysearch/photos-lifestyle-row.jpg", "Lifestyle", "Color photos of families together: women in bright wraps, a girl holding two old portraits, children at a family tree screen, and families sharing photos and phones"),
+               ("familysearch/photos-vintage-row.jpg", "Vintage", "Historic photos: a freckled boy, a couple in an early motor car, a 1970s wedding, a young woman's portrait, a graduate and a woman in a hat"),
+               ("familysearch/photos-portraits-row.jpg", "Portraits", "Eight people on pastel backgrounds, each holding an old family photo"),
 
                chapter("Textures"),
                ("familysearch/g27.jpg?v=2", "Cultural and historical", "Textile and pattern textures from different cultures", "half"),
