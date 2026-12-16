@@ -36,7 +36,7 @@ that focus point, and accent (a colour) to tint the labels of its live blocks. T
 import os, re, subprocess, html, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "72"  # bump when styles.css changes so browsers fetch the new copy
+V = "86"  # bump when styles.css changes so browsers fetch the new copy
 
 E = html.escape
 def chapter(label):
@@ -83,13 +83,39 @@ def strip(label, *items):
     for f, alt in items:
         w, h = size(os.path.join(ROOT, "images/work", f + ".jpg"))
         tw, th = size(os.path.join(ROOT, "images/work", f + "-t.jpg"))
-        lis.append(f'<li><button type="button" data-full="../images/work/{f}.jpg" data-w="{w}" data-h="{h}" data-alt="{E(alt)}" aria-label="Enlarge: {E(alt)}"><img src="../images/work/{f}-t.jpg" alt="" width="{tw}" height="{th}" loading="lazy"></button></li>')
+        vf = int(os.path.getmtime(os.path.join(ROOT, "images/work", f + ".jpg"))); vt = int(os.path.getmtime(os.path.join(ROOT, "images/work", f + "-t.jpg")))
+        lis.append(f'<li><button type="button" data-full="../images/work/{f}.jpg?v={vf}" data-w="{w}" data-h="{h}" data-alt="{E(alt)}" aria-label="Enlarge: {E(alt)}"><img src="../images/work/{f}-t.jpg?v={vt}" alt="" width="{tw}" height="{th}" loading="lazy"></button></li>')
     return ("@html", f'''      <div class="strip" data-lightbox>
         <ul>
           ''' + "\n          ".join(lis) + f'''
         </ul>
         <p class="label">{E(label)}</p>
       </div>''')
+def boxes(label, n, items):
+    """A row of examples, each set inside a pale box with an even margin. n is the number per row on wide screens."""
+    cells = []
+    for f, alt in items:
+        w, h = size(os.path.join(ROOT, "images/work", f.split("?")[0]))
+        cells.append(f'<li><img src="../images/work/{f}" alt="{E(alt)}" width="{w}" height="{h}" loading="lazy"></li>')
+    return ("@html", f'      <div class="boxes"><ul style="--n:{n}">' + "".join(cells) + f'</ul><p class="label">{E(label)}</p></div>')
+
+def wall(*groups):
+    """A fluid collage of examples, bucketed by type. Each group is (label, [row, ...]); each row is
+    (width %, offset %, [(file, alt), ...]). Pictures in a row share one height and fill the row's width,
+    so a row reads as one justified line; rows sit at different widths and offsets for a loose Swiss rhythm.
+    project.js shuffles the order inside each row on every visit."""
+    out = []
+    for label, rows in groups:
+        rs = []
+        for width, offset, items in rows:
+            cells = []
+            for f, alt in items:
+                w, h = size(os.path.join(ROOT, "images/work", f.split("?")[0]))
+                ar = round(w / h, 4)
+                cells.append(f'<div class="aw-cell" style="--ar:{ar}"><img src="../images/work/{f}" alt="{E(alt)}" width="{w}" height="{h}" loading="lazy"></div>')
+            rs.append(f'<div class="aw-row" data-mix style="--w:{width}%; --o:{offset}%">' + "".join(cells) + '</div>')
+        out.append(f'<div class="aw-group"><p class="label aw-label">{E(label)}</p>' + "".join(rs) + '</div>')
+    return ("@html", '      <div class="appwall">\n        ' + "\n        ".join(out) + '\n      </div>')
 def mosaic(*tiles):
     """A tight grid of square tiles, four across, shown in a new order on every visit (project.js).
     Each tile is (file, alt) with an optional third item: "wide" for a tile two squares wide (give it
@@ -138,6 +164,87 @@ def size(path):
     return nums[0], nums[1]
 
 PROJECTS = [
+  dict(slug="familysearch", title="FamilySearch", client="FamilySearch", accent="#6fb35f",
+       facts=[("Discipline", "Brand identity"), ("Scope", "Brand standards, website"), ("Touchpoints", "Logo, color, type, photography, illustration, icons, web, social, email, ads")],
+       intro="A refreshed brand system for FamilySearch, built to strengthen family connections. One green, a tree of mosaic frames, and a flexible way of combining photographs, records, textures and type.",
+       desc="FamilySearch brand system by +3: logo, color, typography, photography, illustration, icons, the Mosaic System and brand applications.",
+       images=[("familysearch/g01.jpg?v=9", "Brand system", "The line Strengthening family connections, past, present and future, in white, centered on FamilySearch green"),
+
+               chapter("Brand"),
+               ("@html", '''      <div class="statement small"><span class="label">Brand attributes</span><p>Authentic, inspiring, joyful and trusted.</p></div>'''),
+
+               chapter("Logo"),
+               ("@html", '''      <div class="logo-row">
+        <div class="lr-logo"><img src="../images/work/familysearch/logo-full.jpg?v=7" alt="FamilySearch logo in white, and below it the logo measured into mosaic tree and logotype, the seven-frame tree, the six-frame tree crossed out, and the logotype alone" width="1600" height="1000" loading="lazy"></div>
+        <div><img src="../images/work/familysearch/tree-light.jpg?v=4" alt="The mosaic tree in green on light" width="1200" height="500" loading="lazy"></div>
+        <div><img src="../images/work/familysearch/tree-dark.jpg?v=4" alt="The mosaic tree in light green on dark" width="1200" height="500" loading="lazy"></div>
+        <div><img src="../images/work/familysearch/tree-green.jpg?v=4" alt="The mosaic tree in white on green" width="1200" height="500" loading="lazy"></div>
+        <p class="lr-cap label"><b>Logo</b> Full logo and its parts, and the tree on light, dark and green</p>
+      </div>'''),
+
+               chapter("Color"),
+               palette(("Primary", [("#4f8e40", 5, "Green 4"), ("#313332", 2, "Neutral 2")]),
+                       ("Greens", ["#23372c", "#2a5834", "#2b7036", "#4f8e40", "#83af1d", "#a5c64a", "#c6d64e", "#cfe295", "#deeeb6", "#edf9d7"]),
+                       ("Neutrals", ["#000000", "#202322", "#313332", "#545452", "#6a6a68", "#7f7f7c", "#a8a7a3", "#d1cfc9", "#dddbd3", "#e7e6df", "#edede7", "#f2f3ef", "#f9f9f7", "#ffffff", "#a69f88"]),
+                       ("Gold", ["#603f00", "#ae841e", "#e4b62a", "#edd56e", "#f3f0d2"]),
+                       ("Teal", ["#22505c", "#018293", "#52b6c3", "#87dbdf", "#cef6f4"]),
+                       ("Blue", ["#1e4788", "#3a85df", "#56b8fa", "#8bd5ff", "#c9f0ff"]),
+                       ("Orange", ["#8a2a2b", "#e7503e", "#ff7a59", "#ffae75", "#ffecdb"]),
+                       ("Red", ["#871f42", "#ca3a59", "#fc4a65", "#f2acb8", "#fedadb"]),
+                       ("Purple", ["#563d83", "#8466b5", "#a58ace", "#c7ace6", "#efe2ff"]),
+                       ("Skin tones", ["#4f361b", "#674221", "#744f33", "#a67346", "#c58e5f", "#deac80", "#ebc6a2", "#f5dabc", "#faf1e7"])),
+
+               chapter("Typography"),
+               ("@html", open(os.path.join(ROOT, "tools/fs-type.html")).read().rstrip()),
+
+               ("@html", '''      <div class="statement small"><span class="label">Photography</span><p>Lifestyle, vintage and portraits. Real people, warm light, nothing staged.</p></div>'''),
+               ("familysearch/photos-lifestyle-grid.jpg?v=2", "Lifestyle", "Six color photos of families together, one large, looking at records, phones and old photos", "third"),
+               ("familysearch/photos-vintage-grid.jpg?v=2", "Vintage", "Six historic photos: a wedding, school portraits and an early motor car, in mixed sizes", "third"),
+               ("familysearch/photos-portraits-grid.jpg?v=2", "Portraits", "Seven people on pastel backgrounds holding old family photos, one large", "third"),
+
+               chapter("Textures"),
+               ("familysearch/g27.jpg?v=2", "Cultural and historical", "Textile and pattern textures from different cultures", "half"),
+               ("familysearch/g28.jpg?v=2", "Graphic", "Tree rings, brush strokes, red layers and a dotted world map", "half"),
+
+               chapter("Illustration"),
+               ("@html", '''      <ul class="grid5"><li><img src="../images/work/familysearch/ill-01.jpg?v=4" alt="A woman planting a young tree" width="900" height="900" loading="lazy"></li><li><img src="../images/work/familysearch/ill-03.jpg?v=4" alt="A mother lifting a baby" width="900" height="900" loading="lazy"></li><li><img src="../images/work/familysearch/ill-12.jpg?v=4" alt="Three generations embracing" width="900" height="900" loading="lazy"></li><li><img src="../images/work/familysearch/ill-13.jpg?v=4" alt="A man studying a record with a magnifying glass" width="900" height="900" loading="lazy"></li><li><img src="../images/work/familysearch/ill-16.jpg?v=4" alt="A woman holding up an old framed portrait" width="900" height="900" loading="lazy"></li><li><img src="../images/work/familysearch/ill-21.jpg?v=4" alt="A newly married couple" width="900" height="900" loading="lazy"></li><li><img src="../images/work/familysearch/ill-26.jpg?v=4" alt="A family arriving by train" width="900" height="900" loading="lazy"></li><li><img src="../images/work/familysearch/ill-30.jpg?v=4" alt="Dancers in traditional dress" width="900" height="900" loading="lazy"></li><li><img src="../images/work/familysearch/ill-31.jpg?v=4" alt="A family before a temple" width="900" height="900" loading="lazy"></li><li><img src="../images/work/familysearch/ill-33.jpg?v=4" alt="A family searching under a sofa" width="900" height="900" loading="lazy"></li></ul>'''),
+               strip("More scenes · select one to enlarge",
+                     ("familysearch/ill-02", "A young woman opening a box of keepsakes"),
+                     ("familysearch/ill-04", "Two people sharing a laptop"),
+                     ("familysearch/ill-05", "A volunteer serving food"),
+                     ("familysearch/ill-06", "Two family members at a calendar"),
+                     ("familysearch/ill-07", "Two people placing flowers at a gravestone"),
+                     ("familysearch/ill-09", "Two people at the start of a path"),
+                     ("familysearch/ill-10", "A person reading old papers"),
+                     ("familysearch/ill-11", "An archivist among books and documents"),
+                     ("familysearch/ill-14", "A woman researching with a magnifying glass"),
+                     ("familysearch/ill-15", "Three generations looking into the distance"),
+                     ("familysearch/ill-17", "A grandparent and grandchild looking through old photos"),
+                     ("familysearch/ill-18", "A couple before a framed soldier's portrait"),
+                     ("familysearch/ill-19", "A First World War soldier reading a letter"),
+                     ("familysearch/ill-20", "A wedding party"),
+                     ("familysearch/ill-22", "Family members at a household shrine"),
+                     ("familysearch/ill-24", "A family with luggage and documents, setting out"),
+                     ("familysearch/ill-27", "A family flying a kite"),
+                     ("familysearch/ill-28", "A family cooking together"),
+                     ("familysearch/ill-29", "Neighbors working in a yard"),
+                     ("familysearch/ill-32", "A person at a computer with a chat window")),
+
+               chapter("Icons"),
+               ("familysearch/g31.jpg?v=6", "Story icons", "Twenty-four small color icons", "half"),
+               ("familysearch/g32.jpg?v=6", "Function icons", "Grid of black line icons for interface use", "half"),
+
+               chapter("Shapes"),
+               ("familysearch/g33.jpg?v=4", "Opaque, outline, transparent", "The shape library in three treatments", "half"),
+               ("familysearch/g34.jpg?v=5", "Hand-drawn", "Hand-drawn arrows, circles, underlines and marks", "half"),
+
+               chapter("Mosaic System"),
+               ("@html", '''      <div class="statement set mosaic-set"><span class="label">Three ways to compose</span><div class="statement-cells"><p><span class="label">01</span>Shape. Organic shapes that float together.</p><p><span class="label">02</span>Layer. Overlapping, sometimes transparent pieces.</p><p><span class="label">03</span>Grid. Pure rectangles, more structured.</p><img src="../images/work/familysearch/g36.jpg?v=2" alt="A historic photo cut into a scalloped shape with a green sunburst" loading="lazy"><img src="../images/work/familysearch/g37.jpg?v=2" alt="A woman with a phone layered over an orange historic record" loading="lazy"><img src="../images/work/familysearch/g38.jpg?v=2" alt="A photo, a texture and a green message panel set in a grid" loading="lazy"></div></div>'''),
+
+               chapter("Applications"),
+               boxes("Social posts", 6, [("familysearch/social-1.jpg", "Black and white photo of a woman eating on a doorstep"), ("familysearch/social-2.jpg", "New Record Spotlight post"), ("familysearch/social-3.jpg", "Post asking Are you related to Theodore Roosevelt?"), ("familysearch/social-4.jpg", "A beginners’ guide to record hints"), ("familysearch/social-5.jpg", "Quote post with a smiling woman in a green flower shape"), ("familysearch/social-6.jpg", "Black and white photo of a family wading in the sea")]),
+               boxes("Presentations", 4, [("familysearch/slide-1.jpg", "Title slide with a family looking at photos"), ("familysearch/slide-2.jpg", "Quotation slide with a portrait in a circle"), ("familysearch/slide-4.jpg", "Slide reading 200M on green"), ("familysearch/slide-6.jpg", "Chart slide rising to 2030")]),
+               ("@html", '''      <div class="note third"><span class="label">See it live</span><p><a href="https://beta.familysearch.org/en/frontier/prototype/dgroomusa/fshome">The website prototype →</a></p></div>''')]),
   dict(slug="micro-focus", title="Micro Focus Brand Identity", client="Micro Focus",
        facts=[("Discipline", "Brand identity"), ("Scope", "Branding, graphic design, UI/UX"), ("Touchpoints", "Logo, color, type, icons, product")],
        intro="Developed the brand identity for Micro Focus including the visual and messaging elements. Micro Focus, recently acquired by OpenText, is an innovative software company that specializes in helping organizations maximize the value of their IT investments. We provide cutting-edge technology solutions and unparalleled expertise to drive business success.",
