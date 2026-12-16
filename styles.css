@@ -784,3 +784,8 @@ body:has(.totop) .footer .label:last-child { padding-right: 68px; }
 @media (min-width: 801px) {
   .gallery figure:has(img[src*="familysearch/photos-"]), .gallery figure:has(img[src*="familysearch/textures-"]), .gallery figure:has(img[src*="familysearch/icons-"]), .gallery figure:has(img[src*="familysearch/shapes-"]), .grid5, .strip:has(img[src*="familysearch/ill-"]) { grid-column: 4 / 13; }
 }
+
+/* FamilySearch rows never run edge to edge, and the first row under a section heading needs no second line */
+.gallery figure.bleed:has(img[src*="familysearch/photos-"]), .gallery figure.bleed:has(img[src*="familysearch/textures-"]), .gallery figure.bleed:has(img[src*="familysearch/icons-"]), .gallery figure.bleed:has(img[src*="familysearch/shapes-"]) { width: auto; margin-left: 0; }
+.gallery figure.bleed:has(img[src*="familysearch/photos-"]) figcaption, .gallery figure.bleed:has(img[src*="familysearch/textures-"]) figcaption, .gallery figure.bleed:has(img[src*="familysearch/icons-"]) figcaption, .gallery figure.bleed:has(img[src*="familysearch/shapes-"]) figcaption { padding: 0; }
+.gallery .chapter + figure:has(img), .gallery .chapter + .grid5, .gallery .chapter + .boxes, .gallery .chapter + .strip { border-top: 0; padding-top: 0; }
