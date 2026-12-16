@@ -56,7 +56,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 /* Nav */
 .nav { padding-top: 20px; padding-bottom: 20px; align-items: center; }
 /* the menu stays at the top of the screen; it is clear at the very top of a page and gains a dark, blurred backing once the page scrolls (totop.js sets at-top) */
-.nav { position: sticky; top: 0; z-index: 8; background: rgba(13, 13, 13, .82); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 1px 0 var(--line); transition: background .25s, box-shadow .25s; }
+.nav { position: sticky; top: 0; z-index: 8; background: rgba(13, 13, 13, .82); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 1px 0 var(--line); } /* no fade: the backing must be there the instant the page scrolls */
 .nav.at-top { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
 html { scroll-padding-top: 72px; }
 .logo { grid-column: 1 / 7; font-weight: 600; font-size: 26px; line-height: 1; letter-spacing: -0.03em; }

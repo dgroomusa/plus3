@@ -36,7 +36,7 @@ that focus point, and accent (a colour) to tint the labels of its live blocks. T
 import os, re, subprocess, html, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "66"  # bump when styles.css changes so browsers fetch the new copy
+V = "67"  # bump when styles.css changes so browsers fetch the new copy
 
 E = html.escape
 def chapter(label):
@@ -647,15 +647,15 @@ PROJECTS = [
        intro="Editorial design for Wonderland magazine: two covers and a run of feature spreads that pair large black and white portraits with oversized type and shots of red, pink and purple.",
        desc="Wonderland magazine design by +3: covers and feature spreads.",
        images=[("wonderland/w01.jpg", "Covers", "Two Wonderland covers, one with a pink-haired figure holding an ice cream and one with a pale face on black"),
-               ("wonderland/w04.jpg", "Feature opener", "Spread with a woman in a black dress opposite a large letter M", "third"),
-               ("wonderland/w05.jpg", "Feature", "Spread with a close portrait opposite columns of text", "third"),
-               ("wonderland/w06.jpg", "Feature", "Spread with text opposite a grid of four photos and a pull quote", "third"),
-               ("wonderland/w07.jpg", "Feature", "Spread with a pull quote opposite a figure in a red coat on red", "third"),
-               ("wonderland/w08.jpg", "Feature", "Spread with a laughing black and white portrait opposite text", "third"),
-               ("wonderland/w09.jpg", "Feature opener", "Dark spread in purple and pink with a headline and a portrait", "third"),
-               ("wonderland/w10.jpg", "Feature", "Spread with a black and white portrait opposite pink text on black", "third"),
-               ("wonderland/w11.jpg", "Feature", "Black spread with very large white numerals 007", "third"),
-               ("wonderland/w12.jpg", "Feature", "Spread with a reclining figure in black under a pink and purple pull quote", "third")]),
+               ("wonderland/w04.jpg?v=3", "Feature opener", "Spread with a woman in a black dress opposite a large letter M", "third"),
+               ("wonderland/w05.jpg?v=3", "Feature", "Spread with a close portrait opposite columns of text", "third"),
+               ("wonderland/w06.jpg?v=3", "Feature", "Spread with text opposite a grid of four photos and a pull quote", "third"),
+               ("wonderland/w07.jpg?v=3", "Feature", "Spread with a pull quote opposite a figure in a red coat on red", "third"),
+               ("wonderland/w08.jpg?v=3", "Feature", "Spread with a laughing black and white portrait opposite text", "third"),
+               ("wonderland/w09.jpg?v=3", "Feature opener", "Dark spread in purple and pink with a headline and a portrait", "third"),
+               ("wonderland/w10.jpg?v=3", "Feature", "Spread with a black and white portrait opposite pink text on black", "third"),
+               ("wonderland/w11.jpg?v=3", "Feature", "Black spread with very large white numerals 007", "third"),
+               ("wonderland/w12.jpg?v=3", "Feature", "Spread with a reclining figure in black under a pink and purple pull quote", "third")]),
   dict(slug="8kinds", title="8 Kinds of Wonderful", client="Novell",
        facts=[("Discipline", "Editorial"), ("Scope", "Brochure"), ("Touchpoints", "Print")],
        intro="A Novell brochure built on the number eight: eight colored circles, eight numbered offers, and a cover that invites readers to “see the color of saving.”",
