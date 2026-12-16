@@ -780,7 +780,7 @@ body:has(.totop) .footer .label:last-child { padding-right: 68px; }
 @media (min-width: 801px) { .boxes { grid-column: 4 / 13; } .boxes ~ .note.third { grid-column: 4 / span 4; } }
 
 /* FamilySearch photography and illustration: start at the text column, each under a hairline */
-.gallery figure:has(img[src*="familysearch/photos-"]), .gallery figure:has(img[src*="familysearch/textures-"]), .grid5, .strip:has(img[src*="familysearch/ill-"]) { border-top: 1px solid var(--line); padding-top: clamp(20px, 2.4vw, 40px); }
+.gallery figure:has(img[src*="familysearch/photos-"]), .gallery figure:has(img[src*="familysearch/textures-"]), .gallery figure:has(img[src*="familysearch/icons-"]), .gallery figure:has(img[src*="familysearch/shapes-"]), .grid5, .strip:has(img[src*="familysearch/ill-"]) { border-top: 1px solid var(--line); padding-top: clamp(20px, 2.4vw, 40px); }
 @media (min-width: 801px) {
-  .gallery figure:has(img[src*="familysearch/photos-"]), .gallery figure:has(img[src*="familysearch/textures-"]), .grid5, .strip:has(img[src*="familysearch/ill-"]) { grid-column: 4 / 13; }
+  .gallery figure:has(img[src*="familysearch/photos-"]), .gallery figure:has(img[src*="familysearch/textures-"]), .gallery figure:has(img[src*="familysearch/icons-"]), .gallery figure:has(img[src*="familysearch/shapes-"]), .grid5, .strip:has(img[src*="familysearch/ill-"]) { grid-column: 4 / 13; }
 }

@@ -36,7 +36,7 @@ that focus point, and accent (a colour) to tint the labels of its live blocks. T
 import os, re, subprocess, html, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "91"  # bump when styles.css changes so browsers fetch the new copy
+V = "92"  # bump when styles.css changes so browsers fetch the new copy
 
 E = html.escape
 def chapter(label):
@@ -231,12 +231,12 @@ PROJECTS = [
                      ("familysearch/ill-32", "A person at a computer with a chat window")),
 
                chapter("Icons"),
-               ("familysearch/g31.jpg?v=6", "Story icons", "Twenty-four small color icons", "half"),
-               ("familysearch/g32.jpg?v=6", "Function icons", "Grid of black line icons for interface use", "half"),
+               ("familysearch/icons-story-row.jpg", "Story icons", "Twenty-four flat color icons in three rows"),
+               ("familysearch/icons-function-row.jpg", "Function icons", "117 white line icons for interface use, in six rows"),
 
                chapter("Shapes"),
-               ("familysearch/g33.jpg?v=4", "Opaque, outline, transparent", "The shape library in three treatments", "half"),
-               ("familysearch/g34.jpg?v=5", "Hand-drawn", "Hand-drawn arrows, circles, underlines and marks", "half"),
+               ("familysearch/shapes-sets-row.jpg", "Opaque, outline, transparent", "The shape library three times: solid green, thin outline and transparent gold"),
+               ("familysearch/shapes-hand-row.jpg", "Hand-drawn", "Hand-drawn arrows, circles, boxes, underlines and marks"),
 
                chapter("Mosaic System"),
                ("@html", '''      <div class="statement set mosaic-set"><span class="label">Three ways to compose</span><div class="statement-cells"><p><span class="label">01</span>Shape. Organic shapes that float together.</p><p><span class="label">02</span>Layer. Overlapping, sometimes transparent pieces.</p><p><span class="label">03</span>Grid. Pure rectangles, more structured.</p><img src="../images/work/familysearch/g36.jpg?v=2" alt="A historic photo cut into a scalloped shape with a green sunburst" loading="lazy"><img src="../images/work/familysearch/g37.jpg?v=2" alt="A woman with a phone layered over an orange historic record" loading="lazy"><img src="../images/work/familysearch/g38.jpg?v=2" alt="A photo, a texture and a green message panel set in a grid" loading="lazy"></div></div>'''),
