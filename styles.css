@@ -774,3 +774,7 @@ body:has(.totop) .footer .label:last-child { padding-right: 68px; }
   .gallery figure:has(img[src*="movo/screens-"]) { grid-column: 4 / 13; }
   .movo-row .note { grid-column: 10 / 13; }
 }
+
+/* Boxes rows start at the text column, each under a hairline, like the Movo app screens */
+.boxes { border-top: 1px solid var(--line); padding-top: clamp(20px, 2.4vw, 40px); }
+@media (min-width: 801px) { .boxes { grid-column: 4 / 13; } .boxes ~ .note.third { grid-column: 4 / span 4; } }
