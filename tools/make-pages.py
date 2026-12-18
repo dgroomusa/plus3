@@ -1078,11 +1078,11 @@ PROJECTS = [
          ("stitcherai/web-stats.jpg?v=3", "In numbers", "Shaping the Future of FinOps, in white on a dotted texture that fades into the page, above six figures: 100x better FinOps outcomes, 14 years solving FinOps and cloud challenges, the industry's first adaptive data model for FinOps, Cloud+, low-code data engineering, and FinOps X 2025 official sponsor"),
          ("stitcherai/web-laptop-1.jpg?v=2", "Home, light", "Laptop showing the home page in light mode: Shaping the Future of FinOps beside flowing teal shapes", "third"),
          ("@fig", '''      <figure class="third">
-        <div class="st-laptop"><img src="../images/work/stitcherai/web-laptop-2.jpg?v=2" alt="Laptop showing a dark home page with a moving sphere of blue dots" width="1600" height="1000" loading="lazy"><video src="../images/work/stitcherai/web-laptop-2.mp4" autoplay loop muted playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video></div>
+        <div class="st-laptop"><img src="../images/work/stitcherai/web-laptop-2.jpg?v=3" alt="Laptop showing a dark home page reading FinOps Data That Adapts With You, beside a moving sphere of blue dots" width="1600" height="1000" loading="lazy"><video src="../images/work/stitcherai/web-laptop-2.mp4?v=2" autoplay loop muted playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video></div>
         <figcaption class="label"><b>{n}</b> Home, dark</figcaption>
       </figure>'''),
          ("@fig", '''      <figure class="third">
-        <div class="st-laptop"><img src="../images/work/stitcherai/web-laptop-3.jpg?v=2" alt="Laptop showing a dark home page with a moving shape of teal dots" width="1600" height="1000" loading="lazy"><video src="../images/work/stitcherai/web-laptop-3.mp4" autoplay loop muted playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video></div>
+        <div class="st-laptop"><img src="../images/work/stitcherai/web-laptop-3.jpg?v=3" alt="Laptop showing a dark home page reading Your Cloud Spend, Taking Shape, beside a moving shape of teal dots" width="1600" height="1000" loading="lazy"><video src="../images/work/stitcherai/web-laptop-3.mp4?v=2" autoplay loop muted playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video></div>
         <figcaption class="label"><b>{n}</b> Home, dark teal</figcaption>
       </figure>'''),
          ("@fig", '''      <div class="st-web">
