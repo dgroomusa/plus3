@@ -36,7 +36,7 @@ that focus point, and accent (a colour) to tint the labels of its live blocks. T
 import os, re, subprocess, html, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "94"  # bump when styles.css changes so browsers fetch the new copy
+V = "95"  # bump when styles.css changes so browsers fetch the new copy
 
 E = html.escape
 def chapter(label):
@@ -1045,9 +1045,9 @@ PROJECTS = [
          ("@html", '''      <div class="note third"><span class="label">See it live</span><p><a href="https://ngentix.ai/">ngentix.ai →</a></p></div>'''),
        ]),
   dict(slug="stitcherai", title="StitcherAI", client="StitcherAI", accent="#2b9faa",
-       facts=[("Discipline", "Brand identity"), ("Scope", "Visual identity, booth"), ("Touchpoints", "Logo, color, type, icons, app, event")],
+       facts=[("Discipline", "Brand identity"), ("Scope", "Visual identity, booth"), ("Touchpoints", "Logo, color, type, icons, website, app, event")],
        intro="FinOps Redefined for Cloud+. By streamlining cloud spending, FinOps empowers teams to uncover hidden savings, enhance performance, and drive smarter decisions, ultimately significantly boosting agility and financial control.\n\nAchieve these benefits by integrating robust analytics, automating cost monitoring, fostering cross-team collaboration, and adopting agile cloud management practices. Regular evaluation and adjustments ensure optimized resource allocation and financial planning.",
-       desc="StitcherAI brand identity by +3: logo, color, typography, iconography and a trade show booth for FinOps software.",
+       desc="StitcherAI brand identity by +3: logo, color, typography, iconography, website and a trade show booth for FinOps software.",
        images=[
          ("stitcherai/tagline.jpg", "Tagline", "Achieve 100x Better FinOps Outcomes with StitcherAI, in white on teal"),
 
@@ -1073,6 +1073,14 @@ PROJECTS = [
          chapter("Iconography"),
          ("stitcherai/icons1.jpg", "Color icons", "A round teal mark beside fifteen small color icons", "half"),
          ("stitcherai/icons2.jpg", "Stroke and fill", "A set of interface icons shown in stroke and in fill", "half"),
+
+         chapter("Website"),
+         ("stitcherai/web-stats.jpg?v=2", "In numbers", "Shaping the Future of FinOps, in white on a dark dotted texture, above six figures: 100x better FinOps outcomes, 14 years solving FinOps and cloud challenges, the industry's first adaptive data model for FinOps, Cloud+, low-code data engineering, and FinOps X 2025 official sponsor"),
+         ("stitcherai/web-laptop-1.jpg", "Home, light", "Laptop showing the home page in light mode: Shaping the Future of FinOps beside flowing teal shapes", "third"),
+         ("stitcherai/web-laptop-2.jpg", "Home, dark", "Laptop showing a dark home page with a sphere of blue dots", "third"),
+         ("stitcherai/web-laptop-3.jpg", "Home, dark teal", "Laptop showing a dark home page with a shape of teal dots", "third"),
+         ("stitcherai/web-phone.jpg", "Mobile", "Phone showing the home page: Shaping the Future of FinOps above a teal panel of text", "third"),
+         ("stitcherai/web-home.jpg", "Home page", "The full home page on a dark panel: hero, three benefits, a teal We Get It panel with a speaker on stage, who it is for, two founders, and a waitlist form", "wide"),
 
          chapter("App"),
          ("stitcherai/app-light.jpg", "Dashboard, light", "Pipeline Runs dashboard in light mode: two teal figure cards, a ring chart and a table of recent runs", "half"),
