@@ -501,7 +501,7 @@ PROJECTS = [
                ("mini/c06.jpg?v=2", "OG", "Magazine spread reading OG with a white classic Mini seen from the front, framed in silver", "half"),
                ("mini/c07.jpg?v=2", "Not a Mini", "Magazine spread reading Not a Mini with a pale blue Volkswagen Beetle seen from the side, framed in pale blue", "half"),
                ("mini/c08.jpg?v=2", "Brit", "Magazine spread reading Brit with a green classic Mini with a Union Jack roof, framed in dark green", "half"),
-               ("mini/c09.jpg?v=3", "Mr. Smith", "Magazine spread reading Mr. Smith with a white classic Mini painted in multicolor stripes, its back end running off the right edge, framed in pink", "half")]),
+               ("mini/c09.jpg?v=4", "Mr. Smith", "Magazine spread reading Mr. Smith with a white classic Mini painted in multicolor stripes, its back end running off the right edge, framed in pink", "half")]),
   dict(slug="az", title="Andrew Zuckerman", client="Andrew Zuckerman",
        facts=[("Discipline", "Web design"), ("Scope", "Website design"), ("Touchpoints", "andrewzuckerman.com")],
        intro="Andrew Zuckerman website, co-created with David Meredith and Connor Boyack.",
