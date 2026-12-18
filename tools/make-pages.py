@@ -36,7 +36,7 @@ that focus point, and accent (a colour) to tint the labels of its live blocks. T
 import os, re, subprocess, html, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "95"  # bump when styles.css changes so browsers fetch the new copy
+V = "96"  # bump when styles.css changes so browsers fetch the new copy
 
 E = html.escape
 def chapter(label):
@@ -1077,8 +1077,14 @@ PROJECTS = [
          chapter("Website"),
          ("stitcherai/web-stats.jpg?v=2", "In numbers", "Shaping the Future of FinOps, in white on a dark dotted texture, above six figures: 100x better FinOps outcomes, 14 years solving FinOps and cloud challenges, the industry's first adaptive data model for FinOps, Cloud+, low-code data engineering, and FinOps X 2025 official sponsor"),
          ("stitcherai/web-laptop-1.jpg", "Home, light", "Laptop showing the home page in light mode: Shaping the Future of FinOps beside flowing teal shapes", "third"),
-         ("stitcherai/web-laptop-2.jpg", "Home, dark", "Laptop showing a dark home page with a sphere of blue dots", "third"),
-         ("stitcherai/web-laptop-3.jpg", "Home, dark teal", "Laptop showing a dark home page with a shape of teal dots", "third"),
+         ("@fig", '''      <figure class="third">
+        <div class="st-laptop"><img src="../images/work/stitcherai/web-laptop-2.jpg" alt="Laptop showing a dark home page with a moving sphere of blue dots" width="1600" height="1000" loading="lazy"><video src="../images/work/stitcherai/web-laptop-2.mp4" autoplay loop muted playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video></div>
+        <figcaption class="label"><b>{n}</b> Home, dark</figcaption>
+      </figure>'''),
+         ("@fig", '''      <figure class="third">
+        <div class="st-laptop"><img src="../images/work/stitcherai/web-laptop-3.jpg" alt="Laptop showing a dark home page with a moving shape of teal dots" width="1600" height="1000" loading="lazy"><video src="../images/work/stitcherai/web-laptop-3.mp4" autoplay loop muted playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video></div>
+        <figcaption class="label"><b>{n}</b> Home, dark teal</figcaption>
+      </figure>'''),
          ("stitcherai/web-phone.jpg", "Mobile", "Phone showing the home page: Shaping the Future of FinOps above a teal panel of text", "third"),
          ("stitcherai/web-home.jpg", "Home page", "The full home page on a dark panel: hero, three benefits, a teal We Get It panel with a speaker on stage, who it is for, two founders, and a waitlist form", "wide"),
 

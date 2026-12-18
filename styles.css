@@ -801,3 +801,7 @@ body:has(.totop) .footer .label:last-child { padding-right: 68px; }
 @media (max-width: 800px) {
   .gallery figure:has(img[src*="stitcherai/web-home"]) { grid-column: 1 / 13; }
 }
+/* StitcherAI laptops: the hero video plays inside the laptop screen */
+.st-laptop { position: relative; }
+.st-laptop video { position: absolute; left: 14.6875%; top: 13.35%; width: 70.625%; height: 70.625%; object-fit: cover; border-radius: 1px; }
+@media (prefers-reduced-motion: reduce) { .st-laptop video { display: none; } }
