@@ -36,7 +36,7 @@ that focus point, and accent (a colour) to tint the labels of its live blocks. T
 import os, re, subprocess, html, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "96"  # bump when styles.css changes so browsers fetch the new copy
+V = "97"  # bump when styles.css changes so browsers fetch the new copy
 
 E = html.escape
 def chapter(label):
@@ -1075,18 +1075,26 @@ PROJECTS = [
          ("stitcherai/icons2.jpg", "Stroke and fill", "A set of interface icons shown in stroke and in fill", "half"),
 
          chapter("Website"),
-         ("stitcherai/web-stats.jpg?v=2", "In numbers", "Shaping the Future of FinOps, in white on a dark dotted texture, above six figures: 100x better FinOps outcomes, 14 years solving FinOps and cloud challenges, the industry's first adaptive data model for FinOps, Cloud+, low-code data engineering, and FinOps X 2025 official sponsor"),
-         ("stitcherai/web-laptop-1.jpg", "Home, light", "Laptop showing the home page in light mode: Shaping the Future of FinOps beside flowing teal shapes", "third"),
+         ("stitcherai/web-stats.jpg?v=3", "In numbers", "Shaping the Future of FinOps, in white on a dotted texture that fades into the page, above six figures: 100x better FinOps outcomes, 14 years solving FinOps and cloud challenges, the industry's first adaptive data model for FinOps, Cloud+, low-code data engineering, and FinOps X 2025 official sponsor"),
+         ("stitcherai/web-laptop-1.jpg?v=2", "Home, light", "Laptop showing the home page in light mode: Shaping the Future of FinOps beside flowing teal shapes", "third"),
          ("@fig", '''      <figure class="third">
-        <div class="st-laptop"><img src="../images/work/stitcherai/web-laptop-2.jpg" alt="Laptop showing a dark home page with a moving sphere of blue dots" width="1600" height="1000" loading="lazy"><video src="../images/work/stitcherai/web-laptop-2.mp4" autoplay loop muted playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video></div>
+        <div class="st-laptop"><img src="../images/work/stitcherai/web-laptop-2.jpg?v=2" alt="Laptop showing a dark home page with a moving sphere of blue dots" width="1600" height="1000" loading="lazy"><video src="../images/work/stitcherai/web-laptop-2.mp4" autoplay loop muted playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video></div>
         <figcaption class="label"><b>{n}</b> Home, dark</figcaption>
       </figure>'''),
          ("@fig", '''      <figure class="third">
-        <div class="st-laptop"><img src="../images/work/stitcherai/web-laptop-3.jpg" alt="Laptop showing a dark home page with a moving shape of teal dots" width="1600" height="1000" loading="lazy"><video src="../images/work/stitcherai/web-laptop-3.mp4" autoplay loop muted playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video></div>
+        <div class="st-laptop"><img src="../images/work/stitcherai/web-laptop-3.jpg?v=2" alt="Laptop showing a dark home page with a moving shape of teal dots" width="1600" height="1000" loading="lazy"><video src="../images/work/stitcherai/web-laptop-3.mp4" autoplay loop muted playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video></div>
         <figcaption class="label"><b>{n}</b> Home, dark teal</figcaption>
       </figure>'''),
-         ("stitcherai/web-phone.jpg", "Mobile", "Phone showing the home page: Shaping the Future of FinOps above a teal panel of text", "third"),
-         ("stitcherai/web-home.jpg", "Home page", "The full home page on a dark panel: hero, three benefits, a teal We Get It panel with a speaker on stage, who it is for, two founders, and a waitlist form", "wide"),
+         ("@fig", '''      <div class="st-web">
+      <figure class="st-phone">
+        <img src="../images/work/stitcherai/web-phone.jpg?v=2" alt="Phone showing the home page: Shaping the Future of FinOps above a teal panel of text" width="1200" height="1800" loading="lazy">
+        <figcaption class="label"><b>{n}</b> Mobile</figcaption>
+      </figure>'''),
+         ("@fig", '''      <figure class="st-home">
+        <img src="../images/work/stitcherai/web-home.jpg?v=2" alt="The full home page: hero, three benefits, a teal We Get It panel with a speaker on stage, who it is for, two founders, and a waitlist form" width="2000" height="6066" loading="lazy">
+        <figcaption class="label"><b>{n}</b> Home page</figcaption>
+      </figure>
+      </div>'''),
 
          chapter("App"),
          ("stitcherai/app-light.jpg", "Dashboard, light", "Pipeline Runs dashboard in light mode: two teal figure cards, a ring chart and a table of recent runs", "half"),

@@ -790,16 +790,14 @@ body:has(.totop) .footer .label:last-child { padding-right: 68px; }
 .gallery figure.bleed:has(img[src*="familysearch/photos-"]) figcaption, .gallery figure.bleed:has(img[src*="familysearch/textures-"]) figcaption, .gallery figure.bleed:has(img[src*="familysearch/icons-"]) figcaption, .gallery figure.bleed:has(img[src*="familysearch/shapes-"]) figcaption { padding: 0; }
 .gallery .chapter + figure:has(img), .gallery .chapter + .grid5, .gallery .chapter + .boxes, .gallery .chapter + .strip { border-top: 0; padding-top: 0; }
 
-/* StitcherAI website section: phone stays in view beside the full home page */
-.gallery figure:has(img[src*="stitcherai/web-"]) img { background: none; }
-.gallery figure.wide:has(img[src*="stitcherai/web-home"]) img { height: auto; object-fit: initial; }
-.gallery figure.bleed:has(img[src*="stitcherai/web-home"]) { width: auto; margin-left: 0; }
-.gallery figure.bleed:has(img[src*="stitcherai/web-home"]) figcaption { padding: 0; }
+/* StitcherAI website section: the phone stays in view beside the full home page and stops at its end */
+.gallery figure:has(img[src*="stitcherai/web-"]) img, .st-web img { background: none; }
+.st-web { grid-column: 1 / 13; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); row-gap: clamp(48px, 6vw, 112px); }
+.st-web figure { margin: 0; grid-column: 1 / 13; }
+.gallery .st-home img { border-radius: 6px; }
 @media (min-width: 801px) {
-  .gallery figure:has(img[src*="stitcherai/web-phone"]) { align-self: start; position: sticky; top: 96px; }
-}
-@media (max-width: 800px) {
-  .gallery figure:has(img[src*="stitcherai/web-home"]) { grid-column: 1 / 13; }
+  .st-web .st-phone { grid-column: 1 / 5; align-self: start; position: sticky; top: 96px; }
+  .st-web .st-home { grid-column: 5 / 13; }
 }
 /* StitcherAI laptops: the hero video plays inside the laptop screen */
 .st-laptop { position: relative; }
