@@ -1042,6 +1042,7 @@ PROJECTS = [
          ("ngentix/web-agents.jpg", "Home, agents", "Six cards under the heading Common Agents and Use Cases", "third"),
          ("ngentix/web-about.jpg", "About", "About Ngentix page with three white robot shapes", "third"),
          ("ngentix/web-waitlist.jpg", "Waitlist", "Join our Waitlist page with a short form", "third"),
+         ("@html", '''      <div class="note third"><span class="label">See it live</span><p><a href="https://ngentix.ai/">ngentix.ai →</a></p></div>'''),
        ]),
   dict(slug="stitcherai", title="StitcherAI", client="StitcherAI", accent="#2b9faa",
        facts=[("Discipline", "Brand identity"), ("Scope", "Visual identity, booth"), ("Touchpoints", "Logo, color, type, icons, app, event")],
