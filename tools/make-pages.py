@@ -337,7 +337,7 @@ PROJECTS = [
                ("mf-website/b16.jpg", "Product family", "Product family page on a desktop display with a second page beside it", "inset")]),
   dict(slug="cyberres-privacy", title="CyberRes Privacy Campaign", client="CyberRes, Micro Focus",
        facts=[("Discipline", "Campaign"), ("Scope", "Art direction, campaign identity"), ("Touchpoints", "Print, web, social, email, display, events")],
-       intro="Developed a campaign for CyberRes, the cybersecurity business of Micro Focus, now part of OpenText. Privacy and security are serious subjects, so the campaign found a fun way to highlight them. Googly eyes peer out from everyday scenes under the line “Privacy Is Not Funny Business,” a playful reminder that someone may be watching your data. It ran across print, web, social and display.",
+       intro="Developed a campaign for CyberRes, the cybersecurity business of Micro Focus, now part of OpenText. Privacy and security are serious subjects, so the campaign found a fun way to highlight them. Googly eyes peer out from everyday scenes under the line “Privacy Is Not Funny Business,” a playful reminder that someone may be watching your data. It ran across print, web, social and display. Designed with Hannah Decker.",
        desc="CyberRes privacy campaign by +3: Privacy Is Not Funny Business, across print, web, social and display.",
        images=[("cyberres-privacy/b01.jpg", "Campaign key visual", "CyberRes wordmark beside a pair of googly eyes on a coral half circle"),
                statement("Campaign line", "Privacy is a right. Access is a privilege."),
